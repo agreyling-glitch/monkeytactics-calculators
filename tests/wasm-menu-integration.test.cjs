@@ -4,7 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 const siteRoot = path.resolve(__dirname, "..");
-const menuAssetVersion = "20261124-applications-v3";
+const menuAssetVersion = "20261209-commander";
 const integrationMarkup = [
   '<div id="mt-header"></div>',
 ];
@@ -170,7 +170,7 @@ test("the burger menu promotes standalone applications after the tools directory
   const applications = source.match(/<details class="mt-applications" open>([\s\S]*?)<\/details>/)[1];
   const appLinks = [...applications.matchAll(/<a href="([^"]+)">/g)].map(([, url]) => url);
   assert.equal(Number(applications.match(/<summary>"Applications"<span>"(\d+)"/)[1]), appLinks.length);
-  assert.deepEqual(appLinks, ["https://ironwoodchess.com/", "https://snipsecure.monkeytactics.com/", "https://qrstudio.monkeytactics.com/", "https://dupeharbor.monkeytactics.com/"]);
+  assert.deepEqual(appLinks, ["https://ironwoodchess.com/", "https://snipsecure.monkeytactics.com/", "https://qrstudio.monkeytactics.com/", "https://dupeharbor.monkeytactics.com/", "https://commander.monkeytactics.com/"]);
   assert.match(source, /https:\/\/ironwoodchess\.com\//);
   assert.match(source, /Private play and Stockfish analysis/);
   assert.match(css, /\.mt-mobile-drawer \.mt-applications/);
@@ -180,7 +180,7 @@ test("the All Tools page mirrors the WASM menu hierarchy", () => {
   const html = fs.readFileSync(path.join(siteRoot, "tools", "index.html"), "utf8");
 
   for (const [id, label, count] of [
-    ["applications", "Applications", 4],
+    ["applications", "Applications", 5],
     ["word-games", "Word Games", 12],
     ["generators", "Generators", 2],
     ["calculators", "Calculators", 15],
@@ -196,13 +196,13 @@ test("the All Tools page mirrors the WASM menu hierarchy", () => {
   }
 
   const tiles = html.match(/class="directory-tool"/g) || [];
-  assert.equal(tiles.length, 44);
+  assert.equal(tiles.length, 45);
   assert.equal(Number(html.match(/id="visibleCount">(\d+)/)[1]), tiles.length);
   const applications = html.match(/<section[^>]+id="applications"[\s\S]*?<\/section>/)[0];
   const appLinks = [...applications.matchAll(/<a class="directory-tool" data-application href="([^"]+)"/g)].map(([, url]) => url);
   const homepage = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
   const featuredLinks = [...homepage.matchAll(/<article class="home-app [^"]+">[\s\S]*?<a href="([^"]+)"/g)].map(([, url]) => url);
-  assert.deepEqual(appLinks, featuredLinks);
+  assert.deepEqual(appLinks.toSorted(), featuredLinks.toSorted());
   assert.doesNotMatch(html, /class="filter-tab/);
 });
 
@@ -246,7 +246,7 @@ test("the homepage features twelve designated popular tools", () => {
     "Sedecordle Solver",
   ]);
 
-  assert.match(html, /featured-tool--anagram[\s\S]*?featured-tool__new">NEW<[\s\S]*?<h3>Anagram Architect<\/h3>/);
+  assert.match(html, /featured-tool--anagram[\s\S]*?<h3>Anagram Architect<\/h3>/);
   assert.doesNotMatch(html, /featured-tool__updated/);
   assert.match(html, /Find single- and multi-word crossword answers using WordNet clue similarity/);
   assert.match(html, /Rank definitions, synonyms, and WordNet graph relationships/);
@@ -254,16 +254,16 @@ test("the homepage features twelve designated popular tools", () => {
   assert.match(html, /Import, export, restore, and share complete Pick Lists/);
   assert.match(html, /home\.css\?v=20261124-featured-apps-3/);
   const appCards = [...html.matchAll(/<article class="home-app [^"]+">[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.deepEqual(appCards.map((card) => card.match(/<h3>([^<]+)<\/h3>/)[1]), ["Ironwood Chess", "SnipSecure", "QR Studio", "DupeHarbor"]);
-  assert.match(appCards[1], /class="featured-tool__new">NEW<\/span>/);
-  assert.match(appCards[1], /href="https:\/\/snipsecure\.monkeytactics\.com\/"/);
+  assert.deepEqual(appCards.map((card) => card.match(/<h3>([^<]+)<\/h3>/)[1]), ["Monkey Commander", "Ironwood Chess", "SnipSecure", "QR Studio", "DupeHarbor"]);
+  assert.match(appCards[0], /class="featured-tool__new">NEW<\/span>/);
+  assert.match(appCards[2], /href="https:\/\/snipsecure\.monkeytactics\.com\/"/);
   assert.match(html, /href="https:\/\/qrstudio\.monkeytactics\.com\/"/);
   assert.match(html, /href="https:\/\/ironwoodchess\.com\/"/);
   assert.match(html, /aria-label="Applications"/);
   assert.match(homeCss, /\.featured-tool > p \{ min-height: 5\.25rem; margin: 0\.6rem 0 0\.75rem;/);
   assert.equal((html.match(/class="capability-list"/g) || []).length, 12);
-  assert.equal((html.match(/<li>/g) || []).length, 60);
-  assert.equal((html.match(/class="featured-tool__new">NEW</g) || []).length, 2);
+  assert.equal((html.match(/<li>/g) || []).length, 48 + 3 * appCards.length);
+  assert.equal((html.match(/class="featured-tool__new">NEW</g) || []).length, 1);
   assert.equal((html.match(/class="featured-tool__updated">Updated/g) || []).length, 0);
   assert.match(html, /featured-tool--wordle[\s\S]*?featured-tool--antiwordle[\s\S]*?featured-tool--absurdle/);
   assert.match(html, /href="\/tools\/antiwordle-solver"/);

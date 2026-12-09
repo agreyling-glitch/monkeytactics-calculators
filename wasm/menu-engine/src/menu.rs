@@ -661,7 +661,7 @@ pub fn Header() -> impl IntoView {
             </div>
             <a class="mt-drawer-all" href="/tools">"View all tools"</a>
             <details class="mt-applications" open>
-                <summary>"Applications"<span>"4"</span></summary>
+                <summary>"Applications"<span>"5"</span></summary>
                 <div>
                     <a href="https://ironwoodchess.com/">
                         <strong>"Ironwood Chess"</strong>
@@ -678,6 +678,10 @@ pub fn Header() -> impl IntoView {
                     <a href="https://dupeharbor.monkeytactics.com/">
                         <strong>"DupeHarbor"</strong>
                         <small>"Duplicate photo and video finder for Windows"</small>
+                    </a>
+                    <a href="https://commander.monkeytactics.com/">
+                        <strong>"Monkey Commander"</strong>
+                        <small>"Dual-pane Windows file manager with C64 Ultimate controls"</small>
                     </a>
                 </div>
             </details>
