@@ -92,7 +92,7 @@
   const offlineModeMessage = byId("offline-mode-message");
   const relatedGuides = byId("crossword-related-guides");
   const DICTIONARY_BITS = { enable: 1, expanded: 2, both: 3 };
-  const OFFLINE_VERSION = "20261012-solvers-11";
+  const OFFLINE_VERSION = "20261211-datamuse-proxy";
   const OFFLINE_CACHE_PREFIX = "monkeytactics-crossword-offline-";
   const OFFLINE_STORAGE_KEY = "monkeytactics.crossword-solver.offline-cache";
   const DEBUG_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
@@ -244,9 +244,9 @@
     "/assets/js/vendor/qrcode-1.1.0.min.js",
     "/assets/js/tools/crossword-pick-list-store.js?v=20260901-grid-positions-1",
     "/assets/js/shared/focus-mode.js?v=20260829-2",
-    "/assets/js/shared/word-definitions.js?v=20260903-wordnet-definitions-10",
+    "/assets/js/shared/word-definitions.js?v=20261211-datamuse-proxy",
     "/assets/js/shared/related-guides.js?v=20260903-priority-1",
-    "/assets/js/tools/crossword-solver.js?v=20261012-solvers-11",
+    "/assets/js/tools/crossword-solver.js?v=20261211-datamuse-proxy",
     "/assets/images/trustpilot-review.svg",
     MANIFEST_URL,
     CLUE_MANIFEST_URL

@@ -1,0 +1,34 @@
+const DATAMUSE_URL = "https://api.datamuse.com/words";
+const WORD_PATTERN = /^[a-z0-9]+(?: [a-z0-9]+)*$/;
+
+function unavailable(status) {
+  return Response.json({ error: "Definition lookup unavailable." }, { status });
+}
+
+export async function onRequestGet({ request, env }) {
+  const word = new URL(request.url).searchParams.get("word") || "";
+  if (word.length > 120 || !WORD_PATTERN.test(word)) {
+    return Response.json({ error: "Invalid lookup word." }, { status: 400 });
+  }
+
+  const key = env.DATAMUSE_API_KEY;
+  if (!key) return unavailable(503);
+
+  const upstream = new URL(DATAMUSE_URL);
+  upstream.search = new URLSearchParams({ sp: word, md: "d", max: "1", k: key });
+  try {
+    const response = await fetch(upstream, {
+      redirect: "error",
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return unavailable(response.status === 429 ? 429 : 502);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) return unavailable(502);
+    return Response.json(entries
+      .filter((entry) => typeof entry?.word === "string" && Array.isArray(entry.defs))
+      .map(({ word, defs }) => ({ word, defs: defs.filter((definition) => typeof definition === "string") })),
+      { headers: { "Cache-Control": "public, max-age=3600" } });
+  } catch {
+    return unavailable(502);
+  }
+}
