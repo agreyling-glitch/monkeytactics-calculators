@@ -132,9 +132,9 @@
       const fromCache = remoteCache.has(form);
       if (!fromCache) {
         debugEvent(debug, "datamuseCall", { word: form });
-        const parameters = new URLSearchParams({ sp: form, md: "d", max: "1" });
+        const parameters = new URLSearchParams({ word: form });
         const responseStarted = debugNow(debug);
-        const response = await fetch(`https://api.datamuse.com/words?${parameters}`, { signal });
+        const response = await fetch(`/api/crossword-definition?${parameters}`, { signal });
         if (!response.ok) throw new Error("Definition unavailable");
         const entries = (await response.json()).filter((entry) => acceptedHeadwords.has(normalizeWord(entry.word)) && entry.defs?.length);
         debugEvent(debug, "datamuseDuration", { milliseconds: debugNow(debug) - responseStarted, word: form });
