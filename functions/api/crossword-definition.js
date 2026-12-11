@@ -16,15 +16,19 @@ export async function onRequestGet({ request, env }) {
 
   const upstream = new URL(DATAMUSE_URL);
   upstream.search = new URLSearchParams({ sp: word, md: "d", max: "1", k: key });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  let stage = "fetch";
   try {
-    const response = await fetch(upstream, {
-      redirect: "error",
-      signal: AbortSignal.timeout(5000)
+    const response = await fetch(upstream.href, {
+      redirect: "manual",
+      signal: controller.signal
     });
     if (!response.ok) {
       console.warn("Datamuse lookup failed", { upstreamStatus: response.status });
       return unavailable(response.status === 429 ? 429 : 502);
     }
+    stage = "decode";
     const entries = await response.json();
     if (!Array.isArray(entries)) {
       console.warn("Datamuse lookup returned an unexpected response shape");
@@ -38,7 +42,9 @@ export async function onRequestGet({ request, env }) {
     const errorType = ["TimeoutError", "AbortError", "TypeError", "SyntaxError"].includes(error?.name)
       ? error.name
       : "OtherError";
-    console.warn("Datamuse lookup failed", { errorType });
+    console.warn("Datamuse lookup failed", { stage, errorType: controller.signal.aborted ? "TimeoutError" : errorType });
     return unavailable(502);
+  } finally {
+    clearTimeout(timeout);
   }
 }
