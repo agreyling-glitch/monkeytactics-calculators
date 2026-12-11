@@ -21,14 +21,24 @@ export async function onRequestGet({ request, env }) {
       redirect: "error",
       signal: AbortSignal.timeout(5000)
     });
-    if (!response.ok) return unavailable(response.status === 429 ? 429 : 502);
+    if (!response.ok) {
+      console.warn("Datamuse lookup failed", { upstreamStatus: response.status });
+      return unavailable(response.status === 429 ? 429 : 502);
+    }
     const entries = await response.json();
-    if (!Array.isArray(entries)) return unavailable(502);
+    if (!Array.isArray(entries)) {
+      console.warn("Datamuse lookup returned an unexpected response shape");
+      return unavailable(502);
+    }
     return Response.json(entries
       .filter((entry) => typeof entry?.word === "string" && Array.isArray(entry.defs))
       .map(({ word, defs }) => ({ word, defs: defs.filter((definition) => typeof definition === "string") })),
       { headers: { "Cache-Control": "public, max-age=3600" } });
-  } catch {
+  } catch (error) {
+    const errorType = ["TimeoutError", "AbortError", "TypeError", "SyntaxError"].includes(error?.name)
+      ? error.name
+      : "OtherError";
+    console.warn("Datamuse lookup failed", { errorType });
     return unavailable(502);
   }
 }
