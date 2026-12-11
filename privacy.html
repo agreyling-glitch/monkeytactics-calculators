@@ -308,7 +308,9 @@
            content is not sent to the proxy.</p>
         <h3>Crossword Solver definition lookups</h3>
         <p>Crossword patterns, filters, and matching run locally in your browser. If you click a
-           matching word to view its definition, your browser sends only that selected word to the
+           matching word to view its definition, the solver checks local WordNet first. If a local definition
+           is unavailable and Offline Mode is off, the browser sends the lookup word to a MonkeyTactics
+           endpoint, which requests definitions from the
            <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener noreferrer"
               style="color: var(--accent);">Datamuse API</a>. The pattern, filters, and complete
            result list are not included in that request.</p>
