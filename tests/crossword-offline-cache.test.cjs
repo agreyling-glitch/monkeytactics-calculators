@@ -9,10 +9,11 @@ const { setImmediate: tick } = require("node:timers/promises");
 
 const source = fs.readFileSync(path.join(__dirname, "../assets/js/tools/crossword-solver.js"), "utf8");
 const origin = "https://example.test";
-const version = "20261012-solvers-11";
+const version = fs.readFileSync(path.join(__dirname, "../tools/crossword-solver.html"), "utf8")
+  .match(/crossword-solver\.js\?v=([^"]+)"/)[1];
 const cachePrefix = "monkeytactics-crossword-offline-";
 const currentName = `${cachePrefix}${version}`;
-const previousName = `${cachePrefix}20260904-wiktionary-24`;
+const previousName = `${cachePrefix}20261012-solvers-11`;
 const storageKey = "monkeytactics.crossword-solver.offline-cache";
 const canonicalKey = (input) => new URL(typeof input === "string" ? input : input.url, origin).href;
 

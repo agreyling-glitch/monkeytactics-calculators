@@ -9,9 +9,9 @@ const definitionsScript = fs.readFileSync(new URL("../assets/js/shared/word-defi
 const css = fs.readFileSync(new URL("../assets/css/tools/crossword-solver.css", import.meta.url), "utf8");
 const offlineWorker = fs.readFileSync(new URL("../crossword-offline-sw.js", import.meta.url), "utf8");
 
-test("crossword solver cache-busts the WordNet graph release", () => {
-  assert.match(html, /word-definitions\.js\?v=20260903-wordnet-definitions-10/);
-  assert.match(html, /crossword-solver\.js\?v=20261012-solvers-11/);
+test("crossword solver cache-busts the Datamuse proxy release", () => {
+  assert.match(html, /word-definitions\.js\?v=20261211-datamuse-proxy/);
+  assert.match(html, /crossword-solver\.js\?v=20261211-datamuse-proxy/);
   assert.match(html, /crossword-solver\.css\?v=20260905-gold-input-labels-36/);
   assert.match(html, /crossword-pick-list-store\.js\?v=20260901-grid-positions-1/);
 });
@@ -314,7 +314,7 @@ test("shared definitions use local WordNet before a cached Datamuse fallback", (
   assert.match(definitionsScript, /for \(const form of lookupForms\(requestedWord\)\)/);
   assert.match(definitionsScript, /const remoteCache = new Map\(\)/);
   assert.match(definitionsScript, /remoteCache\.set\(form, entries\)/);
-  assert.match(definitionsScript, /https:\/\/api\.datamuse\.com\/words/);
+  assert.doesNotMatch(definitionsScript, /api\.datamuse\.com|DATAMUSE_API_KEY/);
   assert.match(script, /WordDefinitions\.lookup\(word/);
   assert.match(script, /if \(matchedDefinition\) \{/);
   assert.doesNotMatch(script, /Cached this session/);
@@ -454,7 +454,7 @@ test("ALE resolves from the dedicated local WordNet definition shard without Dat
   let datamuseCalls = 0;
   const fetch = async (url) => {
     const value = String(url);
-    if (value.includes("api.datamuse.com")) {
+    if (value.startsWith("/api/crossword-definition?")) {
       datamuseCalls += 1;
       return new Response("[]", { headers: { "content-type": "application/json" } });
     }
@@ -473,7 +473,7 @@ test("iceboatings can use the iceboating definition without changing its answer"
   const window = {};
   const fetch = async (url) => ({
     ok: true,
-    json: async () => String(url).includes("api.datamuse.com")
+    json: async () => String(url).startsWith("/api/crossword-definition?")
       ? [{ word: "iceboating", defs: ["n\tThe act of travelling in an iceboat."] }]
       : { formatVersion: 4, shards: {} }
   });
@@ -489,9 +489,9 @@ test("derived forms recover dogeys and dogsledding definitions without changing 
   const calls = [];
   const fetch = async (url) => {
     const value = String(url);
-    if (!value.includes("api.datamuse.com")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
-    calls.push(value);
-    const spelling = new URL(value).searchParams.get("sp");
+    if (!value.startsWith("/api/crossword-definition?")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
+    const spelling = new URL(value, "https://example.test").searchParams.get("word");
+    calls.push(spelling);
     const entries = {
       dogeys: [{ word: "bogeys", defs: ["n\tunrelated"] }],
       dogey: [{ word: "dogey", defs: ["n\tAlternative spelling of dogie."] }],
@@ -508,8 +508,8 @@ test("derived forms recover dogeys and dogsledding definitions without changing 
   assert.equal(dogeys.entries[0].word, "dogeys");
   assert.equal(dogsledding.matchedWord, "dogsled");
   assert.equal(dogsledding.entries[0].word, "dogsledding");
-  assert.ok(calls.some((url) => new URL(url).searchParams.get("sp") === "dogey"));
-  assert.ok(calls.some((url) => new URL(url).searchParams.get("sp") === "dogsled"));
+  assert.ok(calls.includes("dogey"));
+  assert.ok(calls.includes("dogsled"));
 });
 
 test("superlative forms recover doggonedest without changing the selected answer", async () => {
@@ -517,9 +517,9 @@ test("superlative forms recover doggonedest without changing the selected answer
   const calls = [];
   const fetch = async (url) => {
     const value = String(url);
-    if (!value.includes("api.datamuse.com")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
-    calls.push(value);
-    const spelling = new URL(value).searchParams.get("sp");
+    if (!value.startsWith("/api/crossword-definition?")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
+    const spelling = new URL(value, "https://example.test").searchParams.get("word");
+    calls.push(spelling);
     return {
       ok: true,
       json: async () => spelling === "doggoned"
@@ -532,7 +532,7 @@ test("superlative forms recover doggonedest without changing the selected answer
   assert.equal(result.matchedWord, "doggoned");
   assert.equal(result.entries[0].word, "doggonedest");
   assert.equal(result.entries[0].sourceWord, "doggoned");
-  assert.ok(calls.some((url) => new URL(url).searchParams.get("sp") === "doggoned"));
+  assert.ok(calls.includes("doggoned"));
 });
 
 test("successful empty Datamuse lookups are cached but request failures are retryable", async () => {
@@ -540,20 +540,21 @@ test("successful empty Datamuse lookups are cached but request failures are retr
   const calls = [];
   const fetch = async (url) => {
     const value = String(url);
-    if (!value.includes("api.datamuse.com")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
+    if (!value.startsWith("/api/crossword-definition?")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
     calls.push(value);
     return { ok: true, json: async () => [] };
   };
   vm.runInNewContext(definitionsScript, { window, fetch, URLSearchParams });
   await window.MonkeyTacticsWordDefinitions.lookup("zzqxjkv");
   const firstLookupCalls = calls.length;
+  assert.ok(firstLookupCalls > 0);
   await window.MonkeyTacticsWordDefinitions.lookup("zzqxjkv");
   assert.equal(calls.length, firstLookupCalls);
 
   const retryWindow = {};
   let apiAttempts = 0;
   const retryFetch = async (url) => {
-    if (!String(url).includes("api.datamuse.com")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
+    if (!String(url).startsWith("/api/crossword-definition?")) return { ok: true, json: async () => ({ formatVersion: 4, shards: {} }) };
     apiAttempts += 1;
     if (apiAttempts === 1) throw new Error("Temporary network failure");
     return { ok: true, json: async () => [] };

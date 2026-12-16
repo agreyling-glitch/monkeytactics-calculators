@@ -120,11 +120,11 @@ test("site directories and privacy disclosures describe password checks and QR l
   const directory = fs.readFileSync(path.join(siteRoot, "tools", "index.html"), "utf8");
   const decoder = fs.readFileSync(path.join(siteRoot, "tools", "qr-code-decoder.html"), "utf8");
 
-  assert.match(privacy, /Last updated: August 29, 2026/);
+  assert.match(privacy, /Last updated: December 16, 2026/);
   assert.match(privacy, /Only the first five characters[\s\S]*Pwned Passwords range API/);
   assert.match(privacy, /IndexedDB cache for up to 24 hours/);
-  assert.match(privacy, /MonkeyTactics privacy proxy[\s\S]*resolve its final destination for your review/);
-  assert.match(privacy, /header-only requests/);
+  assert.match(privacy, /QR images[\s\S]*decoded locally and are not uploaded/);
+  assert.doesNotMatch(privacy, /complete decoded link is sent|MonkeyTactics privacy proxy/);
 
   assert.match(productivity, /passwords up to 2,048 characters/);
   assert.match(productivity, /privately check known breach exposure/);
@@ -132,11 +132,13 @@ test("site directories and privacy disclosures describe password checks and QR l
   assert.match(directory, /password generator analyzer checker breach pwned entropy/);
   assert.match(directory, /Generate, analyze, and check breach exposure/);
 
-  assert.match(decoder, /A single decoded web link is sent to the MonkeyTactics privacy proxy/);
   assert.match(decoder, /Links in multi-code results remain unchecked until you choose an action/);
-  assert.match(decoder, /The proxy uses header-only requests/);
   const decoderStructuredData = JSON.parse(decoder.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.match(JSON.stringify(decoderStructuredData), /MonkeyTactics privacy proxy/);
+  const decoderBody = decoder.slice(decoder.indexOf("<body"));
+  for (const disclosure of [privacy, decoderBody, JSON.stringify(decoderStructuredData)]) {
+    assert.match(disclosure, /Decoded web links are not sent to a redirect resolver/);
+    assert.match(disclosure, /Final destination resolution is disabled/);
+  }
 });
 
 test("credential analytics reports character distribution and Shannon entropy", () => {
