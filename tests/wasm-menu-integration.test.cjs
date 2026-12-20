@@ -413,7 +413,7 @@ test("the OCR Utility uses the premium private recognition presentation", () => 
   assert.match(html, /meta property="og:title"/);
   assert.match(html, /"@type": "WebApplication"/);
   assert.match(html, /"@type": "FAQPage"/);
-  assert.match(html, /"dateModified": "2026-08-26"/);
+  assert.match(html, /"dateModified": "2026-12-20"/);
   assert.match(html, /class="premium-tool-page ocr-tool-page"/);
   assert.match(html, /class="premium-tool-hero"/);
   assert.match(html, /class="ocr-workspace-intro"/);
@@ -530,7 +530,7 @@ test("the OCR Utility uses the premium private recognition presentation", () => 
   assert.match(productivity, /HEIC and HEIF\s+images are converted in the browser/);
   assert.match(productivity, /https:\/\/monkeytactics\.com\/tools\/ocr-utility"/);
   assert.match(wordCounter, /Extract editable text from images, HEIC files, PDFs/);
-  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>2026-08-26<\/lastmod>/);
+  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>2026-12-20<\/lastmod>/);
   assert.doesNotMatch(html, /Top Display Ad/);
   assert.equal((html.match(/class="ad-container"/g) || []).length, 0);
 });

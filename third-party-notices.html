@@ -14,7 +14,7 @@
         content="Source, license, attribution, and trademark notices for third-party data used by MonkeyTactics.">
   <meta name="robots" content="noindex, follow">
   <meta name="author" content="MonkeyTactics">
-  <meta name="date" content="2026-09-12">
+  <meta name="date" content="2026-12-20">
   <link rel="canonical" href="https://monkeytactics.com/third-party-notices">
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars">
 
@@ -127,7 +127,7 @@
     </section>
 
     <div class="notice-body">
-      <span class="last-updated">Last updated: September 12, 2026</span>
+      <span class="last-updated">Last updated: December 20, 2026</span>
 
       <section class="notice-section" aria-labelledby="overview-heading">
         <h2 id="overview-heading">Overview</h2>
@@ -206,7 +206,7 @@
 
         <h3>zxing-wasm 2.2.2 and ZXing-C++</h3>
         <ul>
-          <li>Purpose: Cross-browser local QR decoding fallback</li>
+          <li>Purpose: Local QR and barcode decoding for the QR Code Decoder and OCR Utility</li>
           <li>Distribution: Self-hosted JavaScript and WebAssembly reader assets</li>
           <li>Licenses: zxing-wasm is MIT; ZXing-C++ is Apache License 2.0</li>
           <li>Sources: <a href="https://github.com/Sec-ant/zxing-wasm" rel="external">zxing-wasm</a> and <a href="https://github.com/zxing-cpp/zxing-cpp" rel="external">ZXing-C++</a></li>
@@ -216,18 +216,25 @@
 
         <h3>heic-to 1.5.2</h3>
         <ul>
-          <li>Purpose: Browser-local HEIC/HEIF conversion for the QR Code Decoder</li>
+          <li>Purpose: Browser-local HEIC/HEIF conversion for the QR Code Decoder and OCR Utility</li>
           <li>License: GNU Lesser General Public License 3.0 or later</li>
           <li>Distribution: Self-hosted JavaScript bundle</li>
           <li>Source: <a href="https://github.com/hoppergee/heic-to" rel="external">github.com/hoppergee/heic-to</a></li>
           <li><a href="/licenses/heic-to-LGPL-3.0.txt">View the complete LGPL notice</a></li>
         </ul>
 
-        <h3>Tesseract.js 5.x</h3>
+        <h3>UTIF.js 3.1.0 and pako 2.1.0</h3>
+        <ul>
+          <li>The OCR Utility uses these self-hosted libraries to decode TIFF scans in your browser.</li>
+          <li><a href="/assets/js/vendor/utif-3.1.0/LICENSE">UTIF.js MIT notice</a></li>
+          <li><a href="/assets/js/vendor/pako-2.1.0/LICENSE">pako MIT notice</a></li>
+        </ul>
+
+        <h3>Tesseract.js 5.1.1</h3>
         <ul>
           <li>Purpose: Client-side optical character recognition in the OCR Utility</li>
           <li>License: Apache License 2.0</li>
-          <li>Distribution: Loaded from jsDelivr by the OCR Utility</li>
+          <li>Distribution: Self-hosted OCR engine, worker and language models for 44 languages</li>
           <li>Source:
             <a href="https://github.com/naptha/tesseract.js" rel="external">
               github.com/naptha/tesseract.js
@@ -240,7 +247,7 @@
 
         <h3>PDF.js 5.7.284</h3>
         <ul>
-          <li>Purpose: Browser-local PDF page rendering for the OCR Utility</li>
+          <li>Purpose: Local PDF text extraction and page rendering for the OCR Utility</li>
           <li>License: Apache License 2.0</li>
           <li>Distribution: Self-hosted JavaScript module and worker</li>
           <li>Source: <a href="https://github.com/mozilla/pdf.js" rel="external">github.com/mozilla/pdf.js</a></li>

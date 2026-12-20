@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="Extract text from images and PDFs with free private browser OCR. Supports PNG, JPG, HEIC, PDF, camera capture, precision cropping, and multi-region OCR.">
+  <meta name="description" content="Extract text from images and PDFs in 44 languages. Read multi-page TIFF scans, edit text and save searchable PDFs or CSV files in your browser.">
   <meta name="robots" content="index, follow">
   <title>Free Online OCR for Images &amp; PDFs | MonkeyTactics</title>
   <link rel="canonical" href="https://monkeytactics.com/tools/ocr-utility">
@@ -12,10 +12,10 @@
   <meta property="og:site_name" content="MonkeyTactics">
   <meta property="og:url" content="https://monkeytactics.com/tools/ocr-utility">
   <meta property="og:title" content="Free Online OCR for Images &amp; PDFs">
-  <meta property="og:description" content="Convert images, scans, HEIC files, and PDFs to editable text privately in your browser with advanced cropping and multi-region OCR.">
+  <meta property="og:description" content="Extract text from images and PDFs in 44 languages. Read multi-page TIFF scans, edit text and save searchable PDFs or CSV files in your browser.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free Online OCR for Images &amp; PDFs">
-  <meta name="twitter:description" content="Private browser OCR with PDF and HEIC support, precision cropping, perspective correction, and multi-region text extraction.">
+  <meta name="twitter:description" content="Extract text from images and PDFs in 44 languages. Read multi-page TIFF scans, edit text and save searchable PDFs or CSV files in your browser.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,16 +34,22 @@
     "name": "Free Online OCR Utility",
     "alternateName": "Image and PDF to Text Converter",
     "url": "https://monkeytactics.com/tools/ocr-utility",
-    "description": "Private browser-based OCR that extracts editable English text from PNG, JPG, HEIC, HEIF, PDF, clipboard, URL, and camera images.",
+    "description": "Extract text from images and PDFs in 44 languages. Read multi-page TIFF scans, edit text and save searchable PDFs or CSV files in your browser.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires a modern browser with JavaScript and WebAssembly",
-    "dateModified": "2026-08-26",
+    "dateModified": "2026-12-20",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "featureList": [
-      "Local image-to-text OCR",
-      "PNG, JPG, HEIC, HEIF, and PDF input",
+      "Local image-to-text OCR in 44 languages, including mixed-language documents",
+      "Fast, Balanced and High Accuracy modes with orientation checks and word voting",
+      "Searchable PDF export, editable tables and receipt CSV",
+      "Local QR and barcode detection with source highlights, duplicate labels, CSV and JSON downloads",
+      "Optional offline language packages and shadow removal",
+      "Batch extraction for images, multi-page TIFF scans and PDFs with embedded or scanned text",
+      "Linked source and text review with synchronized scrolling and low-confidence word highlighting",
+      "PNG, JPEG, JFIF, WebP, AVIF, BMP, GIF, TIF, TIFF, HEIC, HEIF and PDF input",
       "Clipboard, image URL, and camera input",
       "Freeform and aspect-ratio cropping",
       "Perspective correction and rotation",
@@ -60,18 +66,74 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is my uploaded image private?",
+        "name": "Do my images and PDFs stay private?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Uploaded, pasted, camera, HEIC, and PDF content is processed locally in the browser and is not sent to or stored by a MonkeyTactics application server."
+          "text": "Your browser processes files, pasted images and camera captures locally. The tool does not upload them to MonkeyTactics. When you enter an image URL, your browser contacts that host directly. See our Privacy Policy for more information."
         }
       },
       {
         "@type": "Question",
-        "name": "What image formats can the OCR utility read?",
+        "name": "Which file formats can I use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The OCR utility accepts PNG, JPG, JPEG, HEIC, HEIF, and PDF files up to 20 MB, plus pasted images, direct HTTPS image URLs, and camera captures."
+          "text": "Upload PNG, JPEG (JPG or JFIF), WebP, AVIF, BMP, GIF, TIFF (TIF), HEIC, HEIF or PDF files up to 20 MB each. AVIF requires browser support. The tool reads the first frame of animated images and converts HEIC and HEIF locally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I extract text from a multi-page TIFF or PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload the file and choose Extract all. TIFF pages appear as separate images, limited to 40 megapixels each. For PDFs, the tool reads embedded text first and uses OCR on scanned pages. If a page has both text and images, choose Run page OCR to read the whole page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I read QR codes and barcodes in a scan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enable QR & barcodes before extraction. Choose High Accuracy for small codes. Use Locate to see a code in Review or Reveal to inspect its value. Links never open automatically. CSV and JSON downloads include full values, separate from the OCR text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate is browser-based OCR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fast reads each region once. Balanced uses automatic cleanup to retry difficult scans and recheck uncertain words. High Accuracy checks four orientations and compares three readings, so it takes longer. All modes use the languages you select. Check names and amounts against the original, especially on blurry or handwritten pages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the first OCR scan take longer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your browser downloads the OCR engine and selected language models directly from MonkeyTactics when needed. It can reuse cached models on later scans. Files stay on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I read more than one language in a document?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose the main language first, then use Add language for each additional language in the document. The same selection applies to all images, TIFF pages and scanned PDF pages in a batch. For best results, select only the languages present. If you change languages, run OCR again on a completed item to replace its text. Embedded PDF text is read directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Tesseract.js and how does it power this tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tesseract.js runs the open-source Tesseract OCR engine in your browser using JavaScript and WebAssembly. A background worker uses the languages you select to identify words and lines. You do not need an account or API key."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I improve an inaccurate result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Crop the image with a little space around the text, trim uniform black or white borders, correct sideways pages or perspective distortion, and choose the closest layout and content presets. For difficult photos, try Adaptive black & white. Large, dark text on a light background usually works best."
         }
       },
       {
@@ -79,7 +141,7 @@
         "name": "Can OCR extract text from multiple parts of an image?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Automatic text-region detection finds text blocks, and Multi-Region Mode recognizes every retained region independently before combining the extracted text in order."
+          "text": "Yes. Choose Auto-Detect Text Region to find text blocks, then adjust or remove individual regions. Enable Multi-Region Mode to recognize every retained region independently and combine the extracted text in region order."
         }
       },
       {
@@ -87,7 +149,7 @@
         "name": "Can I straighten a photographed receipt or document?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The crop editor includes manual rotation, automatic deskew, four-corner perspective correction, edge snapping, grid guides, and automatic border trimming."
+          "text": "Yes. Rotate the source when it is sideways, use Auto Deskew for slight text angles, or enable Perspective Correction and drag the four diamond-shaped handles onto the document corners. Preview shows the corrected rectangular image before OCR."
         }
       }
     ]
@@ -826,7 +888,7 @@
     .crop-primary-actions { display: flex; align-items: center; gap: 7px; }
     .crop-toolbar-right { justify-content: flex-end; }
     .crop-toolbar-zoom { justify-content: center; }
-    .pdf-page-controls { grid-column: 2; grid-row: 2; justify-content: center; color: var(--muted); font-size: 0.74rem; }
+    .pdf-page-controls { justify-content: center; color: var(--muted); font-size: 0.74rem; }
     .crop-primary-actions { grid-column: 2; justify-content: center; }
     .crop-bottom-bar > .toolbar-button { grid-column: 3; justify-self: end; }
 
@@ -1111,6 +1173,197 @@
       accent-color: var(--green);
     }
 
+    .actions, .output-actions { flex-wrap: wrap; }
+    .reader-bar:not([hidden]), #reviewTools:not([hidden]), .uncertain:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .reader-bar {
+      grid-column: 1 / -1;
+      padding: 14px clamp(14px, 3vw, 30px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(3, 9, 6, 0.38);
+      font-size: .82rem;
+    }
+    .reader-bar .quality-control, .range-field {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .document-tools, .offline-tools {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-top: 16px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+    .offline-tools { margin: 0; border: 0; padding: 0; flex: 1 0 100%; }
+    .offline-tools summary, .document-tools summary {
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .document-tools p, .offline-tools p { margin: 8px 0; }
+    .export-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .export-row .toolbar-button { min-height: 36px; }
+    #saveCsv { align-self: flex-end; min-height: 38px; }
+    .export-row [hidden], .document-tools[hidden] { display: none; }
+    #gridViewport { max-height: 320px; overflow: auto; margin-top: 10px; }
+    #gridViewport table { border-collapse: collapse; width: 100%; }
+    #gridViewport td { border: 1px solid var(--line); padding: 0; }
+    #gridViewport input {
+      background: transparent;
+      font: inherit;
+      border: none;
+      color: var(--text);
+      min-width: 72px;
+      width: 100%;
+      padding: 8px;
+    }
+    #gridViewport td:first-child input { min-width: 82px; }
+    #gridViewport tr:first-child { background: rgba(74, 222, 128, .1); }
+    #gridViewport table.receipt td:nth-child(2) input { min-width: 110px; }
+    #gridViewport table.receipt tr:first-child input { font-weight: 700; color: var(--green); }
+    @media (max-width: 560px) {
+      #gridViewport input { min-height: 42px; padding: 6px; }
+    }
+    #gridViewport input:focus { outline: 1px solid var(--green); outline-offset: -2px; }
+    #gridViewport tr:nth-child(odd) { background: rgba(74, 222, 128, .05); }
+    .language-picker, #extraLanguages {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .language-picker { flex: 1 0 100%; min-width: 0; }
+    .language-picker .quality-control { max-width: 100%; }
+    .language-picker #addLanguage { color: var(--green); }
+    #languageHint { flex-basis: 100%; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+    #extraLanguages:empty { display: none; }
+    #extraLanguages button {
+      padding: 7px 11px;
+      border: 1px solid rgba(74, 222, 128, .38);
+      border-radius: 2rem;
+      background: rgba(74, 222, 128, .09);
+      color: var(--text);
+      font-size: .8rem;
+      cursor: pointer;
+    }
+    #extraLanguages button:hover { border-color: var(--green); }
+    #extraLanguages button:disabled { opacity: .6; cursor: default; }
+    .reader-bar select, #pageRange { width: auto; max-width: 100%; }
+    #itemJump, #pageRange {
+      width: 9rem;
+      border-radius: .5rem;
+      border: 1px solid var(--line);
+      padding: 10px;
+      background: rgba(2, 6, 23, .6);
+      color: var(--text);
+    }
+    #itemJump { width: 4.5rem; padding: 8px; }
+    .reader-bar .button { min-height: 38px; padding: 8px 14px; font-size: .82rem; }
+    .ocr-tool-page .reader-bar.ocr-settings { column-gap: 12px; }
+    .scan-options { display: grid; gap: 5px; }
+    .scan-options .quick-option { margin: 0; }
+    @media (max-width: 650px) {
+      .scan-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; width: 100%; }
+    }
+    .reader-bar .accuracy-picker select { min-width: 139px; }
+    #accuracyHint { flex-basis: 100%; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    @media (max-width: 540px) {
+      .reader-bar .accuracy-picker { flex: 1 0 100%; justify-content: space-between; }
+      .reader-bar .accuracy-picker select { flex: 1; }
+    }
+    .reader-bar .toolbar-button[hidden], .uncertain[hidden], #reviewTools[hidden] { display: none; }
+    .batch-note { flex: 1 0 100%; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+    #batchCount { color: var(--green); margin-left: .5em; }
+    #reviewToggle { margin-left: auto; }
+    #reviewTools { min-height: 38px; margin-bottom: 12px; }
+    #reviewTools strong { margin-right: auto; }
+    .reviewing .source-panel > :not(#reviewTools, #preview, #fileMeta, #status) { display: none !important; }
+    .reviewing #preview {
+      overflow: auto;
+      height: 58vh;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+      touch-action: none;
+      user-select: none;
+    }
+    .reviewing #preview.can-pan { cursor: grab; }
+    .reviewing #preview.can-pan.is-panning { cursor: grabbing; }
+    #reviewTools { gap: 8px; }
+    #reviewTools label { display: flex; align-items: center; gap: 4px; font-size: .78rem; color: var(--muted); cursor: pointer; }
+    #reviewTools input { margin: 0; accent-color: var(--green); }
+    #reviewTools [hidden] { display: none; }
+    #reviewFit { min-width: 54px; }
+    .reviewing #preview { position: relative; overflow-anchor: none; }
+    #reviewBoxes { position: absolute; pointer-events: none; overflow: hidden; }
+    #reviewBoxes span { position: absolute; border-radius: 2px; }
+    #reviewBoxes .qr, #reviewBoxes .barcode { box-shadow: inset 0 0 0 2px currentColor; }
+    #reviewBoxes .qr { color: #1672df; background: #1672df25; }
+    #reviewBoxes .barcode { color: #8835cf; background: #8835cf25; }
+    #reviewBoxes span[data-number]::after {
+      content: attr(data-number); position: absolute; left: 0; top: 0; background: #172340;
+      color: white; font: 700 11px/18px system-ui; padding-inline: 5px; border-radius: 3px;
+    }
+    #reviewBoxes .chosen { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    #codePanel summary { cursor: pointer; font-weight: 700; }
+    #codePanel [hidden] { display: none; }
+    #codePanel .toolbar-button { min-height: 34px; font-size: .78rem; }
+    #codeList { max-height: 390px; overflow: auto; }
+    .code-card { padding: 12px; margin: 5px 2px 10px; background: #0a1323; border-radius: 8px; border-left: 3px solid #60a5fa; }
+    .code-card.linear { border-left-color: #c084fc; }
+    .code-card.chosen { outline: 1px solid var(--gold); }
+    .code-card strong { color: #e3ecf8; }
+    .code-value { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+    #rescanCodes { margin-top: 10px; }
+    #reviewBoxes .warning { background: #f59e0b42; box-shadow: 0 0 0 1.5px #ce7900; }
+    #reviewBoxes .selected { background: #00cdbd40; box-shadow: 0 0 0 2px #008978, 0 0 0 3px #fff; }
+    #highlights .linked { background: #2dd4bf4a; box-shadow: 0 0 0 1px #2dd4bf; border-radius: 2px; }
+    @media (max-width: 440px) {
+      #reviewTools { gap: 6px; }
+      #reviewTools label { font-size: .72rem; }
+      #reviewTools strong { font-size: .82rem; }
+      #reviewTools .toolbar-button { padding-inline: 7px; }
+    }
+    @media (max-width: 360px) {
+      #reviewTools strong { display: none; }
+      #reviewTools { justify-content: space-between; }
+    }
+    .reviewing #preview img { width: 100%; max-width: none; height: 100%; }
+    .reviewing #output { height: 58vh; }
+    .reviewing .panel-heading { min-height: 38px; margin-bottom: 12px; align-items: center; }
+    .reviewing .trust-row { display: none; }
+    .uncertain { justify-content: space-between; margin-top: 10px; color: #fcd580; font-size: .8rem; }
+    #highlights {
+      unicode-bidi: plaintext;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: transparent;
+      pointer-events: none;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      border: 1px solid transparent;
+      padding: 20px;
+      font: .9rem/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    #highlights mark { color: transparent; background: rgba(251, 191, 36, .22); border-bottom: 1px solid #fbbf24; }
+    @media (max-width: 820px) {
+      .reviewing #preview { height: 32vh; min-height: 150px; }
+      .reviewing #output { height: 36vh; min-height: 170px; }
+      .reviewing .panel { padding: 12px; }
+      #reviewToggle { margin-left: 0; }
+    }
+    .pdf-page-controls[hidden] { display: none; }
+    .pdf-page-controls { flex-wrap: wrap; }
+    .output-actions .result-stat { flex: 1 1 auto; }
     .actions {
       display: flex;
       gap: 10px;
@@ -1640,7 +1893,6 @@
       .crop-toolbar-left { justify-content: space-between; grid-column: 1 / -1; }
       .crop-toolbar-left .toolbar-button { min-height: 40px; }
       .crop-toolbar-zoom, .crop-toolbar-right { display: none; }
-      .pdf-page-controls { grid-column: 1 / -1; grid-row: 2; }
       .crop-workspace { position: relative; display: block; min-height: 0; overflow: hidden; }
       .crop-stage { height: 100%; min-height: 0; padding: 10px; }
       .crop-stage-heading { display: block; }
@@ -1686,6 +1938,9 @@
   </style>
   <link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-12">
   <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/shared/focus-mode.css?v=20260829-2">
+  <link rel="stylesheet" href="/assets/css/tools/ocr-utility.css?v=2">
+  <script data-ocr-offline src="/assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
 </head>
 
 <body class="premium-tool-page ocr-tool-page">
@@ -1693,49 +1948,179 @@
     <div id="mt-header"></div>
     <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
 
-    <section class="premium-tool-hero" aria-labelledby="page-title">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/tools/#utilities">Utilities</a>
         <span class="sep" aria-hidden="true">/</span>
         <span aria-current="page">OCR Utility</span>
-      </nav>
+    </nav>
+    <section class="premium-tool-hero" aria-labelledby="page-title">
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Free private image and PDF to text converter</p>
-          <h1 id="page-title">Online OCR for Images and PDFs</h1>
-          <p class="premium-hero-copy">Extract editable text from screenshots, scanned PDFs, receipts, photos, PNG, JPG, HEIC, and HEIF files. Correct the crop, rotation, perspective, and text regions before private in-browser recognition.</p>
-          <div class="premium-hero-pills" aria-label="OCR Utility features"><span>Local Tesseract.js OCR</span><span>PDF &amp; HEIC support</span><span>Precision multi-region cropping</span></div>
+          <p class="premium-eyebrow">OCR Utility</p>
+          <h1 id="page-title">Turn images and PDFs into <span>editable text</span></h1>
+          <p class="premium-hero-copy">Read scans, screenshots and receipts in 44 languages. Copy the text or save a searchable PDF.</p>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>From pixels to language</span><strong>Images <i>meet</i> editable text</strong><small>Focus the frame. Extract what matters.</small></div>
+        <svg class="scan-art" viewBox="0 0 300 168" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#2a5868"/><stop offset="1" stop-color="#0e253b"/></linearGradient>
+            <linearGradient id="laser" x2="1" y2="0"><stop stop-color="#2dd4bf" stop-opacity="0"/><stop offset=".45" stop-color="#92fff0"/><stop offset=".7" stop-color="#f5b942"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2dd4bf" stop-opacity="0"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".38"/></linearGradient>
+          </defs>
+          <g stroke="#5eead4" stroke-opacity=".16">
+            <circle cx="158" cy="84" r="73"/><circle cx="158" cy="84" r="95" stroke-dasharray="2 6"/><circle cx="158" cy="84" r="120"/>
+            <path d="M0 84h300M158 0v168" stroke-dasharray="2 6"/>
+          </g>
+          <g transform="translate(109 22)" stroke-linejoin="round" stroke-linecap="round">
+            <rect width="94" height="122" rx="9" transform="rotate(-13 47 61)" fill="#102e40" stroke="#327484"/>
+            <path d="M10 0h59l25 25v87a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10V10A10 10 0 0 1 10 0Z" fill="url(#paper)" stroke="#78dbdc"/>
+            <path d="M69 0v17q0 8 8 8h17" fill="#2a5b69" stroke="#78dbdc"/>
+            <path d="M17 26h28M17 39h58M17 51h45" stroke="#98dedd" stroke-width="4"/>
+            <text x="46" y="103" text-anchor="middle" fill="#ffda88" font-family="Georgia,serif" font-size="43" font-weight="bold">Aa</text>
+            <path d="M-18 18h-12v14m0 54v14h12m132-82h12v14m0 54v14h-12" stroke="#5eead4" stroke-width="3"/>
+            <path fill="url(#beam)" d="M-27 34h151v32H-27z"/>
+            <path stroke="url(#laser)" stroke-width="3" d="M-64 66h222"/>
+            <circle fill="#ffdc83" cx="122" cy="66" r="3"/>
+          </g>
+        </svg>
       </div>
     </section>
 
-    <section class="workspace" aria-labelledby="ocr-workspace-heading">
-      <div class="ocr-workspace-intro"><div class="premium-section-kicker">01 / Extract</div><h2 id="ocr-workspace-heading">Convert an image or PDF to editable text</h2><p>Upload a file, paste a screenshot, enter an image URL, or use your camera. Refine one or more text regions, then review and copy the locally recognized result.</p></div>
+    <section id="ocrWorkspace" class="workspace" data-focus-mode data-focus-mode-label="OCR Utility" aria-labelledby="ocr-workspace-heading">
+      <div class="ocr-workspace-intro">
+        <span class="workspace-icon"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20M7 8h10M7 16h6"/></svg></span>
+        <div><div class="premium-section-kicker" id="workspaceStage">01 / Extract</div><h2 id="ocr-workspace-heading">Document workspace</h2></div>
+        <span class="privacy-note"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> Files stay on this device</span>
+      </div>
+      <div class="reader-bar ocr-settings">
+        <div class="language-picker">
+          <label class="quality-control" for="ocrLanguage">Primary language
+            <select id="ocrLanguage" aria-describedby="languageHint">
+              <option value="eng">English</option>
+              <option value="afr">Afrikaans</option>
+              <option value="ara">Arabic</option>
+              <option value="ben">Bengali</option>
+              <option value="bul">Bulgarian</option>
+              <option value="cat">Catalan</option>
+              <option value="chi_sim">Chinese (Simplified)</option>
+              <option value="chi_tra">Chinese (Traditional)</option>
+              <option value="hrv">Croatian</option>
+              <option value="ces">Czech</option>
+              <option value="dan">Danish</option>
+              <option value="nld">Dutch</option>
+              <option value="est">Estonian</option>
+              <option value="fin">Finnish</option>
+              <option value="fra">French</option>
+              <option value="deu">German</option>
+              <option value="ell">Greek</option>
+              <option value="heb">Hebrew</option>
+              <option value="hin">Hindi</option>
+              <option value="hun">Hungarian</option>
+              <option value="ind">Indonesian</option>
+              <option value="ita">Italian</option>
+              <option value="jpn">Japanese</option>
+              <option value="kor">Korean</option>
+              <option value="lav">Latvian</option>
+              <option value="lit">Lithuanian</option>
+              <option value="msa">Malay</option>
+              <option value="nor">Norwegian</option>
+              <option value="fas">Persian</option>
+              <option value="pol">Polish</option>
+              <option value="por">Portuguese</option>
+              <option value="ron">Romanian</option>
+              <option value="rus">Russian</option>
+              <option value="srp">Serbian (Cyrillic)</option>
+              <option value="slk">Slovak</option>
+              <option value="slv">Slovenian</option>
+              <option value="spa">Spanish</option>
+              <option value="swe">Swedish</option>
+              <option value="tam">Tamil</option>
+              <option value="tha">Thai</option>
+              <option value="tur">Turkish</option>
+              <option value="ukr">Ukrainian</option>
+              <option value="urd">Urdu</option>
+              <option value="vie">Vietnamese</option>
+            </select>
+          </label>
+          <label class="quality-control" for="addLanguage">
+            <span class="visually-hidden">Add a language for the same document</span>
+            <select id="addLanguage" aria-describedby="languageHint">
+              <option value="">+ Add language</option>
+            </select>
+          </label>
+          <div id="extraLanguages" aria-live="polite"></div>
+          <span id="languageHint">Add languages for mixed text. OCR loads only the languages you select.</span>
+        </div>
+        <label class="quality-control accuracy-picker" for="accuracyMode">Accuracy
+          <select id="accuracyMode" aria-describedby="accuracyHint">
+            <option value="fast">Fast</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="high">High Accuracy</option>
+          </select>
+        </label>
+        <div class="scan-options">
+          <label class="quality-toggle quick-option" title="Scan for QR codes and barcodes locally before image cleanup"><input id="detectCodes" type="checkbox" checked> QR &amp; barcodes</label>
+          <label class="quality-toggle quick-option" title="Extract the entire image or scanned page without opening the crop editor"><input id="quickExtract" type="checkbox"> Skip crop &amp; extract</label>
+        </div>
+        <button class="toolbar-button" id="reviewToggle" aria-pressed="false" type="button" hidden>Review &amp; zoom</button>
+        <details class="offline-tools" id="offlineTools">
+          <summary><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Offline access</summary>
+          <div class="offline-popover"><p id="offlineStatus" role="status">Save this tool and the selected languages for offline use.</p>
+          <div class="export-row">
+            <button class="toolbar-button" type="button" id="saveOffline">Save for offline use</button>
+            <button class="toolbar-button" type="button" id="removeOffline" hidden>Remove offline package</button>
+          </div></div>
+        </details>
+        <span id="accuracyHint" class="visually-hidden" aria-live="polite">Balanced retries difficult scans and rechecks uncertain words with automatic cleanup.</span>
+      </div>
+      <div class="reader-bar collection" id="collection" hidden>
+        <div class="crop-toolbar-group pdf-page-controls" id="pdfPageControls" aria-label="Document navigation" hidden>
+          <button class="toolbar-button icon-button" id="previousPdfPageButton" type="button" aria-label="Previous item">←</button>
+          <label class="range-field"><span id="itemKind">Page</span>
+            <input type="number" id="itemJump" min="1" value="1" aria-label="Go to item">
+            <span id="itemTotal"></span>
+          </label>
+          <button class="toolbar-button icon-button" id="nextPdfPageButton" type="button" aria-label="Next item">→</button>
+        </div>
+        <label class="range-field" for="pageRange"><span id="rangeLabel">Pages</span>
+          <input type="text" id="pageRange" placeholder="e.g. 1-3, 5" autocomplete="off" aria-describedby="batchHint">
+        </label>
+        <button class="button button-primary" id="extractBatch" type="button">Extract all</button>
+        <button class="button button-secondary" id="cancelBatch" type="button" hidden>Cancel batch</button>
+        <button class="button button-secondary" id="downloadBatch" type="button" disabled>Combined TXT</button>
+        <button class="button button-secondary" type="button" id="batchPdf" disabled>Combined PDF</button>
+        <div class="batch-note"><span id="batchHint">Leave the range blank to include all items. Extraction skips completed items. TXT and PDF downloads include completed items in the range.</span>
+          <strong id="batchCount" aria-live="polite"></strong>
+        </div>
+      </div>
+      <div class="panel source-panel">
       <div class="mode-switcher" role="tablist" aria-label="Choose an image source">
-        <button class="mode-tab" id="uploadTab" type="button" role="tab" aria-selected="true" aria-controls="uploadPanel">Upload</button>
-        <button class="mode-tab" id="pasteTab" type="button" role="tab" aria-selected="false" aria-controls="pastePanel" tabindex="-1">Paste</button>
-        <button class="mode-tab" id="urlTab" type="button" role="tab" aria-selected="false" aria-controls="urlPanel" tabindex="-1">Image URL</button>
-        <button class="mode-tab" id="cameraTab" type="button" role="tab" aria-selected="false" aria-controls="cameraPanel" tabindex="-1">Camera</button>
+        <button class="mode-tab" id="uploadTab" type="button" role="tab" aria-selected="true" aria-controls="uploadPanel"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Upload</button>
+        <button class="mode-tab" id="pasteTab" type="button" role="tab" aria-selected="false" aria-controls="pastePanel" tabindex="-1"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM9 12h6M9 16h4"/></svg>Paste</button>
+        <button class="mode-tab" id="urlTab" type="button" role="tab" aria-selected="false" aria-controls="urlPanel" tabindex="-1"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Image URL</button>
+        <button class="mode-tab" id="cameraTab" type="button" role="tab" aria-selected="false" aria-controls="cameraPanel" tabindex="-1"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Camera</button>
       </div>
 
-      <div class="panel">
         <div id="uploadPanel" role="tabpanel" aria-labelledby="uploadTab">
         <div class="panel-heading">
-          <h2>Upload an image</h2>
+          <h2>Upload images or a PDF</h2>
           <span class="step">Step 01</span>
         </div>
 
-        <input class="visually-hidden" id="fileInput" type="file" accept="image/png,image/jpeg,image/heic,image/heif,application/pdf,.png,.jpg,.jpeg,.heic,.heif,.pdf">
+        <input class="visually-hidden" id="fileInput" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.png,.jpg,.jpeg,.jfif,.webp,.avif,.bmp,.gif,.tif,.tiff,.heic,.heif,.pdf">
 
-        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-controls="fileInput" aria-label="Choose a PNG, JPG, HEIC, HEIF, or PDF file, or drag and drop one here">
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-controls="fileInput" aria-label="Choose images or a single PDF, or drag and drop files here">
           <div>
-            <div class="upload-icon" aria-hidden="true">↑</div>
-            <strong>Drop your image here</strong>
-            <span>or <em class="choose-text">browse your files</em></span><br>
-            <span>PNG, JPG, HEIC, HEIF, or PDF · up to 20 MB</span>
+            <svg class="source-art" viewBox="0 0 96 70" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <g transform="rotate(-14 47 37)"><rect x="18" y="7" width="43" height="53" rx="6" fill="#19394a" stroke="#498d96"/><path d="M26 19h23M26 26h20M26 33h14" stroke="#519caa" stroke-width="2"/></g>
+              <g transform="rotate(9 52 36)"><rect x="31" y="9" width="44" height="50" rx="6" fill="#173349" stroke="#64e8da" stroke-width="1.6"/><path d="M37 45l10-12 9 9 6-6 7 9v6H37z" fill="#2dd4bf" fill-opacity=".36" stroke="#5eead4"/><circle cx="60" cy="23" r="4" fill="#f5b942"/></g>
+              <path d="M8 13h8m-4-4v8M80 53h11m-5.5-5.5v11" stroke="#f5b942" stroke-width="1.8"/>
+            </svg>
+            <strong>Drop images or a PDF here</strong>
+            <span>PNG, JPG/JPEG, JFIF, WebP, AVIF, BMP, GIF, TIF/TIFF, HEIC, HEIF or PDF<br>Up to 20 MB each</span>
+            <span class="browse-cta"><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2zM2 10h20"/></svg> Choose files</span>
+            <span class="paste-tip">or paste a screenshot with <kbd>Ctrl</kbd> + <kbd>V</kbd></span>
           </div>
         </div>
 
@@ -1760,7 +2145,7 @@
           </div>
           <div class="source-option">
             <strong>Use a public image link</strong>
-            <p>Enter a direct HTTPS link to a PNG or JPEG. The image host must allow browser access.</p>
+            <p>Enter a direct HTTPS link to a supported image. The image host must allow browser access.</p>
             <div class="url-controls">
               <label class="visually-hidden" for="imageUrl">Image URL</label>
               <input id="imageUrl" type="url" inputmode="url" placeholder="https://example.com/image.jpg" autocomplete="url">
@@ -1819,11 +2204,6 @@
                 <span class="zoom-value" id="zoomValue">100%</span>
                 <button class="toolbar-button" id="resetZoomButton" type="button">Fit</button>
                 <button class="toolbar-button icon-button" id="zoomInButton" type="button" aria-label="Zoom in">+</button>
-              </div>
-              <div class="crop-toolbar-group pdf-page-controls" id="pdfPageControls" aria-label="PDF page navigation" hidden>
-                <button class="toolbar-button icon-button" id="previousPdfPageButton" type="button" aria-label="Previous PDF page">←</button>
-                <span id="pdfPageLabel">Page 1 of 1</span>
-                <button class="toolbar-button icon-button" id="nextPdfPageButton" type="button" aria-label="Next PDF page">→</button>
               </div>
               <div class="crop-toolbar-group crop-toolbar-right">
                 <button class="toolbar-button" id="undoCropButton" type="button" disabled>Undo</button>
@@ -1892,6 +2272,7 @@
 
                 <section class="crop-control-card">
                   <h4>Perspective correction</h4>
+                  <button class="sidebar-control" id="findDocument" type="button">Detect document edges</button>
                   <button class="sidebar-control" id="perspectiveButton" type="button" aria-pressed="false">Enable Perspective Correction</button>
                   <p>Drag the diamond corner handles on the crop box.</p>
                 </section>
@@ -1921,8 +2302,18 @@
           </div>
         </div>
 
+        <div id="reviewTools" hidden>
+          <strong>Source</strong>
+          <span id="reviewHint" class="visually-hidden">Select a word in either pane to locate it in the other. Scroll or pinch to zoom, drag to pan and double-click to fit.</span>
+          <label title="Keep the zoomed source and text in sync" hidden><input id="reviewSync" type="checkbox" checked>Sync</label>
+          <label title="Show uncertain words in amber on the source" hidden><input id="reviewFlags" type="checkbox" checked>Flags</label>
+          <button type="button" class="toolbar-button" id="reviewSmaller" aria-label="Zoom out of source">−</button>
+          <button type="button" class="toolbar-button" id="reviewFit" title="Fit source to window (or double-click the image)" aria-label="Fit source to window">Fit</button>
+          <button type="button" class="toolbar-button" id="reviewLarger" aria-label="Zoom into source">+</button>
+        </div>
         <div class="preview" id="preview" aria-label="Selected image preview">
           <img id="previewImage" alt="Preview of the selected image">
+          <div id="reviewBoxes" aria-hidden="true" hidden></div>
         </div>
 
         <div class="file-meta" id="fileMeta" hidden>
@@ -1930,7 +2321,6 @@
           <span id="fileSize"></span>
         </div>
 
-        <p class="preprocess-note"><strong>Automatic cleanup:</strong> text is resized, straightened, contrasted, and thresholded as needed before recognition.</p>
 
         <details class="quality-settings">
           <summary>Advanced OCR settings <span class="quality-summary-value" id="qualitySummary">Automatic</span></summary>
@@ -1940,6 +2330,9 @@
               <option value="auto">Automatic (recommended)</option>
               <option value="grayscale">Grayscale</option>
               <option value="threshold">Adaptive black &amp; white</option>
+              <option value="shadow">Remove shadows</option>
+              <option value="denoise">Reduce speckle noise</option>
+              <option value="sharpen">Sharpen soft text</option>
               <option value="original">Original colors</option>
             </select>
           </label>
@@ -1955,7 +2348,8 @@
           <label class="quality-control" for="contentMode">Content
             <select id="contentMode">
               <option value="text">Normal text</option>
-              <option value="receipt">Receipt or columns</option>
+              <option value="receipt">Receipt</option>
+              <option value="table">Table or columns</option>
               <option value="code">Code or serial number</option>
               <option value="numbers">Numbers only</option>
             </select>
@@ -1974,6 +2368,7 @@
 
         <div class="actions">
           <button class="button button-primary" id="runButton" type="button" disabled>Extract text</button>
+          <button class="button button-secondary" id="cancelOcr" type="button" hidden>Cancel OCR</button>
           <button class="button button-secondary" id="recropButton" type="button" disabled>Crop again</button>
           <button class="button button-secondary" id="resetButton" type="button" disabled>Reset</button>
         </div>
@@ -1981,10 +2376,13 @@
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="panel">
+      <div class="panel result-panel">
         <div class="panel-heading">
-          <h2>Extracted text</h2>
-          <span class="step">Step 02</span>
+          <h2><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>Extracted text</h2>
+          <div class="text-tools">
+            <button class="button button-secondary" id="downloadText" type="button" aria-label="Download TXT" title="Download text file" disabled><svg class="ocr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> TXT</button>
+            <button class="button button-secondary" id="copyButton" type="button" disabled>Copy text</button>
+          </div>
         </div>
 
         <div class="progress-wrap" id="progressWrap" aria-live="polite">
@@ -1998,34 +2396,75 @@
         </div>
 
         <div class="output-wrap">
+          <div id="highlights" dir="auto" aria-hidden="true"></div>
           <label class="visually-hidden" for="output">Extracted text</label>
-          <textarea id="output" spellcheck="true" placeholder="Your extracted text will appear here…" readonly></textarea>
+          <textarea id="output" dir="auto" spellcheck="true" placeholder=" " readonly></textarea>
+          <div class="empty-result" aria-hidden="true">
+            <svg viewBox="0 0 88 68" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13V7h8m32 0h8v6m0 42v6h-8m-32 0h-8v-6" stroke="#f5b942" stroke-width="2"/>
+              <path d="M29 20h29m-29 9h21m-21 9h29m-29 9h16" stroke="#647992" stroke-width="3"/>
+              <rect x="26" y="33" width="36" height="10" rx="2" fill="#f5b942" opacity=".25"/>
+              <path d="M29 38h29" stroke="#f2c573" stroke-width="3"/>
+            </svg>
+            <strong>Your text will appear here</strong>
+            <span>Review and edit before you copy or download.</span>
+          </div>
         </div>
 
+        <div class="uncertain" id="uncertain" hidden>
+          <span id="uncertainCount"></span>
+          <button type="button" id="nextUncertain" class="toolbar-button">Next word</button>
+        </div>
         <div class="output-actions">
           <span class="result-stat" id="resultStat">No text extracted yet</span>
-          <button class="button button-secondary" id="copyButton" type="button" disabled>Copy text</button>
+          <button class="button button-secondary" id="restoreResult" type="button" hidden>Restore previous</button>
         </div>
 
-        <div class="trust-row" aria-label="Privacy and processing details">
-          <div class="trust-item"><strong>Local processing</strong>Nothing is uploaded</div>
-          <div class="trust-item"><strong>Smart cleanup</strong>Sharper text contrast</div>
-          <div class="trust-item"><strong>Editable result</strong>Copy or revise freely</div>
+        <details class="document-tools" id="codePanel" hidden>
+          <summary id="codeSummary">QR &amp; barcodes</summary>
+          <p id="codeMessage" role="status"></p>
+          <div id="codeList"></div>
+          <div id="codeExports" hidden>
+            <p>Downloads include unmasked values. Check links before opening them.</p>
+            <div class="export-row">
+              <label id="codeScope" hidden><input id="allCodes" type="checkbox"> All scanned items</label>
+              <button type="button" class="toolbar-button" id="codeCsv">Download CSV</button>
+              <button type="button" class="toolbar-button" id="codeJson">Download JSON</button>
+            </div>
+          </div>
+          <button type="button" class="toolbar-button" id="rescanCodes">Scan codes again</button>
+        </details>
+        <div class="document-tools" id="documentExports" hidden>
+          <button class="button button-secondary" type="button" id="searchablePdf">Download searchable PDF</button>
+          <p>The PDF keeps the scan visible and uses the edited text for search. Text edits do not redact the image.</p>
+          <details id="structured">
+            <summary>Tables and receipts</summary>
+            <div class="export-row">
+              <label class="quality-control" for="gridMode">Extract as
+                <select id="gridMode"><option value="table">Table</option><option value="receipt">Receipt</option></select>
+              </label>
+              <button type="button" class="toolbar-button" id="saveCsv">Download CSV</button>
+            </div>
+            <p>Check the detected cells before downloading. Cell edits affect the CSV only. Editing the text above rebuilds the grid.</p>
+            <div id="gridViewport"></div>
+          </details>
         </div>
+        <p id="exportStatus" class="status" role="status"></p>
+        <div class="confidence-key"><i></i> Amber marks words initially below 75% confidence, including automatic corrections.</div>
       </div>
     </section>
 
     <section class="ocr-capabilities" aria-labelledby="capabilities-heading">
       <h2 id="capabilities-heading">Private OCR with document-grade cropping tools</h2>
-      <p>This free OCR converter prepares difficult scans before recognition and processes the source locally in your browser. Use it for receipts, invoices, labels, forms, ID cards, screenshots, and scanned document pages.</p>
+      <p>Use optical character recognition (OCR) to turn scans, photos and screenshots into editable text. In Review &amp; zoom, click a word in either pane to find it in the other. Amber boxes flag uncertain words. Scroll or pinch to zoom, drag to pan and double-click to fit. Turn off Sync to move the panes independently.</p>
       <div class="capability-grid">
         <article class="capability-card">
-          <h3>Convert images, HEIC, and PDF pages</h3>
-          <p>Open PNG, JPG, JPEG, HEIC, HEIF, or PDF files up to 20 MB. You can also paste a screenshot, load a direct image URL, or capture text with a camera.</p>
+          <h3>Process images, TIFF scans and PDFs in batches</h3>
+          <p>Choose one PDF or several images, up to 20 MB each. Each page of a multi-page TIFF counts as one image. Choose Extract all or enter a range such as 1–3, 5. Save your edits before you reset, replace the files or leave the page.</p>
         </article>
         <article class="capability-card">
           <h3>Crop, rotate, deskew, and correct perspective</h3>
-          <p>Use freeform or aspect-locked cropping, zoom and pan, keyboard pixel nudging, edge snapping, grid guides, border trimming, manual rotation, and four-corner perspective correction.</p>
+          <p>The crop editor looks for a page outline against the background. Adjust the detected corners, retry with Detect document edges, or crop manually. Select Skip crop &amp; extract to read the full image.</p>
         </article>
         <article class="capability-card">
           <h3>Extract several text regions in one run</h3>
@@ -2033,15 +2472,15 @@
         </article>
         <article class="capability-card">
           <h3>Improve difficult text automatically</h3>
-          <p>Automatic preprocessing can resize small text, normalize contrast, deskew slight tilts, and retry grayscale, adaptive threshold, or original-color inputs when confidence is low.</p>
+          <p>Automatic cleanup can straighten tilted text, remove thin horizontal dividers and recheck uncertain words at two sizes. Choose Original colors to keep the dividers. For noisy or blurred images, try Reduce speckle noise or Sharpen soft text in Advanced OCR settings.</p>
         </article>
         <article class="capability-card">
-          <h3>Choose the document layout</h3>
-          <p>Recognition presets cover automatic pages, text blocks, sparse text, single lines, single words, receipts and columns, serial numbers, code, and numeric content.</p>
+          <h3>Export tables, receipts and searchable PDFs</h3>
+          <p>After extraction, open Tables and receipts. Under Extract as, choose Table or Receipt, check the cells and select Download CSV. To keep the original scan visible with searchable text, select Download searchable PDF.</p>
         </article>
         <article class="capability-card">
-          <h3>Keep uploaded documents private</h3>
-          <p>Image preparation and OCR run locally with JavaScript and WebAssembly. Uploaded, pasted, camera, HEIC, and PDF content is not sent to a MonkeyTactics application server.</p>
+          <h3>Local Tesseract.js OCR</h3>
+          <p>OCR runs in your browser. Open Offline access while connected to save this tool and your selected languages. Save again to add languages or get the latest version. You can open local files offline. Image links require a connection.</p>
         </article>
       </div>
     </section>
@@ -2055,36 +2494,48 @@
         <div class="faq-content">
           <ul class="faq-list">
             <li class="faq-item">
-              <h3>Is my uploaded image private?</h3>
-              <p>Yes. Uploaded, pasted, and camera images are processed locally and are never sent to MonkeyTactics or stored in a database. When you use an image URL, your browser retrieves it directly from that image host. See our <a href="/privacy">Privacy Policy</a> for more information.</p>
+              <h3>Do my images and PDFs stay private?</h3>
+              <p>Your browser processes files, pasted images and camera captures locally. The tool does not upload them to MonkeyTactics. When you enter an image URL, your browser contacts that host directly. See our <a href="/privacy">Privacy Policy</a> for more information.</p>
             </li>
             <li class="faq-item">
-              <h3>What image formats can the OCR utility read?</h3>
-              <p>The utility accepts uploaded PNG, JPG, JPEG, HEIC, HEIF, and PDF files up to 20 MB, plus pasted images and direct HTTPS image URLs whose hosts permit browser access. HEIC, HEIF, and PDF files are converted locally before OCR. Clear screenshots and sharp, evenly lit scans generally produce the best results.</p>
+              <h3>Which file formats can I use?</h3>
+              <p>Upload PNG, JPEG (JPG or JFIF), WebP, AVIF, BMP, GIF, TIFF (TIF), HEIC, HEIF or PDF files up to 20 MB each. AVIF requires browser support. The tool reads the first frame of animated images and converts HEIC and HEIF locally.</p>
+            </li>
+            <li class="faq-item">
+              <h3>How do I extract text from a multi-page TIFF or PDF?</h3>
+              <p>Upload the file and choose Extract all. TIFF pages appear as separate images, limited to 40 megapixels each. For PDFs, the tool reads embedded text first and uses OCR on scanned pages. If a page has both text and images, choose Run page OCR to read the whole page.</p>
+            </li>
+            <li class="faq-item">
+              <h3>Can I read QR codes and barcodes in a scan?</h3>
+              <p>Enable QR &amp; barcodes before extraction. Choose High Accuracy for small codes. Use Locate to see a code in Review or Reveal to inspect its value. Links never open automatically. CSV and JSON downloads include full values, separate from the OCR text.</p>
             </li>
             <li class="faq-item">
               <h3>How accurate is browser-based OCR?</h3>
-              <p>Accuracy depends on image quality, font clarity, text size, orientation, and contrast. Automatic cleanup can resize small text, correct slight skew, normalize dark backgrounds, and retry adaptive thresholding when confidence is low. Handwritten or highly stylized text may still be difficult to read.</p>
+              <p>Fast reads each region once. Balanced uses automatic cleanup to retry difficult scans and recheck uncertain words. High Accuracy checks four orientations and compares three readings, so it takes longer. All modes use the languages you select. Check names and amounts against the original, especially on blurry or handwritten pages.</p>
             </li>
             <li class="faq-item">
               <h3>Why does the first OCR scan take longer?</h3>
-              <p>The first scan downloads and initializes the Tesseract.js recognition engine and English language data in your browser. Later scans during the same session are usually faster because the worker remains ready.</p>
+              <p>Your browser downloads the OCR engine and selected language models directly from MonkeyTactics when needed. It can reuse cached models on later scans. Files stay on your device.</p>
+            </li>
+            <li class="faq-item">
+              <h3>Can I read more than one language in a document?</h3>
+              <p>Choose the main language first, then use Add language for each additional language in the document. The same selection applies to all images, TIFF pages and scanned PDF pages in a batch. For best results, select only the languages present. If you change languages, run OCR again on a completed item to replace its text. Embedded PDF text is read directly.</p>
             </li>
             <li class="faq-item">
               <h3>What is Tesseract.js and how does it power this tool?</h3>
-              <p><a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener noreferrer">Tesseract.js</a> is an open-source JavaScript and WebAssembly implementation of the Tesseract optical character recognition engine. It runs the recognition process inside a dedicated browser worker, using trained English language data to identify letters, words, and line structure in the preprocessed image. This allows the OCR Utility to extract text without sending the image to an application server or requiring an API key. Recognition quality still depends on the source image, so clean printed text generally performs better than handwriting, decorative fonts, or blurred photographs. Tesseract.js is provided under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="license noopener noreferrer">Apache License 2.0</a>, which permits use, modification, and distribution subject to the license terms.</p>
+              <p><a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener noreferrer">Tesseract.js</a> runs the open-source Tesseract OCR engine in your browser using JavaScript and WebAssembly. A background worker uses the languages you select to identify words and lines. You do not need an account or API key.</p>
             </li>
             <li class="faq-item">
               <h3>How can I improve an inaccurate result?</h3>
-              <p>Crop the image with a little space around the text, trim uniform black or white borders, correct sideways pages or perspective distortion, and choose the closest layout and content presets. For difficult photos, try Adaptive black &amp; white; larger dark text on a light background is typically recognized most reliably.</p>
+              <p>Crop the image with a little space around the text, trim uniform black or white borders, correct sideways pages or perspective distortion, and choose the closest layout and content presets. For difficult photos, try Adaptive black &amp; white. Large, dark text on a light background usually works best.</p>
             </li>
             <li class="faq-item">
               <h3>Can OCR extract text from multiple parts of an image?</h3>
-              <p>Yes. Auto-Detect Text Region finds text blocks without an eight-region limit, and each detected region can be edited or removed. Enable Multi-Region Mode to recognize every retained region independently and combine the extracted text in region order.</p>
+              <p>Yes. Choose Auto-Detect Text Region to find text blocks, then adjust or remove individual regions. Enable Multi-Region Mode to recognize every retained region independently and combine the extracted text in region order.</p>
             </li>
             <li class="faq-item">
               <h3>Can I straighten a photographed receipt or document?</h3>
-              <p>Yes. Rotate the source when it is sideways, use Auto Deskew for slight text angles, or enable Perspective Correction and drag the four yellow corner handles onto the document corners. Preview shows the corrected rectangular image before OCR.</p>
+              <p>Yes. Rotate the source when it is sideways, use Auto Deskew for slight text angles, or enable Perspective Correction and drag the four diamond-shaped handles onto the document corners. Preview shows the corrected rectangular image before OCR.</p>
             </li>
           </ul>
         </div>
@@ -2134,12 +2585,16 @@
     </nav>
   </footer>
 
-  <script src="/assets/js/vendor/heic-to-1.5.2.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script data-ocr-offline src="/assets/js/tools/ocr-documents.js?v=2"></script>
+  <script data-ocr-offline src="/assets/js/tools/ocr-accuracy.js?v=1"></script>
+  <script data-ocr-offline src="/assets/js/tools/ocr-codes.js?v=1"></script>
+  <script data-ocr-offline src="/assets/js/tools/ocr-offline.js?v=3"></script>
   <script>
     (function () {
       "use strict";
 
+      const OCR_ENGINE = "/assets/ocr/tesseract.js@5.1.1";
+      const OCR_MODELS = "/assets/ocr/models-4.0.0_best_int";
       const MAX_FILE_BYTES = 20 * 1024 * 1024;
       const MAX_CANVAS_EDGE = 2600;
       const MAX_CANVAS_PIXELS = 12_000_000;
@@ -2147,10 +2602,18 @@
       const MAX_CROP_ZOOM = 4;
       const OCR_BORDER = 16;
       const RETRY_CONFIDENCE = 85;
-      const ACCEPTED_TYPES = new Set([
-        "image/png", "image/jpeg", "image/heic", "image/heif",
-        "image/heic-sequence", "image/heif-sequence", "image/x-heic", "image/x-heif", "application/pdf"
-      ]);
+      const IMAGE_EXTENSIONS = {
+        "image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg", "image/pjpeg": "jpg", "image/jfif": "jfif",
+        "image/webp": "webp", "image/avif": "avif", "image/avif-sequence": "avif", "image/gif": "gif",
+        "image/bmp": "bmp", "image/x-ms-bmp": "bmp", "image/tiff": "tif", "image/x-tiff": "tif",
+        "image/heic": "heic", "image/heif": "heif", "image/heic-sequence": "heic",
+        "image/heif-sequence": "heif", "image/x-heic": "heic", "image/x-heif": "heif"
+      };
+      const TIFF_SCRIPTS = [
+        "/assets/js/vendor/pako-2.1.0/pako_inflate.min.js",
+        "/assets/js/vendor/utif-3.1.0/UTIF.js",
+        "/assets/js/tools/ocr-tiff-worker.js?v=1"
+      ];
       const $ = (id) => document.getElementById(id);
 
       const elements = {
@@ -2214,7 +2677,10 @@
         pdfPageControls: $("pdfPageControls"),
         previousPdfPageButton: $("previousPdfPageButton"),
         nextPdfPageButton: $("nextPdfPageButton"),
-        pdfPageLabel: $("pdfPageLabel"),
+        itemKind: $("itemKind"),
+        itemJump: $("itemJump"),
+        itemTotal: $("itemTotal"),
+        cancelBatch: $("cancelBatch"),
         detectTextButton: $("detectTextButton"),
         detectTextStatus: $("detectTextStatus"),
         detectedRegionControls: $("detectedRegionControls"),
@@ -2239,7 +2705,41 @@
         progressBar: $("progressBar"),
         output: $("output"),
         resultStat: $("resultStat"),
+        ocrWorkspace: $("ocrWorkspace"),
+        ocrLanguage: $("ocrLanguage"),
+        addLanguage: $("addLanguage"),
+        extraLanguages: $("extraLanguages"),
+        languageHint: $("languageHint"),
+        collection: $("collection"),
+        pageRange: $("pageRange"),
+        rangeLabel: $("rangeLabel"),
+        extractBatch: $("extractBatch"),
+        downloadBatch: $("downloadBatch"),
+        batchCount: $("batchCount"),
+        reviewToggle: $("reviewToggle"),
+        reviewTools: $("reviewTools"),
+        reviewSmaller: $("reviewSmaller"),
+        reviewFit: $("reviewFit"),
+        reviewLarger: $("reviewLarger"),
+        highlights: $("highlights"),
+        uncertain: $("uncertain"),
+        uncertainCount: $("uncertainCount"),
+        nextUncertain: $("nextUncertain"),
+        accuracyMode: $("accuracyMode"),
+        quickExtract: $("quickExtract"),
+        cancelOcr: $("cancelOcr"),
+        restoreResult: $("restoreResult"),
+        downloadText: $("downloadText"),
         copyButton: $("copyButton"),
+        batchPdf: $("batchPdf"),
+        findDocument: $("findDocument"),
+        documentExports: $("documentExports"),
+        searchablePdf: $("searchablePdf"),
+        structured: $("structured"),
+        gridMode: $("gridMode"),
+        gridViewport: $("gridViewport"),
+        saveCsv: $("saveCsv"),
+        exportStatus: $("exportStatus"),
         preprocessMode: $("preprocessMode"),
         layoutMode: $("layoutMode"),
         contentMode: $("contentMode"),
@@ -2251,8 +2751,23 @@
       let objectUrl = "";
       let imageReady = false;
       let isRecognizing = false;
+      const itemResults = new Map();
+      const itemFailures = new Set();
+      let imageFiles = [];
+      let reviewing = false;
+      let reviewZoom = 1;
+      let processedPreview = "";
+      let flaggedWords = [];
+      let displayedText = "";
+      let documentLayout = null;
+      let gridTimer;
+      let batchProgress = "";
+      let recognitionStage = "";
+      let previousResult = null;
+      let currentJob = null;
+      let workerGeneration = 0;
       let worker = null;
-      let workerDictionaryMode = "";
+      let workerKey = "";
       let cameraStream = null;
       let activeMode = "upload";
       let cropSelection = null;
@@ -2289,7 +2804,7 @@
       let cropPanTranslateX = 0;
       let cropPanTranslateY = 0;
       let pdfDocument = null;
-      let pdfPageNumber = 1;
+      let itemNumber = 1;
       let pdfFileName = "";
       let isDetectingRegions = false;
       let detectionRequestId = 0;
@@ -2322,31 +2837,764 @@
         elements.progressBar.style.width = percent + "%";
         elements.progressValue.textContent = percent + "%";
         elements.progressTrack.setAttribute("aria-valuenow", String(percent));
-        if (label) elements.progressLabel.textContent = label;
+        if (label) elements.progressLabel.textContent = batchProgress + label;
       }
 
       function friendlyStage(status) {
         const stages = {
           "loading tesseract core": "Loading OCR engine…",
           "initializing tesseract": "Starting OCR engine…",
-          "loading language traineddata": "Loading English language data…",
+          "loading language traineddata": "Loading language data…",
           "initializing api": "Preparing recognition…",
           "recognizing text": "Reading image text…"
         };
         return stages[status] || "Processing image…";
       }
 
+      const reviewPane = elements.preview;
+      const reviewPointers = new Map();
+      let reviewStart = null;
+      let trackpadStart = null;
+      let reviewTap = null;
+      let reviewImageUrl = "";
+      let reviewLinks = [];
+      let selectedLink = null;
+      let codeScan = null;
+      // Page scans are independent of OCR completion (including unprocessed PDF previews).
+      const pageScans = new Map();
+      let selectedCode = -1;
+      const detectCodes = $("detectCodes");
+      const codePanel = $("codePanel");
+      const codeList = $("codeList");
+      const codeMessage = $("codeMessage");
+      let lastTextScroll = 0;
+      let lastSourceScroll = 0;
+      const reviewBoxes = $("reviewBoxes");
+      const reviewSync = $("reviewSync");
+      const reviewFlags = $("reviewFlags");
+
+      function reviewPoint(event) {
+        const rect = reviewPane.getBoundingClientRect();
+        return {
+          x: event.clientX - rect.left - reviewPane.clientLeft,
+          y: event.clientY - rect.top - reviewPane.clientTop
+        };
+      }
+
+      function reviewAnchor(point) {
+        return {
+          zoom: reviewZoom,
+          x: (reviewPane.scrollLeft + point.x) / reviewZoom,
+          y: (reviewPane.scrollTop + point.y) / reviewZoom
+        };
+      }
+
+      function zoomReview(factor, point = { x: reviewPane.clientWidth / 2, y: reviewPane.clientHeight / 2 },
+                          anchor = reviewAnchor(point)) {
+        reviewZoom = Math.max(1, Math.min(5, factor));
+        const size = reviewZoom === 1 ? "" : (reviewZoom * 100) + "%";
+        elements.previewImage.style.width = size;
+        elements.previewImage.style.height = size;
+        positionReviewBoxes();
+        // Keep the same source point under the cursor or moving pinch midpoint.
+        reviewPane.scrollLeft = reviewZoom === 1 ? 0 : anchor.x * reviewZoom - point.x;
+        reviewPane.scrollTop = reviewZoom === 1 ? 0 : anchor.y * reviewZoom - point.y;
+        lastSourceScroll = reviewPane.scrollTop;
+        reviewPane.classList.toggle("can-pan", reviewZoom > 1);
+        elements.reviewFit.textContent = size ? Math.round(reviewZoom * 100) + "%" : "Fit";
+        elements.reviewSmaller.disabled = reviewZoom === 1;
+        elements.reviewLarger.disabled = reviewZoom === 5;
+      }
+
+      reviewPane.addEventListener("dblclick", event => {
+        if (!reviewing || event.button !== 0) return;
+        event.preventDefault();
+        zoomReview(1);
+      });
+
+      reviewPane.addEventListener("wheel", event => {
+        if (!reviewing || !event.deltaY) return;
+        event.preventDefault();
+        if (trackpadStart || reviewPointers.size) return;
+        // Chromium and Firefox deliver trackpad pinches as Ctrl+wheel.
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? reviewPane.clientHeight : 1;
+        const delta = event.deltaY * unit * (event.ctrlKey ? 0.01 : 0.002);
+        zoomReview(reviewZoom * Math.exp(-delta), reviewPoint(event));
+      }, { passive: false });
+
+      // Safari on macOS reports trackpad pinches as gesture events.
+      reviewPane.addEventListener("gesturestart", event => {
+        if (!reviewing || reviewPointers.size) return;
+        event.preventDefault();
+        trackpadStart = reviewAnchor(reviewPoint(event));
+      }, { passive: false });
+      reviewPane.addEventListener("gesturechange", event => {
+        if (!trackpadStart) return;
+        event.preventDefault();
+        zoomReview(trackpadStart.zoom * event.scale, reviewPoint(event), trackpadStart);
+      }, { passive: false });
+      reviewPane.addEventListener("gestureend", () => { trackpadStart = null; });
+
+      function pointerCenter() {
+        const [a, b] = reviewPointers.values();
+        if (!b) return { ...a, distance: 1 };
+        return {
+          x: (a.x + b.x) / 2, y: (a.y + b.y) / 2,
+          distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y))
+        };
+      }
+
+      function resetReviewDrag() {
+        const point = reviewPointers.size ? pointerCenter() : null;
+        reviewStart = point && { ...reviewAnchor(point), distance: point.distance };
+        reviewPane.classList.toggle("is-panning", !!point);
+      }
+
+      reviewPane.addEventListener("pointerdown", event => {
+        if (!reviewing || event.button !== 0 || reviewPointers.size >= 2) return;
+        event.preventDefault();
+        reviewTap = reviewPointers.size ? null : reviewPoint(event);
+        reviewPane.setPointerCapture(event.pointerId);
+        reviewPointers.set(event.pointerId, reviewPoint(event));
+        resetReviewDrag();
+      });
+      reviewPane.addEventListener("pointermove", event => {
+        if (!reviewPointers.has(event.pointerId)) return;
+        reviewPointers.set(event.pointerId, reviewPoint(event));
+        const point = pointerCenter();
+        if (reviewTap && Math.hypot(point.x - reviewTap.x, point.y - reviewTap.y) > 5) reviewTap = null;
+        const before = reviewPane.scrollTop;
+        zoomReview(reviewStart.zoom * point.distance / reviewStart.distance, point, reviewStart);
+        if (reviewPointers.size === 1 && !reviewTap && before !== reviewPane.scrollTop) followSource();
+      });
+      for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        reviewPane.addEventListener(name, event => {
+          if (!reviewPointers.delete(event.pointerId)) return;
+          if (name === "pointerup" && reviewTap && (reviewLinks.length || codeScan?.codes.length)) selectSourceWord(reviewPoint(event));
+          reviewTap = null;
+          resetReviewDrag();
+        });
+      }
+      reviewPane.addEventListener("dragstart", event => {
+        if (reviewing) event.preventDefault();
+      });
+
+      function toggleReview(enabled) {
+        reviewing = enabled;
+        reviewPointers.clear();
+        reviewTap = null;
+        trackpadStart = null;
+        resetReviewDrag();
+        if (enabled) reviewPane.setAttribute("aria-describedby", "reviewHint");
+        else reviewPane.removeAttribute("aria-describedby");
+        elements.ocrWorkspace.classList.toggle("reviewing", enabled);
+        $("workspaceStage").textContent = enabled ? "02 / Review" : "01 / Extract";
+        elements.reviewToggle.setAttribute("aria-pressed", String(enabled));
+        elements.reviewToggle.textContent = enabled ? "Exit review" : "Review & zoom";
+        elements.reviewTools.hidden = !enabled;
+        zoomReview(1);
+        if (enabled) processedPreview = elements.previewImage.src;
+        setReviewSource();
+        paintHighlights();
+        elements.preview.scrollTop = elements.preview.scrollLeft = 0;
+      }
+
+      elements.reviewToggle.addEventListener("click", () => toggleReview(!reviewing));
+      elements.reviewSmaller.addEventListener("click", () => zoomReview(reviewZoom - 0.5));
+      elements.reviewLarger.addEventListener("click", () => zoomReview(reviewZoom + 0.5));
+      elements.reviewFit.addEventListener("click", () => zoomReview(1));
+
+      // Locate words in reading order so repeated words map to the correct occurrence.
+      function uncertainTokens(text, words = []) {
+        const ranges = [];
+        let cursor = 0;
+        for (const word of words) {
+          const token = word.text?.trim();
+          if (!token) continue;
+          const start = text.indexOf(token, cursor);
+          if (start < 0) continue;
+          cursor = start + token.length;
+          if (Number.isFinite(word.confidence) && word.confidence < 75) {
+            ranges.push({ start, end: cursor, word });
+          }
+        }
+        return ranges;
+      }
+
+      function uncertainWords(text, words) {
+        return uncertainTokens(text, words).map(({ start, end }) => ({ start, end }));
+      }
+
+      function adjustRanges(ranges, before, after) {
+        let start = 0;
+        while (start < before.length && before[start] === after[start]) start++;
+        let end = before.length;
+        const delta = after.length - end;
+        while (end > start && end + delta > start && before[end - 1] === after[end + delta - 1]) end--;
+        return ranges.flatMap(range => {
+          if (start === end && (range.start === start || range.end === start) &&
+              /^\S+$/.test(after.slice(start, start + delta))) {
+            return range.box ? [{ ...range, end: range.end + delta }] : [];
+          }
+          if (range.end <= start) return [range];
+          if (range.start >= end) return [{ ...range, start: range.start + delta, end: range.end + delta }];
+          // Keep a single edited word linked to its original box, but never
+          // guess at correspondence after a multi-word replacement.
+          if (range.box && start >= range.start && end <= range.end &&
+              /^\S+$/.test(after.slice(range.start, range.end + delta))) {
+            return [{ ...range, end: range.end + delta }];
+          }
+          return [];
+        });
+      }
+
+      function linkWords(text, words = []) {
+        const links = [];
+        let cursor = 0;
+        for (const box of words) {
+          const token = box.text.trim();
+          if (!token || !(box.w > 0 && box.h > 0)) continue;
+          const start = text.indexOf(token, cursor);
+          if (start < 0) continue;
+          cursor = start + token.length;
+          links.push({ start, end: cursor, box });
+        }
+        return links;
+      }
+
+      function setReviewSource() {
+        if (reviewImageUrl) URL.revokeObjectURL(reviewImageUrl);
+        reviewImageUrl = "";
+        if (!reviewing) {
+          if (processedPreview) elements.previewImage.src = processedPreview;
+          processedPreview = "";
+        } else if (documentLayout?.image) {
+          reviewImageUrl = URL.createObjectURL(documentLayout.image);
+          elements.previewImage.src = reviewImageUrl;
+        } else {
+          elements.previewImage.src = ocrSourceCanvas.toDataURL("image/jpeg", 0.94);
+        }
+      }
+
+      // Mirror object-fit: contain, including the margins around portrait scans.
+      function positionReviewBoxes() {
+        if (!reviewing || (!reviewLinks.length && !codeScan?.codes.length)) return;
+        const source = documentLayout?.image ? documentLayout : ocrSourceCanvas;
+        const w = reviewPane.clientWidth * reviewZoom, h = reviewPane.clientHeight * reviewZoom;
+        const scale = Math.min(w / source.width, h / source.height);
+        const width = source.width * scale, height = source.height * scale;
+        Object.assign(reviewBoxes.style, {
+          left: (w - width) / 2 + "px", top: (h - height) / 2 + "px",
+          width: width + "px", height: height + "px"
+        });
+      }
+
+      function outlineWord({ x, y, w, h }, kind) {
+        const marker = document.createElement("span");
+        marker.className = kind;
+        Object.assign(marker.style, {
+          left: x * 100 + "%", top: y * 100 + "%", width: w * 100 + "%", height: h * 100 + "%"
+        });
+        reviewBoxes.append(marker);
+        return marker;
+      }
+
+      function paintReviewBoxes() {
+        reviewBoxes.replaceChildren();
+        reviewBoxes.hidden = !reviewing || (!reviewLinks.length && !codeScan?.codes.length);
+        if (reviewing && codeScan) codeScan.codes.forEach((code, index) => {
+          const marker = outlineWord(code.box, code.format.includes("QRCode") ? "qr" : "barcode");
+          marker.dataset.number = index + 1;
+          marker.classList.toggle("chosen", index === selectedCode);
+        });
+        if (reviewing) elements.ocrWorkspace.classList.toggle("has-linked-words", !!reviewLinks.length);
+        reviewSync.parentElement.hidden = !reviewLinks.length;
+        const flags = reviewLinks.filter(link => link.marker.tagName === "MARK");
+        reviewFlags.parentElement.hidden = !flags.length;
+        if (reviewFlags.checked) for (const link of flags) outlineWord(link.box, "warning");
+        if (selectedLink) outlineWord(selectedLink.box, "selected");
+        positionReviewBoxes();
+      }
+
+      function highlightLink(link) {
+        selectedLink?.marker.classList.remove("linked");
+        selectedLink = link;
+        reviewBoxes.querySelector(".selected")?.remove();
+        if (!link) return;
+        selectedCode = -1;
+        reviewBoxes.querySelector(".chosen")?.classList.remove("chosen");
+        codeList.querySelector(".chosen")?.classList.remove("chosen");
+        link.marker.classList.add("linked");
+        outlineWord(link.box, "selected");
+      }
+
+      function scrollTextTo(marker) {
+        const { output } = elements;
+        output.scrollTop = marker.offsetTop + (marker.offsetHeight - output.clientHeight) / 2;
+        lastTextScroll = output.scrollTop;
+        syncHighlights();
+      }
+
+      function sourceCenter(box) {
+        return {
+          x: reviewBoxes.offsetLeft + (box.x + box.w / 2) * reviewBoxes.offsetWidth,
+          y: reviewBoxes.offsetTop + (box.y + box.h / 2) * reviewBoxes.offsetHeight
+        };
+      }
+
+      function locateInSource(offset) {
+        if (!reviewLinks.length) return;
+        const link = reviewLinks.find(item => item.start <= offset && item.end > offset)
+          || reviewLinks.find(item => item.end === offset);
+        highlightLink(link);
+        if (!link) return;
+        const center = sourceCenter(link.box);
+        const wordHeight = link.box.h * reviewBoxes.offsetHeight;
+        const zoom = Math.max(reviewZoom, Math.min(4, 32 * reviewZoom / Math.max(1, wordHeight)));
+        zoomReview(zoom, { x: reviewPane.clientWidth / 2, y: reviewPane.clientHeight / 2 },
+          { x: center.x / reviewZoom, y: center.y / reviewZoom });
+      }
+
+      function selectSourceWord(point) {
+        const x = point.x + reviewPane.scrollLeft - reviewBoxes.offsetLeft;
+        const y = point.y + reviewPane.scrollTop - reviewBoxes.offsetTop;
+        const w = reviewBoxes.offsetWidth, h = reviewBoxes.offsetHeight;
+        const hit = codeScan?.codes.findIndex(({ box }) => x >= box.x * w - 3 && x <= (box.x + box.w) * w + 3 &&
+          y >= box.y * h - 3 && y <= (box.y + box.h) * h + 3);
+        if (hit >= 0) return locateCode(hit, true);
+        let nearest = null, distance = 6;
+        for (const link of reviewLinks) {
+          const box = link.box;
+          const dx = Math.max(0, Math.abs(x - (box.x + box.w / 2) * w) - box.w * w / 2);
+          const dy = Math.max(0, Math.abs(y - (box.y + box.h / 2) * h) - box.h * h / 2);
+          const gap = Math.hypot(dx, dy);
+          if (gap < distance) { nearest = link; distance = gap; }
+        }
+        highlightLink(nearest);
+        if (!nearest) return;
+        const { output } = elements;
+        output.focus({ preventScroll: true });
+        output.setSelectionRange(nearest.start, nearest.end);
+        scrollTextTo(nearest.marker);
+      }
+
+      // Drive each direction only from user input, not from the other pane's
+      // programmatic scroll. At Fit the whole source is already visible.
+      function followSource() {
+        if (!reviewLinks.length || !reviewSync.checked || reviewZoom === 1) return;
+        const mid = (reviewPane.scrollTop + reviewPane.clientHeight / 2 - reviewBoxes.offsetTop) / reviewBoxes.offsetHeight;
+        let nearest, gap = Infinity;
+        for (const link of reviewLinks) {
+          const delta = Math.abs(link.box.y + link.box.h / 2 - mid);
+          if (delta < gap) { gap = delta; nearest = link; }
+        }
+        if (nearest) scrollTextTo(nearest.marker);
+      }
+
+      function followText() {
+        const { output } = elements;
+        if (lastTextScroll === output.scrollTop) return;
+        lastTextScroll = output.scrollTop;
+        if (!reviewLinks.length || !reviewSync.checked || reviewZoom === 1) return;
+        const mid = output.scrollTop + output.clientHeight / 2;
+        let low = 0, high = reviewLinks.length - 1;
+        while (low < high) {
+          const i = (low + high) >> 1;
+          const marker = reviewLinks[i].marker;
+          if (marker.offsetTop + marker.offsetHeight < mid) low = i + 1;
+          else high = i;
+        }
+        reviewPane.scrollTop = sourceCenter(reviewLinks[low].box).y - reviewPane.clientHeight / 2;
+        lastSourceScroll = reviewPane.scrollTop;
+      }
+
+      reviewPane.addEventListener("scroll", () => {
+        if (reviewPane.scrollTop === lastSourceScroll) return;
+        lastSourceScroll = reviewPane.scrollTop;
+        followSource();
+      });
+      reviewFlags.addEventListener("change", paintReviewBoxes);
+      elements.output.addEventListener("click", () => locateInSource(elements.output.selectionStart));
+      elements.output.addEventListener("keyup", event => {
+        if (/^(Arrow|Home|End)/.test(event.key)) locateInSource(elements.output.selectionStart);
+      });
+      if (window.ResizeObserver) new ResizeObserver(positionReviewBoxes).observe(reviewPane);
+
+      function syncHighlights() {
+        if (!flaggedWords.length && !reviewLinks.length) return;
+        const { highlights, output } = elements;
+        highlights.style.width = (output.clientWidth + 2) + "px";
+        highlights.scrollTop = output.scrollTop;
+        highlights.scrollLeft = output.scrollLeft;
+      }
+
+      function paintHighlights() {
+        const { highlights, output, uncertain, uncertainCount } = elements;
+        displayedText = output.value;
+        uncertain.hidden = !flaggedWords.length;
+        highlights.replaceChildren();
+        selectedLink = null;
+        reviewLinks = [];
+        if (reviewing && documentLayout) {
+          const links = documentLayout.links || linkWords(displayedText, documentLayout.words);
+          reviewLinks = links.map(link => ({ ...link }));
+        }
+        if (!reviewLinks.length && !flaggedWords.length) {
+          paintReviewBoxes();
+          return;
+        }
+        uncertainCount.textContent = flaggedWords.length + (flaggedWords.length === 1 ? " word" : " words") + " below 75% confidence";
+        const fragment = document.createDocumentFragment();
+        const byStart = new Map(reviewLinks.map(link => [link.start, link]));
+        const flags = new Set(flaggedWords.map(range => range.start));
+        for (const range of flaggedWords) byStart.set(range.start, byStart.get(range.start) || { ...range });
+        let cursor = 0;
+        for (const link of [...byStart.values()].sort((a, b) => a.start - b.start)) {
+          fragment.append(displayedText.slice(cursor, link.start));
+          const marker = document.createElement(flags.has(link.start) ? "mark" : "span");
+          marker.textContent = displayedText.slice(link.start, link.end);
+          fragment.append(marker);
+          link.marker = marker;
+          cursor = link.end;
+        }
+        fragment.append(displayedText.slice(cursor) + "\u200b");
+        highlights.append(fragment);
+        paintReviewBoxes();
+        syncHighlights();
+      }
+
+      elements.output.addEventListener("scroll", () => {
+        syncHighlights();
+        followText();
+      });
+      if (window.ResizeObserver) new ResizeObserver(syncHighlights).observe(elements.output);
+      elements.nextUncertain.addEventListener("click", () => {
+        const { output, highlights } = elements;
+        const index = Math.max(0, flaggedWords.findIndex(range => range.start >= output.selectionEnd));
+        const range = flaggedWords[index];
+        if (!range) return;
+        output.focus();
+        output.setSelectionRange(range.start, range.end);
+        const marker = highlights.querySelectorAll("mark")[index];
+        scrollTextTo(marker);
+        locateInSource(range.start);
+      });
+
+      async function scanSourceCodes(canvas, number, signal, fullPage, force = false) {
+        const mode = elements.accuracyMode.value;
+        const cached = fullPage && itemCount() && pageScans.get(number);
+        if (!force && cached?.mode === mode && !cached.warning) return cached;
+        const higherResolution = async () => {
+          if (fullPage && itemCount()) return (await readItem(number, true, signal, true)).canvas;
+          if (fullPage && objectUrl) {
+            const image = new Image();
+            image.src = objectUrl;
+            await image.decode();
+            const scale = Math.min(1, 3900 / Math.max(image.naturalWidth, image.naturalHeight));
+            if (image.naturalWidth * scale > canvas.width) return copyCanvas(image, scale, 0, 0);
+          }
+          return copyCanvas(canvas, Math.min(2, 3900 / Math.max(canvas.width, canvas.height)), 0, 0);
+        };
+        try {
+          const result = await OcrCodes.scan(canvas, mode, signal, higherResolution);
+          signal?.throwIfAborted();
+          const scan = { ...result, mode, fullPage };
+          if (fullPage && itemCount()) pageScans.set(number, scan);
+          return scan;
+        } catch (error) {
+          signal?.throwIfAborted();
+          return { codes: [], mode, fullPage, warning: "Code scanning is unavailable. Text extraction still works." };
+        }
+      }
+
+      function locateCode(index, fromImage = false) {
+        if (isRecognizing || !codeScan?.codes[index] || !elements.imageProgressModal.hidden) return;
+        if (!reviewing) toggleReview(true);
+        selectedCode = index;
+        highlightLink(null);
+        paintReviewBoxes();
+        const { box } = codeScan.codes[index];
+        const point = sourceCenter(box);
+        const zoom = reviewZoom * .68 * Math.min(reviewPane.clientWidth / (box.w * reviewBoxes.offsetWidth),
+          reviewPane.clientHeight / (box.h * reviewBoxes.offsetHeight));
+        zoomReview(zoom, { x: reviewPane.clientWidth / 2, y: reviewPane.clientHeight / 2 },
+          { x: point.x / reviewZoom, y: point.y / reviewZoom });
+        codePanel.open = true;
+        Array.from(codeList.children).forEach((card, i) => card.classList.toggle("chosen", index === i));
+        const card = codeList.children[index];
+        codeList.scrollTop += card.getBoundingClientRect().top - codeList.getBoundingClientRect().top - 4;
+        (fromImage ? card : reviewPane).scrollIntoView({ block: "nearest" });
+      }
+
+      function renderCodes() {
+        selectedCode = -1;
+        codeList.replaceChildren();
+        codePanel.hidden = !codeScan;
+        if (!codeScan) return;
+        const count = codeScan.codes.length;
+        codePanel.open = !!(count || codeScan.warning);
+        $("codeSummary").textContent = "QR & barcodes · " + count + " detected";
+        $("codeExports").hidden = !count;
+        $("codeScope").hidden = itemCount() < 2;
+        $("allCodes").checked = false;
+        codeMessage.textContent = codeScan.warning || (count
+          ? "Locate a code in Review. Blue marks QR codes and purple marks other barcodes."
+          : "No codes detected. Try High Accuracy or a closer crop.");
+        OcrCodes.render(codeList, codeScan.codes, locateCode, codeMessage);
+      }
+
+      function exportCodes(format) {
+        if (!codeScan) return;
+        const pages = new Map();
+        if ($("allCodes").checked) {
+          for (const [n, scan] of pageScans) pages.set(n, scan.codes);
+          for (const [n, entry] of itemResults) {
+            if (entry.result.codeScan) pages.set(n, entry.result.codeScan.codes);
+          }
+        }
+        pages.set(itemNumber, codeScan.codes);
+        const rows = OcrCodes.records([...pages].sort(([a], [b]) => a - b).map(([number, codes]) => ({ number, codes })));
+        if (!rows.length) return;
+        const json = format === "json";
+        const data = json ? JSON.stringify(rows, null, 2) : "\uFEFF" + OcrDocuments.csv([
+          Object.keys(rows[0]), ...rows.map(row => Object.values(row).map(value => String(value ?? "")))
+        ]);
+        downloadBlob(new Blob([data], { type: json ? "application/json" : "text/csv;charset=utf-8" }), "decoded-codes." + format);
+      }
+
+      detectCodes.addEventListener("change", () => {
+        if (detectCodes.checked && imageReady && !codeScan && !isRecognizing) $("rescanCodes").click();
+      });
+      $("codeCsv").addEventListener("click", () => exportCodes("csv"));
+      $("codeJson").addEventListener("click", () => exportCodes("json"));
+      $("rescanCodes").addEventListener("click", async () => {
+        if (isRecognizing || !imageReady || !elements.imageProgressModal.hidden) return;
+        const job = new AbortController();
+        currentJob = job;
+        setRecognizing(true);
+        codeMessage.textContent = "Checking for codes locally…";
+        try {
+          let source = ocrSourceCanvas;
+          if (documentLayout?.image && !documentLayout.fullPage) {
+            const image = await createImageBitmap(documentLayout.image);
+            try { source = copyCanvas(image, 1, 0, 0); } finally { image.close(); }
+          }
+          codeScan = await scanSourceCodes(source, itemNumber, job.signal, documentLayout?.fullPage ?? !documentLayout?.image, true);
+          renderCodes();
+          paintReviewBoxes();
+          const saved = itemResults.get(itemNumber);
+          if (saved) saved.result.codeScan = codeScan;
+        } catch (_) {
+          codeMessage.textContent = job.signal.aborted ? "Scan cancelled." : "Could not scan this image.";
+        } finally {
+          currentJob = null;
+          setRecognizing(false);
+        }
+      });
+
+      function currentResult() {
+        return { text: elements.output.value, codeScan, layout: documentLayout, ranges: flaggedWords, label: elements.resultStat.textContent, editable: !elements.output.readOnly };
+      }
+
+      function syncOutputActions() {
+        elements.copyButton.disabled = elements.downloadText.disabled = !elements.output.value;
+        elements.restoreResult.hidden = !previousResult;
+        elements.documentExports.hidden = !elements.output.value.trim();
+        elements.exportStatus.textContent = "";
+        clearTimeout(gridTimer);
+        if (elements.structured.open) gridTimer = setTimeout(renderGrid, 180);
+        if (itemCount() && !elements.output.readOnly) {
+          itemResults.set(itemNumber, { result: currentResult(), previousResult });
+          itemFailures.delete(itemNumber);
+          updateBatchCount();
+        }
+      }
+
+      function showResult(result, previous = null) {
+        previousResult = previous;
+        documentLayout = result.layout || null;
+        codeScan = result.codeScan || null;
+        renderCodes();
+        if (reviewing) setReviewSource();
+        const gridMode = documentLayout?.gridMode;
+        elements.structured.open = !!gridMode;
+        elements.gridMode.value = gridMode || "table";
+        elements.gridViewport.replaceChildren();
+        elements.saveCsv.disabled = false;
+        elements.output.value = result.text;
+        elements.output.readOnly = !result.editable;
+        elements.resultStat.textContent = result.label;
+        flaggedWords = result.ranges || [];
+        elements.output.setSelectionRange(0, 0);
+        elements.output.scrollTop = 0;
+        paintHighlights();
+        syncOutputActions();
+      }
+
+      function wordCountLabel(text) {
+        const count = text.trim().split(/\s+/).filter(Boolean).length;
+        return count + (count === 1 ? " word" : " words");
+      }
+
       function resetOutput() {
-        elements.output.value = "";
-        elements.output.readOnly = true;
-        elements.copyButton.disabled = true;
-        elements.resultStat.textContent = "No text extracted yet";
+        showResult({ text: "", label: "No text extracted yet", editable: false });
         elements.progressWrap.style.display = "none";
         updateProgress(0, "Preparing OCR…");
       }
 
-      function resetCropEditor() {
+      elements.output.addEventListener("input", function () {
+        elements.gridViewport.replaceChildren();
+        if (documentLayout) {
+          const links = documentLayout.links || linkWords(displayedText, documentLayout.words);
+          documentLayout = { ...documentLayout, drafts: {}, links: adjustRanges(links, displayedText, elements.output.value) };
+        }
+        if (flaggedWords.length) flaggedWords = adjustRanges(flaggedWords, displayedText, elements.output.value);
+        paintHighlights();
+        elements.resultStat.textContent = wordCountLabel(elements.output.value) + " · Edited";
+        syncOutputActions();
+      });
+
+      elements.restoreResult.addEventListener("click", function () {
+        if (previousResult) showResult(previousResult, currentResult());
+      });
+
+      function downloadBlob(blob, filename) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }
+
+      function downloadTxt(text, filename) {
+        downloadBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), filename);
+      }
+
+      function renderGrid() {
+        clearTimeout(gridTimer);
+        gridTimer = null;
+        const text = elements.output.value;
+        if (!elements.structured.open || !text.trim()) return;
+        const words = documentLayout?.text === text ? documentLayout.words : [];
+        const mode = elements.gridMode.value;
+        const rows = documentLayout?.drafts?.[mode] || (mode === "receipt"
+          ? OcrDocuments.receiptRows(text, words) : OcrDocuments.tableRows(text, words));
+        const table = document.createElement("table");
+        table.className = mode;
+        table.setAttribute("aria-label", "Editable extracted data");
+        const width = rows.reduce((max, row) => Math.max(max, row.length), 1);
+        if (width * rows.length > 20000) {
+          elements.gridViewport.textContent = "Too many cells for the editor. Crop a smaller table or use TXT.";
+          elements.saveCsv.disabled = true;
+          return;
+        }
+        elements.saveCsv.disabled = false;
+        for (const [i, values] of rows.entries()) {
+          const row = table.insertRow();
+          for (let j = 0; j < width; j++) {
+            const cell = document.createElement("input");
+            cell.setAttribute("aria-label", "Row " + (i + 1) + ", column " + (j + 1));
+            cell.value = values[j] || "";
+            cell.addEventListener("input", () => {
+              values[j] = cell.value;
+              if (!documentLayout) return;
+              documentLayout.gridMode = mode;
+              documentLayout.drafts ||= {};
+              documentLayout.drafts[mode] = rows;
+            });
+            row.insertCell().append(cell);
+          }
+        }
+        elements.gridViewport.replaceChildren(table);
+      }
+
+      elements.structured.addEventListener("toggle", () => {
+        if (elements.structured.open && !elements.gridViewport.firstChild) renderGrid();
+      });
+      elements.gridMode.addEventListener("change", renderGrid);
+      elements.saveCsv.addEventListener("click", () => {
+        if (gridTimer || !elements.gridViewport.firstChild) renderGrid();
+        if (elements.saveCsv.disabled) return;
+        const rows = Array.from(elements.gridViewport.querySelectorAll("tr"), row =>
+          Array.from(row.querySelectorAll("input"), input => input.value));
+        downloadBlob(new Blob(["\uFEFF", OcrDocuments.csv(rows)], { type: "text/csv;charset=utf-8" }),
+          elements.gridMode.value + "-" + itemNumber + ".csv");
+      });
+
+      async function* exportPages(pages, signal) {
+        for (const [index, [number, result]] of pages.entries()) {
+          signal.throwIfAborted();
+          elements.exportStatus.textContent = "Building searchable PDF · " + (index + 1) + " of " + pages.length;
+          const layout = result.layout || {};
+          let image = layout.image;
+          let { width, height } = layout;
+          if (!image) {
+            const canvas = itemCount() ? (await readItem(number, true, signal)).canvas : ocrSourceCanvas;
+            width = canvas.width;
+            height = canvas.height;
+            image = await OcrDocuments.imageBlob(canvas);
+          }
+          signal.throwIfAborted();
+          yield { image, width, height, text: result.text, words: layout.words, scale: layout.scale };
+        }
+      }
+
+      async function exportPdf(batch) {
+        if (isRecognizing || !elements.imageProgressModal.hidden) return;
+        const selection = batch ? selectedItems() : [itemNumber];
+        if (!selection) return;
+        const pages = selection.map(n => [n, batch ? itemResults.get(n)?.result : currentResult()])
+          .filter(([, result]) => result?.text.trim());
+        if (!pages.length) {
+          setStatus("Extract text from the selected pages before exporting.", "error");
+          return;
+        }
+        const job = new AbortController();
+        currentJob = job;
+        const readOnly = elements.output.readOnly;
+        elements.output.readOnly = true;
+        setRecognizing(true);
+        elements.cancelOcr.textContent = "Cancel PDF";
+        elements.searchablePdf.hidden = true;
+        if (batch) elements.batchPdf.after(elements.cancelOcr);
+        else elements.documentExports.prepend(elements.cancelOcr);
+        try {
+          const pdf = await OcrDocuments.searchablePdf(exportPages(pages, job.signal));
+          job.signal.throwIfAborted();
+          downloadBlob(pdf, batch ? "searchable.pdf" : "searchable-" + itemNumber + ".pdf");
+          elements.exportStatus.textContent = "Exported " + pages.length + " of " + selection.length + " selected pages.";
+        } catch (error) {
+          elements.exportStatus.textContent = job.signal.aborted ? "Export cancelled." : "PDF export failed. Try fewer pages.";
+          if (!job.signal.aborted) console.error(error);
+        } finally {
+          elements.output.readOnly = readOnly;
+          elements.runButton.after(elements.cancelOcr);
+          elements.searchablePdf.hidden = false;
+          elements.cancelOcr.textContent = "Cancel OCR";
+          currentJob = null;
+          setRecognizing(false);
+        }
+      }
+
+      elements.searchablePdf.addEventListener("click", () => exportPdf(false));
+      elements.batchPdf.addEventListener("click", () => exportPdf(true));
+
+      elements.downloadText.addEventListener("click", () => {
+        const name = pdfDocument ? "page-" + itemNumber : imageFiles[itemNumber - 1]?.name || "extracted-text";
+        downloadTxt(elements.output.value, name + ".txt");
+      });
+
+      function stopRegionDetection() {
         detectionRequestId += 1;
+        if (isDetectingRegions) discardWorker();
+        isDetectingRegions = false;
+        elements.detectTextButton.disabled = false;
+        elements.detectTextButton.textContent = "Auto-Detect Text Region";
+      }
+
+      function resetCropEditor() {
+        stopRegionDetection();
+        isRecropping = false;
         cropSelection = null;
         cropDragStart = null;
         cropDragMode = "select";
@@ -2374,9 +3622,6 @@
         elements.zoomValue.textContent = "100%";
         elements.snapEdgesButton.setAttribute("aria-pressed", "false");
         elements.multiRegionButton.setAttribute("aria-pressed", "false");
-        isDetectingRegions = false;
-        elements.detectTextButton.disabled = false;
-        elements.detectTextButton.textContent = "Auto-Detect Text Region";
         elements.detectTextStatus.textContent = "";
         elements.detectedRegionControls.replaceChildren();
         aspectButtons.forEach(function (button) {
@@ -2402,6 +3647,7 @@
         objectUrl = "";
         imageReady = false;
         elements.fileInput.value = "";
+        if (reviewing) toggleReview(false);
         elements.previewImage.removeAttribute("src");
         elements.preview.style.display = "none";
         elements.dropZone.style.display = "grid";
@@ -2415,8 +3661,18 @@
         elements.canvas.height = 1;
         ocrSourceCanvas = null;
         if (pdfDocument && typeof pdfDocument.destroy === "function") pdfDocument.destroy();
+        itemResults.clear();
+        pageScans.clear();
+        itemFailures.clear();
+        imageFiles = [];
+        elements.pageRange.value = "";
+        elements.pageRange.setCustomValidity("");
+        elements.collection.hidden = true;
+        elements.reviewToggle.hidden = true;
+        elements.runButton.textContent = "Extract text";
+        elements.recropButton.textContent = "Crop again";
         pdfDocument = null;
-        pdfPageNumber = 1;
+        itemNumber = 1;
         pdfFileName = "";
         elements.pdfPageControls.hidden = true;
         resetCropEditor();
@@ -2630,10 +3886,20 @@
         return bestScore > zeroScore * 1.06 && Math.abs(bestAngle) >= 0.5 ? bestAngle : 0;
       }
 
-      function createProcessedCanvas(image, mode) {
-        const angle = elements.deskewToggle.checked ? estimateDeskew(image) : 0;
-        const canvas = copyCanvas(image, processingScale(image), angle, OCR_BORDER);
+      function createProcessedCanvas(image, mode, angle = elements.deskewToggle.checked ? estimateDeskew(image) : 0, scale = processingScale(image)) {
+        const canvas = copyCanvas(image, scale, angle, OCR_BORDER);
+        canvas.ocrScale = scale;
+        canvas.deskewAngle = angle;
         if (mode === "original") return canvas;
+        if (mode === "restore") {
+          OcrDocuments.enhance(canvas, "shadow");
+          OcrDocuments.enhance(canvas, "sharpen");
+          return canvas;
+        }
+        if (["shadow", "denoise", "sharpen"].includes(mode)) {
+          OcrDocuments.enhance(canvas, mode);
+          return canvas;
+        }
         if (mode === "threshold") {
           adaptiveThreshold(canvas);
           return canvas;
@@ -2791,7 +4057,7 @@
         });
         context.textAlign = "start";
         context.textBaseline = "alphabetic";
-        context.strokeStyle = perspectiveEnabled ? "#facc15" : "#4ade80";
+        context.strokeStyle = perspectiveEnabled ? "#f5b942" : "#2dd4bf";
         context.lineWidth = Math.max(4, Math.round(width / 300));
         context.setLineDash([]);
         if (perspectiveEnabled && perspectiveCorners) {
@@ -2799,7 +4065,7 @@
           context.stroke();
         } else context.strokeRect(cropSelection.x + 1, cropSelection.y + 1, Math.max(0, cropSelection.width - 2), Math.max(0, cropSelection.height - 2));
         const handleSize = Math.max(8, Math.round(width / 90));
-        context.fillStyle = perspectiveEnabled ? "#facc15" : "#4ade80";
+        context.fillStyle = perspectiveEnabled ? "#f5b942" : "#2dd4bf";
         const cropHandles = perspectiveEnabled && perspectiveCorners ? [] : [
           [cropSelection.x, cropSelection.y],
           [cropSelection.x + (cropSelection.width / 2), cropSelection.y],
@@ -2872,7 +4138,7 @@
             sampleSize * sourceScaleX, sampleSize * sourceScaleY,
             bubbleX - radius, bubbleY - radius, radius * 2, radius * 2
           );
-          context.strokeStyle = "#4ade80"; context.lineWidth = 3;
+          context.strokeStyle = "#2dd4bf"; context.lineWidth = 3;
           context.beginPath(); context.arc(bubbleX, bubbleY, radius - 2, 0, Math.PI * 2); context.stroke();
           context.restore();
         }
@@ -3091,8 +4357,8 @@
           }
         });
         const background = channels.map(function (values) {
-          values.sort(function (a, b) { return a - b; });
-          return values[Math.floor(values.length / 2)];
+          const sorted = values.slice().sort(function (a, b) { return a - b; });
+          return sorted[Math.floor(sorted.length / 2)];
         });
         const cornerDifferences = channels[0].map(function (_, index) {
           return Math.max(
@@ -3164,6 +4430,18 @@
         });
         const areaRatio = quadrilateralArea(corners) / (width * height);
         if (areaRatio < 0.18 || areaRatio > 0.985) return false;
+        // Reject page-shaped clusters of sparse text on a plain background.
+        let filled = 0;
+        for (let i = 1; i < 10; i++) {
+          for (let j = 1; j < 10; j++) {
+            const u = i / 10, v = j / 10;
+            const at = axis => (1-v) * ((1-u)*corners[0][axis] + u*corners[1][axis]) +
+              v * ((1-u)*corners[3][axis] + u*corners[2][axis]);
+            if (differsFromBackground(Math.floor(at("x")), Math.floor(at("y")))) filled++;
+          }
+        }
+        if (filled < 48) return false;
+        cropAspectRatio = null;
         perspectiveCorners = corners;
         cropSelection = selectionFromCorners(corners);
         perspectiveEnabled = true;
@@ -3277,6 +4555,24 @@
         elements.detectTextStatus.textContent = "Zoom " + Math.round(cropZoom * 100) + "%.";
       }
 
+      function useFullImage(kind, name) {
+        cropSourceKind = kind;
+        cropSourceName = name;
+        originalCropSourceCanvas = copyCanvas(elements.cameraCaptureCanvas, 1, 0, 0);
+        ocrSourceCanvas = originalCropSourceCanvas;
+        multiRegionOcrCanvases = [];
+        imageReady = true;
+        elements.reviewToggle.hidden = false;
+        elements.previewImage.src = ocrSourceCanvas.toDataURL("image/jpeg", 0.92);
+        elements.preview.style.display = "block";
+        elements.fileMeta.hidden = false;
+        elements.fileName.textContent = name;
+        elements.fileSize.textContent = ocrSourceCanvas.width + " × " + ocrSourceCanvas.height + " px";
+        elements.runButton.disabled = elements.recropButton.disabled = elements.resetButton.disabled = false;
+        elements.recropButton.textContent = "Crop";
+        elements.runButton.textContent = kind === "pdf" ? "Run page OCR" : "Extract text";
+      }
+
       function prepareCropEditor(sourceKind, sourceName, preserveOriginal) {
         if (!preserveOriginal) {
           originalCropSourceCanvas = document.createElement("canvas");
@@ -3296,7 +4592,7 @@
         elements.cropCanvas.height = height;
         cropSourceKind = sourceKind;
         cropSourceName = sourceName || "";
-        elements.pdfPageControls.hidden = sourceKind !== "pdf" || !pdfDocument;
+
         detectedRegions = [];
         selectedRegionIndex = -1;
         elements.detectTextStatus.textContent = "";
@@ -3345,6 +4641,8 @@
                 ? "Document ready — borders removed; deskew and cleanup are automatic."
                 : "No clear page outline found. The full image is ready; tap Adjust to refine it.");
           });
+        } else if (!isMobileCropMode() && !preserveOriginal && detectDocumentBoundary()) {
+          elements.detectTextStatus.textContent = "Document detected. Adjust the four corners or undo to restore the crop.";
         } else if (isMobileCropMode()) {
           elements.mobileScanStatus.textContent = "Scan ready — deskew and cleanup are automatic.";
         }
@@ -3431,6 +4729,7 @@
           const detectionScale = Math.min(1, 1400 / Math.max(source.width, source.height));
           const detectionCanvas = copyCanvas(source, detectionScale, 0, 0);
           const activeWorker = await getWorker();
+          if (requestId !== detectionRequestId) return;
           await activeWorker.setParameters({ tessedit_pageseg_mode: window.Tesseract.PSM.AUTO, user_defined_dpi: "300" });
           const result = await activeWorker.recognize(detectionCanvas, {}, { text: false, blocks: true });
           if (requestId !== detectionRequestId || elements.cropEditor.hidden) return;
@@ -3507,7 +4806,7 @@
         elements.fileMeta.hidden = false;
         elements.cropModal.hidden = true;
         elements.cropEditor.hidden = true;
-        detectionRequestId += 1;
+        stopRegionDetection();
         document.body.classList.remove("has-crop-modal");
         elements.cameraFrame.hidden = true;
         elements.cameraControls.hidden = true;
@@ -3515,11 +4814,12 @@
         elements.cropCanvas.height = 1;
         cropSelection = null;
         imageReady = true;
+        elements.reviewToggle.hidden = false;
         isRecropping = false;
         elements.runButton.disabled = false;
         elements.recropButton.disabled = false;
         elements.resetButton.disabled = false;
-        resetOutput();
+        elements.runButton.textContent = "Extract text";
         setStatus(multiRegionEnabled && detectedRegions.length
           ? detectedRegions.length + " regions combined and ready for OCR."
           : "Crop ready. Select \"Extract text\" to begin.", "success");
@@ -3762,7 +5062,7 @@
       }
 
       function openRecropEditor() {
-        if (isRecognizing || !imageReady || elements.cameraCaptureCanvas.width < 2) return;
+        if (isRecognizing || !imageReady || !elements.imageProgressModal.hidden || elements.cameraCaptureCanvas.width < 2) return;
         isRecropping = true;
         elements.runButton.disabled = true;
         elements.recropButton.disabled = true;
@@ -3773,7 +5073,7 @@
       function cancelCrop() {
         if (elements.cropModal.hidden || isRecognizing) return;
         if (isRecropping) {
-          detectionRequestId += 1;
+          stopRegionDetection();
           isRecropping = false;
           cropSelection = null;
           elements.cropModal.hidden = true;
@@ -3809,6 +5109,7 @@
       }
 
       async function startCamera() {
+        if (isRecognizing) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setStatus("Camera scanning is unavailable in this browser. Upload an image instead.", "error");
           return;
@@ -3893,6 +5194,12 @@
           resetOutput();
           stopCamera();
           updateImageProgress("Opening crop editor…", 92);
+          if (elements.quickExtract.checked) {
+            useFullImage("camera", "Camera capture");
+            hideImageProgress();
+            runOcr();
+            return;
+          }
           prepareCropEditor("camera", "Camera capture");
           updateImageProgress("Camera image ready", 100);
           hideImageProgress();
@@ -3903,7 +5210,7 @@
       }
 
       function setMode(mode, shouldFocus) {
-        if (isRecognizing || mode === activeMode) return;
+        if (isRecognizing || !elements.imageProgressModal.hidden || mode === activeMode) return;
 
         stopCamera();
         clearImage();
@@ -3929,7 +5236,9 @@
         if (shouldFocus) tabs[mode].focus();
       }
 
-      function loadImageSource(source, name, sizeLabel, sourceKind, useCors) {
+      function loadImageSource(source, name, sizeLabel, sourceKind) {
+        if (reviewing) toggleReview(false);
+        elements.reviewToggle.hidden = true;
         showImageProgress("Decoding image…", 55);
         imageReady = false;
         elements.runButton.disabled = true;
@@ -3938,14 +5247,16 @@
         setStatus("Preparing image…");
 
         const image = new Image();
-        if (useCors) image.crossOrigin = "anonymous";
         image.onload = function () {
           try {
             updateImageProgress("Drawing image locally…", 82);
             const scale = Math.min(1, MAX_CANVAS_EDGE / Math.max(image.naturalWidth, image.naturalHeight));
             elements.cameraCaptureCanvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
             elements.cameraCaptureCanvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-            elements.cameraCaptureCanvas.getContext("2d").drawImage(
+            const ctx = elements.cameraCaptureCanvas.getContext("2d");
+            ctx.fillStyle = "white";
+            ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+            ctx.drawImage(
               image,
               0,
               0,
@@ -3957,6 +5268,12 @@
             elements.fileSize.textContent = sizeLabel || (image.naturalWidth + " x " + image.naturalHeight + " px");
             elements.fileMeta.hidden = false;
             updateImageProgress("Opening crop editor…", 96);
+            if (elements.quickExtract.checked) {
+              useFullImage(sourceKind, name);
+              hideImageProgress();
+              runOcr();
+              return;
+            }
             prepareCropEditor(sourceKind, name);
             updateImageProgress("Image ready", 100);
             hideImageProgress();
@@ -3989,8 +5306,27 @@
           || name.endsWith(".heic") || name.endsWith(".heif");
       }
 
+      const pendingScripts = new Map();
+      function loadScript(src) {
+        if (!pendingScripts.has(src)) {
+          const script = document.createElement("script");
+          script.src = src;
+          pendingScripts.set(src, new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = () => {
+              pendingScripts.delete(src);
+              script.remove();
+              reject(new Error("Could not load " + src));
+            };
+            document.head.append(script);
+          }));
+        }
+        return pendingScripts.get(src);
+      }
+
       async function normalizeHeicBlob(blob) {
         if (!isHeicLikeBlob(blob)) return blob;
+        if (!window.HeicTo) await loadScript("/assets/js/vendor/heic-to-1.5.2.js");
         if (typeof window.HeicTo !== "function") throw new Error("HEIC converter unavailable");
         let lastError;
         for (const type of ["image/png", "image/jpeg"]) {
@@ -4007,7 +5343,36 @@
       function isSupportedImageFile(file) {
         if (!(file instanceof Blob)) return false;
         const name = String(file.name || "");
-        return ACCEPTED_TYPES.has(file.type) || /\.(png|jpe?g|heic|heif|pdf)$/i.test(name);
+        return Object.hasOwn(IMAGE_EXTENSIONS, file.type) || file.type === "application/pdf"
+          || /\.(png|jpe?g|jfif|webp|avif|bmp|gif|tiff?|heic|heif|pdf)$/i.test(name);
+      }
+
+      function isTiff(file) {
+        return IMAGE_EXTENSIONS[file.type] === "tif" || /\.tiff?$/i.test(file.name);
+      }
+
+      async function readTiff(file, index, signal) {
+        signal?.throwIfAborted();
+        // A blob worker inherits the page's offline service worker.
+        const scripts = TIFF_SCRIPTS.map(path => JSON.stringify(new URL(path, location.href).href));
+        const url = URL.createObjectURL(new Blob(["importScripts(" + scripts.join(",") + ");"], { type: "text/javascript" }));
+        let decoder, timer, cancel;
+        try {
+          decoder = new Worker(url);
+          return await new Promise((resolve, reject) => {
+            cancel = () => reject(signal.reason);
+            signal?.addEventListener("abort", cancel);
+            timer = setTimeout(() => reject(new Error("TIFF decoding timed out.")), 15000);
+            decoder.onerror = () => reject(new Error("Could not load the TIFF decoder."));
+            decoder.onmessage = ({ data }) => data.error ? reject(new Error(data.error)) : resolve(data);
+            decoder.postMessage({ file, index, maxEdge: MAX_CANVAS_EDGE });
+          });
+        } finally {
+          clearTimeout(timer);
+          signal?.removeEventListener("abort", cancel);
+          decoder?.terminate();
+          URL.revokeObjectURL(url);
+        }
       }
 
       async function isPdfFile(file) {
@@ -4022,36 +5387,307 @@
         }
       }
 
-      async function renderPdfPage(pageNumber) {
-        if (!pdfDocument) return;
-        showImageProgress("Preparing PDF page…", 58);
-        pdfPageNumber = Math.max(1, Math.min(pdfDocument.numPages, pageNumber));
-        elements.pdfPageLabel.textContent = "Page " + pdfPageNumber + " of " + pdfDocument.numPages;
-        elements.previousPdfPageButton.disabled = pdfPageNumber <= 1;
-        elements.nextPdfPageButton.disabled = pdfPageNumber >= pdfDocument.numPages;
-        setStatus("Rendering PDF page " + pdfPageNumber + " locally…");
-        const page = await pdfDocument.getPage(pdfPageNumber);
-        updateImageProgress("Rendering PDF page " + pdfPageNumber + "…", 72);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const scale = Math.min(3, MAX_CANVAS_EDGE / Math.max(baseViewport.width, baseViewport.height));
-        const viewport = page.getViewport({ scale: scale });
-        elements.cameraCaptureCanvas.width = Math.max(1, Math.floor(viewport.width));
-        elements.cameraCaptureCanvas.height = Math.max(1, Math.floor(viewport.height));
-        const context = elements.cameraCaptureCanvas.getContext("2d");
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, elements.cameraCaptureCanvas.width, elements.cameraCaptureCanvas.height);
-        await page.render({ canvasContext: context, viewport: viewport }).promise;
-        updateImageProgress("Opening crop editor…", 94);
-        imageReady = false;
-        elements.runButton.disabled = true;
-        elements.recropButton.disabled = true;
-        elements.resetButton.disabled = false;
-        resetOutput();
-        prepareCropEditor("pdf", pdfFileName + " · page " + pdfPageNumber);
-        elements.pdfPageControls.hidden = false;
-        updateImageProgress("PDF page ready", 100);
-        hideImageProgress();
-        setStatus("PDF page " + pdfPageNumber + " rendered. Adjust the crop or choose another page.", "success");
+      function pdfText(items) {
+        let text = "";
+        let last = null;
+        for (const item of items) {
+          if (typeof item.str !== "string") continue;
+          if (last && item.str && !text.endsWith("\n")) {
+            const gap = item.transform[4] - last.transform[4] - last.width;
+            const height = Math.max(item.height, last.height, 1);
+            if (Math.abs(item.transform[5] - last.transform[5]) > height * 0.6) text += "\n";
+            else if (gap > height * 0.15 && !/\s$/.test(text) && !/^\s/.test(item.str)) text += " ";
+          }
+          text += item.str;
+          if (item.hasEOL) text += "\n";
+          if (item.str) last = item;
+        }
+        text = text.trim();
+        return /[\p{L}\p{N}]/u.test(text) && !text.includes("\uFFFD") ? text : "";
+      }
+
+      // PDF.js can return a complete line as one text item. Approximate its
+      // word advances for review without changing the PDF export geometry.
+      function pdfReviewLinks(text, items, view) {
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = "100px sans-serif";
+        const boxes = [];
+        for (const item of items) {
+          if (!item.str?.trim() || !item.width) continue;
+          const [a, b, , , x, y] = item.transform;
+          const length = Math.hypot(a, b) || 1;
+          const height = item.height || length;
+          const point = (advance, up) => view.convertToViewportPoint(
+            x + (a * advance - b * up) / length, y + (b * advance + a * up) / length);
+          const parts = item.str.match(/\S+|\s+/gu);
+          const widths = parts.map(part => ctx.measureText(part).width);
+          const total = widths.reduce((sum, value) => sum + value, 0) || 1;
+          let cursor = 0;
+          for (const [i, part] of parts.entries()) {
+            const width = item.width * widths[i] / total;
+            const offset = item.dir === "rtl" ? item.width - cursor - width : cursor;
+            cursor += width;
+            if (!part.trim()) continue;
+            const corners = [offset, offset + width].flatMap(u => [point(u, .88 * height), point(u, -.12 * height)]);
+            const xs = corners.map(p => p[0]), ys = corners.map(p => p[1]);
+            boxes.push({ text: part, x: Math.min(...xs) / view.width, y: Math.min(...ys) / view.height,
+              w: (Math.max(...xs) - Math.min(...xs)) / view.width, h: (Math.max(...ys) - Math.min(...ys)) / view.height });
+          }
+        }
+        return linkWords(text, boxes);
+      }
+
+      function itemCount() {
+        return pdfDocument ? pdfDocument.numPages : imageFiles.length;
+      }
+
+      function itemName(number) {
+        return pdfDocument ? "Page " + number : imageFiles[number - 1].name;
+      }
+
+      function parseRange(value, count) {
+        const numbers = new Set();
+        if (!value.trim()) return Array.from({ length: count }, (_, i) => i + 1);
+        for (const part of value.split(",")) {
+          const match = part.trim().match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+          if (!match) return null;
+          const first = Number(match[1]);
+          const last = Number(match[2] || first);
+          if (first < 1 || first > last || last > count) return null;
+          for (let n = first; n <= last; n++) numbers.add(n);
+        }
+        return [...numbers].sort((a, b) => a - b);
+      }
+
+      function combinedText(results, name) {
+        return [...results].sort(([a], [b]) => a - b)
+          .map(([number, entry]) => name(number) + "\n" + entry.result.text).join("\n\n");
+      }
+
+      function updateBatchCount() {
+        const failed = [...itemFailures].sort((a, b) => a - b);
+        const kind = pdfDocument ? "page" : "image";
+        elements.batchCount.textContent = itemResults.size + " of " + itemCount() + " ready" +
+          (failed.length ? " · Check " + kind + (failed.length === 1 ? " " : "s ") + failed.join(", ") : "");
+        elements.batchPdf.disabled = elements.downloadBatch.disabled = !itemResults.size || isRecognizing;
+      }
+
+      function updateNavigation() {
+        const count = itemCount();
+        elements.collection.hidden = count < 2;
+        elements.pdfPageControls.hidden = count < 2;
+        if (count < 2) return;
+        elements.rangeLabel.textContent = pdfDocument ? "Pages" : "Images";
+        elements.itemKind.textContent = pdfDocument ? "Page" : "Image";
+        elements.itemJump.value = itemNumber;
+        elements.itemJump.max = count;
+        elements.itemTotal.textContent = "of " + count;
+        elements.previousPdfPageButton.disabled = isRecognizing || itemNumber <= 1;
+        elements.nextPdfPageButton.disabled = isRecognizing || itemNumber >= count;
+        const partial = !!elements.pageRange.value.trim();
+        elements.extractBatch.textContent = partial ? "Extract selection" : "Extract all";
+        elements.batchPdf.textContent = partial ? "Selected PDF" : "Combined PDF";
+        elements.downloadBatch.textContent = partial ? "Selected TXT" : "Combined TXT";
+        updateBatchCount();
+      }
+
+      function jumpToItem() {
+        const number = elements.itemJump.valueAsNumber;
+        if (!Number.isInteger(number) || number < 1 || number > itemCount()) {
+          elements.itemJump.value = itemNumber;
+          setStatus("Enter an item number from 1 to " + itemCount() + ".", "error");
+        } else if (number !== itemNumber) {
+          openItem(number);
+        }
+      }
+
+      elements.itemJump.addEventListener("change", jumpToItem);
+      elements.itemJump.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          jumpToItem();
+        }
+      });
+
+      function selectedItems() {
+        const selection = parseRange(elements.pageRange.value, itemCount());
+        if (!selection) {
+          elements.pageRange.setCustomValidity("Enter numbers from 1 to " + itemCount() + ", such as 1-2 or 1, 2.");
+          elements.pageRange.reportValidity();
+        }
+        return selection;
+      }
+
+      elements.pageRange.addEventListener("input", () => {
+        elements.pageRange.setCustomValidity("");
+        updateNavigation();
+      });
+      elements.downloadBatch.addEventListener("click", () => {
+        const selected = selectedItems();
+        if (!selected) return;
+        const completed = new Map(selected.filter(n => itemResults.has(n)).map(n => [n, itemResults.get(n)]));
+        if (!completed.size) {
+          setStatus("Extract the selected items before downloading.", "error");
+          return;
+        }
+        downloadTxt(combinedText(completed, itemName), pdfDocument ? "pages.txt" : "images.txt");
+        setStatus("Downloaded " + completed.size + " of " + selected.length + " selected items.");
+      });
+
+      async function readItem(number, preview, signal, codeDetail = false) {
+        if (!pdfDocument) {
+          const file = imageFiles[number - 1];
+          if (file.error) throw file.error;
+          const blob = file.tiffFile ? (await readTiff(file.tiffFile, file.index, signal)).blob : await normalizeHeicBlob(file);
+          signal?.throwIfAborted();
+          const url = URL.createObjectURL(blob);
+          try {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            signal?.throwIfAborted();
+            const scale = Math.min(1, (codeDetail ? 3900 : MAX_CANVAS_EDGE) / Math.max(image.naturalWidth, image.naturalHeight));
+            return { canvas: copyCanvas(image, scale, 0, 0) };
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+
+        const page = await pdfDocument.getPage(number);
+        try {
+          signal?.throwIfAborted();
+          let result;
+          if (!codeDetail && !itemResults.has(number)) {
+            try {
+              const items = (await page.getTextContent()).items;
+              const text = pdfText(items);
+              if (text) {
+                const view = page.getViewport({ scale: 1 });
+                const words = items.filter(item => item.str?.trim()).map(item => {
+                  const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
+                  const height = item.height || Math.abs(item.transform[3]) || 10;
+                  return { text: item.str.trim(), x: x / view.width, y: (y - .88 * height) / view.height,
+                    w: item.width / view.width, h: height / view.height };
+                });
+                const scale = Math.max(1 / 3, Math.max(view.width, view.height) / MAX_CANVAS_EDGE);
+                result = { text, layout: { words, text, scale, links: pdfReviewLinks(text, items, view) }, label: wordCountLabel(text) + " · Embedded PDF text", editable: true };
+              }
+            } catch (_) {
+              // A broken text layer need not prevent rendering or OCR.
+            }
+          }
+          signal?.throwIfAborted();
+          if (result && !preview && !detectCodes.checked) return { result };
+          const base = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: Math.min(codeDetail ? 8 : 3, (codeDetail ? 3900 : MAX_CANVAS_EDGE) / Math.max(base.width, base.height)) });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          if (preview && !codeDetail) updateImageProgress("Converting PDF page to an image for preview…", 78);
+          const task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+          const cancel = () => task.cancel();
+          signal?.addEventListener("abort", cancel, { once: true });
+          try {
+            await task.promise;
+          } finally {
+            signal?.removeEventListener("abort", cancel);
+          }
+          return { canvas, result };
+        } finally {
+          page.cleanup();
+        }
+      }
+
+      async function openItem(number, initial = false) {
+        if (isRecognizing || number < 1 || number > itemCount() || (!initial && !elements.imageProgressModal.hidden)) return;
+        showImageProgress("Preparing " + itemName(number) + "…", 58);
+        const locked = elements.ocrWorkspace.querySelectorAll(".reader-bar, .panel > :not(#imageProgressModal)");
+        for (const child of locked) child.inert = true;
+        try {
+          const { canvas, result } = await readItem(number, true);
+          const saved = itemResults.get(number);
+          const scan = saved?.result.codeScan || (detectCodes.checked && !saved?.result.layout?.image
+            ? await scanSourceCodes(canvas, number, null, true) : null);
+          if (result) result.codeScan = scan;
+          if (saved && scan) saved.result.codeScan = scan;
+          itemNumber = number;
+          resetCropEditor();
+          elements.cameraCaptureCanvas.width = canvas.width;
+          elements.cameraCaptureCanvas.height = canvas.height;
+          elements.cameraCaptureCanvas.getContext("2d").drawImage(canvas, 0, 0);
+          useFullImage(pdfDocument ? "pdf" : "upload", pdfDocument ? pdfFileName + " · page " + number : itemName(number));
+          if (reviewing) toggleReview(true);
+          resetOutput();
+          if (saved) {
+            showResult(saved.result, saved.previousResult);
+            setStatus("Restored text for " + itemName(number) + ". Preview shows the full source.", "success");
+          } else if (result) {
+            showResult(result);
+            setStatus("Read embedded text from page " + number + ". Run page OCR if text in images is missing.", "success");
+          } else {
+            codeScan = scan;
+            renderCodes();
+            paintReviewBoxes();
+            setStatus(pdfDocument ? "No usable embedded text. Run page OCR or crop a region." : "Ready to extract this image or the entire batch.");
+          }
+        } catch (error) {
+          if (initial) throw error;
+          if (!itemResults.has(number)) itemFailures.add(number);
+          setStatus("Could not open " + itemName(number) + ". Kept the current preview.", "error");
+          return;
+        } finally {
+          for (const child of locked) child.inert = false;
+          hideImageProgress();
+          updateNavigation();
+        }
+        if (!reviewing && elements.quickExtract.checked && elements.output.readOnly && (pdfDocument || !initial)) runOcr();
+      }
+
+      async function loadFiles(files) {
+        if (isRecognizing || !files?.length || !elements.imageProgressModal.hidden) return;
+        if (files.length === 1 && !isTiff(files[0])) return loadFile(files[0]);
+        const selected = Array.from(files);
+        if (selected.some(file => !isSupportedImageFile(file) || file.type === "application/pdf" || /\.pdf$/i.test(file.name)
+            || !file.size || file.size > MAX_FILE_BYTES)) {
+          setStatus("Choose one PDF or supported images up to 20 MB each.", "error");
+          return;
+        }
+        const items = [];
+        if (selected.some(isTiff)) showImageProgress("Reading TIFF pages locally…", 12);
+        for (const file of selected) {
+          if (!isTiff(file)) {
+            items.push(file);
+            continue;
+          }
+          try {
+            const { count } = await readTiff(file);
+            if (count === 1 && selected.length === 1) {
+              await loadFile(file);
+              return;
+            }
+            for (let index = 0; index < count; index++) {
+              const name = count === 1 ? file.name : file.name + " · page " + (index + 1);
+              items.push({ tiffFile: file, index, name });
+            }
+          } catch (error) {
+            items.push({ name: file.name, error });
+          }
+        }
+        clearImage();
+        imageFiles = items;
+        // A damaged file should not prevent reviewing the rest of the selection.
+        for (let n = 1; n <= imageFiles.length; n++) {
+          try {
+            await openItem(n, true);
+          } catch (_) {
+            itemFailures.add(n);
+            continue;
+          }
+          if (elements.quickExtract.checked) await runBatch();
+          return;
+        }
+        clearImage();
+        setStatus("None of the selected images could be opened.", "error");
       }
 
       async function loadPdfFile(file) {
@@ -4062,16 +5698,15 @@
           updateImageProgress("Loading PDF document…", 32);
           pdfjs.GlobalWorkerOptions.workerSrc = "/assets/js/vendor/pdfjs/pdf.worker.min.mjs";
           const pdfBytes = new Uint8Array(await file.arrayBuffer());
-          updateImageProgress("Converting PDF page to an image…", 48);
+          updateImageProgress("Checking for embedded text…", 48);
           pdfDocument = await pdfjs.getDocument({ data: pdfBytes }).promise;
           pdfFileName = file.name || "PDF document";
-          pdfPageNumber = 1;
-          await renderPdfPage(1);
+          itemNumber = 1;
+          await openItem(1, true);
         } catch (error) {
           hideImageProgress();
           console.error("PDF rendering failed:", error);
-          pdfDocument = null;
-          elements.pdfPageControls.hidden = true;
+          clearImage();
           setStatus("This PDF could not be rendered. It may be encrypted, damaged, or use an unsupported feature.", "error");
         }
       }
@@ -4083,7 +5718,7 @@
         const pdfInput = await isPdfFile(file);
         if (!pdfInput && !isSupportedImageFile(file)) {
           hideImageProgress();
-          setStatus("Please choose a PNG, JPG, JPEG, HEIC, HEIF, or PDF file.", "error");
+          setStatus("Please choose a PNG, JPG, JPEG, JFIF, WebP, AVIF, BMP, GIF, TIFF, HEIC, HEIF, or PDF file.", "error");
           return;
         }
         if (file.size > MAX_FILE_BYTES) {
@@ -4096,6 +5731,7 @@
           setStatus("That image is empty or could not be read.", "error");
           return;
         }
+        if (itemCount() || pdfInput || reviewing) clearImage();
         if (pdfInput) {
           await loadPdfFile(file);
           return;
@@ -4104,7 +5740,16 @@
         const sourceKind = activeMode === "paste" ? "paste" : (activeMode === "url" ? "url" : "upload");
         const name = file.name || (sourceKind === "paste" ? "Pasted image" : "Uploaded image");
         let normalized = file;
-        if (isHeicLikeBlob(file)) {
+        if (isTiff(file)) {
+          updateImageProgress("Converting TIFF locally…", 35);
+          try {
+            normalized = (await readTiff(file, 0)).blob;
+          } catch (error) {
+            hideImageProgress();
+            setStatus("Could not open TIFF. " + error.message, "error");
+            return;
+          }
+        } else if (isHeicLikeBlob(file)) {
           updateImageProgress("Converting HEIC image locally…", 28);
           setStatus("Converting HEIC image locally…");
           elements.runButton.disabled = true;
@@ -4120,7 +5765,7 @@
         }
         if (objectUrl) URL.revokeObjectURL(objectUrl);
         objectUrl = URL.createObjectURL(normalized);
-        loadImageSource(objectUrl, name, formatBytes(file.size), sourceKind, false);
+        loadImageSource(objectUrl, name, formatBytes(file.size), sourceKind);
       }
 
       async function pasteImage() {
@@ -4132,11 +5777,11 @@
         try {
           const items = await navigator.clipboard.read();
           for (const item of items) {
-            const type = item.types.find(function (candidate) { return candidate.startsWith("image/"); });
+            const type = item.types.find(function (candidate) { return Object.hasOwn(IMAGE_EXTENSIONS, candidate); });
             if (!type) continue;
             const blob = await item.getType(type);
-            const extension = type.includes("heic") ? "heic" : (type.includes("heif") ? "heif" : (type.includes("png") ? "png" : "jpg"));
-            loadFile(new File([blob], "Pasted image." + extension, { type }));
+            const extension = IMAGE_EXTENSIONS[type];
+            await loadFiles([new File([blob], "Pasted image." + extension, { type })]);
             return;
           }
           setStatus("No image was found on the clipboard. Copy an image and try again.", "error");
@@ -4146,6 +5791,7 @@
       }
 
       async function loadImageUrl() {
+        if (isRecognizing) return;
         const value = elements.imageUrl.value.trim();
         let parsed;
         try {
@@ -4158,47 +5804,125 @@
           setStatus("Use an HTTPS image URL so the browser can load it securely.", "error");
           return;
         }
-        const name = decodeURIComponent(parsed.pathname.split("/").pop() || "Linked image");
-        if (/\.(heic|heif)$/i.test(parsed.pathname)) {
-          showImageProgress("Downloading linked HEIC image…", 10);
-          setStatus("Downloading HEIC image for local conversion…");
-          try {
-            const response = await fetch(parsed.href, { mode: "cors", credentials: "omit" });
-            if (!response.ok) throw new Error("Image request failed");
-            const blob = await response.blob();
-            await loadFile(new File([blob], name, { type: blob.type || "image/heic" }));
-          } catch (_) {
+        showImageProgress("Downloading linked image…", 10);
+        try {
+          const response = await fetch(parsed.href, { mode: "cors", credentials: "omit" });
+          if (!response.ok) throw new Error("Image request failed");
+          if (Number(response.headers.get("content-length")) > MAX_FILE_BYTES) {
+            await response.body?.cancel();
             hideImageProgress();
-            setStatus("The HEIC image could not be downloaded. Make sure the host permits cross-origin browser access.", "error");
+            setStatus("Choose a linked image up to 20 MB.", "error");
+            return;
           }
-          return;
+          const blob = await response.blob();
+          const name = parsed.pathname.split("/").pop() || "Linked image";
+          const file = new File([blob], name, { type: blob.type });
+          if (await isPdfFile(file)) {
+            hideImageProgress();
+            setStatus("Use the Upload tab to open a PDF.", "error");
+            return;
+          }
+          hideImageProgress();
+          await loadFiles([file]);
+        } catch (_) {
+          hideImageProgress();
+          setStatus("The image could not be downloaded. Make sure the host permits cross-origin browser access.", "error");
         }
-        loadImageSource(parsed.href, name, "Image URL", "url", true);
+      }
+
+      const additionalLanguages = new Set();
+      const languageNames = new Map(Array.from(elements.ocrLanguage.options, option => [option.value, option.textContent]));
+
+      function selectedLanguages() {
+        return [elements.ocrLanguage.value, ...additionalLanguages];
+      }
+
+      function renderLanguages() {
+        const primary = elements.ocrLanguage.value;
+        additionalLanguages.delete(primary);
+        elements.addLanguage.options.length = 1;
+        for (const [code, name] of languageNames) {
+          if (code !== primary && !additionalLanguages.has(code)) {
+            elements.addLanguage.add(new Option(name, code));
+          }
+        }
+        elements.addLanguage.disabled = elements.addLanguage.options.length === 1;
+        elements.extraLanguages.replaceChildren();
+        for (const code of additionalLanguages) {
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.textContent = languageNames.get(code) + " ×";
+          remove.setAttribute("aria-label", "Remove " + languageNames.get(code));
+          remove.addEventListener("click", () => {
+            additionalLanguages.delete(code);
+            renderLanguages();
+            elements.addLanguage.focus();
+          });
+          elements.extraLanguages.append(remove);
+        }
+        elements.languageHint.textContent = additionalLanguages.size
+          ? "Read together in each scan: " + selectedLanguages().map(code => languageNames.get(code)).join(" + ") +
+            ". More languages use more memory and may slow recognition."
+          : "Add languages for mixed text. OCR loads only the languages you select.";
+      }
+
+      elements.ocrLanguage.addEventListener("change", renderLanguages);
+      elements.addLanguage.addEventListener("change", () => {
+        if (elements.addLanguage.value) additionalLanguages.add(elements.addLanguage.value);
+        renderLanguages();
+      });
+      renderLanguages();
+
+      if (typeof setupOcrOffline === "function") setupOcrOffline(selectedLanguages, languageNames, OCR_ENGINE, OCR_MODELS, [...TIFF_SCRIPTS, ...OcrCodes.assets]);
+
+      function discardWorker() {
+        workerGeneration++;
+        if (worker) Promise.resolve(worker.terminate()).catch(() => {});
+        worker = null;
+        workerKey = "";
       }
 
       async function getWorker() {
         const content = elements.contentMode.value;
         const dictionaryMode = content === "code" || content === "numbers" ? "disabled" : "enabled";
-        if (worker && workerDictionaryMode === dictionaryMode) return worker;
-        if (worker) await worker.terminate();
+        const languages = selectedLanguages();
+        const key = languages.join("+") + ":" + dictionaryMode;
+        if (worker && workerKey === key) return worker;
+        discardWorker();
+        const generation = workerGeneration;
+        if (!window.Tesseract) await loadScript(OCR_ENGINE + "/tesseract.min.js");
+        if (generation !== workerGeneration) throw new Error("Worker superseded");
         if (!window.Tesseract || typeof window.Tesseract.createWorker !== "function") {
           throw new Error("Tesseract.js did not load");
         }
 
-        worker = await window.Tesseract.createWorker("eng", 1, {
+        const created = await window.Tesseract.createWorker(languages, 1, {
+          workerPath: OCR_ENGINE + "/worker.min.js",
+          // A blob worker inherits the OCR page’s offline service worker scope.
+          workerBlobURL: Boolean(window.navigator?.serviceWorker?.controller?.scriptURL.endsWith("/ocr-offline-sw.js")),
+          corePath: OCR_ENGINE,
+          langPath: OCR_MODELS,
+          cachePath: OCR_MODELS,
+          gzip: true,
           logger: function (message) {
+            if (generation !== workerGeneration || !isRecognizing) return;
             const progress = typeof message.progress === "number" ? message.progress : 0;
-            updateProgress(progress, friendlyStage(message.status));
+            updateProgress(progress, recognitionStage || friendlyStage(message.status));
           }
         }, dictionaryMode === "disabled" ? {
           load_system_dawg: "0",
           load_freq_dawg: "0"
         } : {});
-        workerDictionaryMode = dictionaryMode;
+        if (generation !== workerGeneration) {
+          await created.terminate();
+          throw new Error("Worker superseded");
+        }
+        worker = created;
+        workerKey = key;
         return worker;
       }
 
-      async function configureWorker(activeWorker) {
+      async function configureWorker(activeWorker, singleLine = false) {
         const pageModes = {
           auto: window.Tesseract.PSM.AUTO,
           block: window.Tesseract.PSM.SINGLE_BLOCK,
@@ -4207,29 +5931,147 @@
           word: window.Tesseract.PSM.SINGLE_WORD
         };
         const content = elements.contentMode.value;
-        let pageMode = pageModes[elements.layoutMode.value] || window.Tesseract.PSM.AUTO;
-        if (content === "receipt" && elements.layoutMode.value === "auto") pageMode = window.Tesseract.PSM.SPARSE_TEXT;
+        let pageMode = singleLine ? pageModes.line : pageModes[elements.layoutMode.value] || window.Tesseract.PSM.AUTO;
+        if ((content === "receipt" || content === "table") && elements.layoutMode.value === "auto") pageMode = window.Tesseract.PSM.SPARSE_TEXT;
         if (content === "code" && elements.layoutMode.value === "auto") pageMode = window.Tesseract.PSM.SINGLE_LINE;
         await activeWorker.setParameters({
           tessedit_pageseg_mode: pageMode,
           tessedit_char_whitelist: content === "numbers" ? "0123456789.,$%+-/:()" : "",
-          preserve_interword_spaces: content === "receipt" ? "1" : "0",
+          preserve_interword_spaces: content === "receipt" || content === "table" ? "1" : "0",
           user_defined_dpi: "300"
         });
       }
 
-      async function recognizeBestCandidate(activeWorker, sourceCanvas, updatePreview) {
-        const selectedMode = elements.preprocessMode.value;
-        const modes = selectedMode === "auto" ? ["grayscale", "threshold", "original"] : [selectedMode];
-        let best = null;
-        for (let index = 0; index < modes.length; index++) {
-          const candidate = createProcessedCanvas(sourceCanvas || ocrSourceCanvas, modes[index]);
-          if (index > 0) setStatus("Trying an alternate cleanup method to improve confidence…");
-          const result = await activeWorker.recognize(candidate);
-          const confidence = Number(result.data.confidence) || 0;
-          if (!best || confidence > best.confidence) best = { result, confidence, canvas: candidate, mode: modes[index] };
-          if (selectedMode !== "auto" || confidence >= RETRY_CONFIDENCE) break;
+      function wordSample(source, word, wide) {
+        const box = word.bbox;
+        const width = box.x1 - box.x0, height = box.y1 - box.y0;
+        const sample = document.createElement("canvas");
+        // Thermal printers often squeeze letters horizontally. Normalize narrow
+        // words without compressing naturally wide scripts.
+        const h = wide ? 36 : 30;
+        const aspect = width / height;
+        const info = OcrAccuracy.profile(word.text);
+        const target = info.stretch ? info.letters.length * (wide ? 1 : 0.86) : aspect;
+        const w = Math.round(h * Math.min(aspect * 2.2, Math.max(aspect, target)));
+        sample.width = w + 32;
+        sample.height = h + 32;
+        const ctx = sample.getContext("2d");
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, sample.width, sample.height);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(source, box.x0 - 1, box.y0 - 1, width + 2, height + 2, 16, 16, w, h);
+        return sample;
+      }
+
+      async function recheckWords(activeWorker, data, canvas, signal, sample = wordSample, accepted = new Set()) {
+        const candidates = uncertainTokens(data.text, data.words).filter(({ word, start, end }) => {
+          const box = word.bbox;
+          if (!box || accepted.has(word) || !OcrAccuracy.eligible(data.text, start, end)) return false;
+          const height = box.y1 - box.y0, width = box.x1 - box.x0;
+          return height >= 6 && width >= height * .45 && width <= height * 24;
+        }).sort((a, b) => a.word.confidence - b.word.confidence).slice(0, 8);
+        if (!candidates.length) return;
+        setStatus("Rechecking uncertain words…");
+        await activeWorker.setParameters({ tessedit_pageseg_mode: window.Tesseract.PSM.SINGLE_LINE });
+        try {
+          // Work backwards so replacements never invalidate earlier offsets.
+          for (const { word, start, end } of candidates.sort((a, b) => b.start - a.start)) {
+            let proposed = "";
+            for (const wide of [true, false]) {
+              signal.throwIfAborted();
+              const retry = await activeWorker.recognize(sample(canvas, word, wide));
+              signal.throwIfAborted();
+              const token = retry.data.text.trim().normalize("NFC");
+              if (!(retry.data.confidence >= 85) || !OcrAccuracy.plausible(word.text, token)) break;
+              if (wide) proposed = token;
+              else if (token === proposed) {
+                data.text = data.text.slice(0, start) + token + data.text.slice(end);
+                // Keep the original low confidence so changes remain highlighted for review.
+                word.text = token;
+              }
+            }
+          }
+        } finally {
+          if (!signal.aborted) await configureWorker(activeWorker);
         }
+      }
+
+      async function detectOrientation(activeWorker, source, signal) {
+        const samples = [];
+        const scale = Math.min(1, 1350 / Math.max(source.width, source.height));
+        const autoLayout = elements.layoutMode.value === "auto" && elements.contentMode.value === "text";
+        let lineMode = false;
+        for (const angle of [0, 90, 180, 270]) {
+          signal.throwIfAborted();
+          recognitionStage = "Checking orientation " + (samples.length + 1) + "/4…";
+          const sample = copyCanvas(source, scale, angle, OCR_BORDER);
+          const line = autoLayout && sample.width >= sample.height * 1.6 &&
+            OcrAccuracy.singleLine(sample.getContext("2d").getImageData(0, 0, sample.width, sample.height));
+          if (line !== lineMode) await configureWorker(activeWorker, line);
+          lineMode = line;
+          const { data } = await activeWorker.recognize(sample);
+          signal.throwIfAborted();
+          samples.push({ angle, line, confidence: data.confidence, score: OcrAccuracy.score(data) });
+        }
+        const rotation = OcrAccuracy.orientation(samples);
+        const line = samples.find(sample => sample.angle === rotation).line;
+        if (line !== lineMode) await configureWorker(activeWorker, line);
+        return { rotation, line };
+      }
+
+      async function recognizeBestCandidate(activeWorker, sourceCanvas, updatePreview, signal) {
+        const accuracy = elements.accuracyMode.value;
+        const selectedMode = elements.preprocessMode.value;
+        const source = sourceCanvas || ocrSourceCanvas;
+        const high = accuracy === "high";
+        const steps = OcrAccuracy.passes(accuracy, selectedMode);
+        const allowCorrections = !["code", "numbers"].includes(elements.contentMode.value);
+        const { rotation, line } = high ? await detectOrientation(activeWorker, source, signal) : { rotation: 0, line: false };
+        if (line && selectedMode === "auto") steps[0].scale = Math.min(1, 1 / processingScale(source));
+        const upright = rotation && elements.deskewToggle.checked
+          ? copyCanvas(source, Math.min(1, 700 / Math.max(source.width, source.height)), rotation, 0) : source;
+        const angle = rotation + (elements.deskewToggle.checked ? estimateDeskew(upright) : 0);
+        const readings = [];
+        let best = null;
+        for (const [index, step] of steps.entries()) {
+          signal.throwIfAborted();
+          recognitionStage = high ? "High Accuracy · Pass " + (index + 1) + "/3…" : "";
+          const candidate = createProcessedCanvas(source, step.mode, angle, processingScale(source) * step.scale);
+          if (!high && index > 0) setStatus("Trying an alternate cleanup method to improve confidence…");
+          let input = candidate;
+          if (selectedMode === "auto" && step.mode !== "original" && allowCorrections) {
+            const pixels = candidate.getContext("2d").getImageData(0, 0, candidate.width, candidate.height);
+            if (OcrDocuments.removeDividers(pixels)) {
+              // Preserve the original rules in the review pane and exported scan.
+              input = document.createElement("canvas");
+              input.width = candidate.width;
+              input.height = candidate.height;
+              input.getContext("2d").putImageData(pixels, 0, 0);
+            }
+          }
+          const result = await activeWorker.recognize(input);
+          signal.throwIfAborted();
+          const confidence = (result.data.text || "").trim() ? Number(result.data.confidence) || 0 : -1;
+          const score = high ? OcrAccuracy.score(result.data) : confidence;
+          // Keep only the winning canvas. Peers need just their word positions and confidence.
+          const pass = { width: candidate.width, height: candidate.height, scale: step.scale };
+          if (high) {
+            pass.words = (result.data.words || []).map(({ text, confidence, bbox }) => ({ text, confidence, bbox }));
+            readings.push(pass);
+          }
+          if (!best || score > best.score) best = { result, confidence, score, canvas: candidate, pass, rotation };
+          if (!high && confidence >= RETRY_CONFIDENCE) break;
+        }
+        if (line) await configureWorker(activeWorker);
+        const data = best.result.data;
+        const accepted = high && allowCorrections
+          ? OcrAccuracy.vote({ ...best.pass, data }, readings.filter(pass => pass !== best.pass), uncertainTokens(data.text, data.words))
+          : new Set();
+        if (accuracy !== "fast" && (selectedMode === "auto" || high) && allowCorrections) {
+          recognitionStage = "Rechecking uncertain words…";
+          await recheckWords(activeWorker, data, best.canvas, signal, wordSample, accepted);
+        }
+        recognitionStage = "";
         if (updatePreview !== false) {
           elements.canvas.width = best.canvas.width;
           elements.canvas.height = best.canvas.height;
@@ -4239,98 +6081,226 @@
         return best;
       }
 
-      async function runOcr() {
-        if (!imageReady || isRecognizing) return;
+      function summarizeRegions(regionResults) {
+        const readable = regionResults.filter(item => item.text);
+        const total = regionResults.length;
+        const confidence = Math.round(readable.reduce((sum, item) => sum + item.confidence, 0) / total);
+        const coverage = total > 1 ? " · " + readable.length + "/" + total + " regions read" : "";
+        const measure = total > 1 ? " average confidence (empty regions count as 0)" : " confidence";
+        const text = readable.map(item => item.text).join("\n\n");
+        let offset = 0;
+        const ranges = readable.flatMap(item => {
+          const shifted = (item.ranges || []).map(({ start, end }) => ({ start: start + offset, end: end + offset }));
+          offset += item.text.length + 2;
+          return shifted;
+        });
+        return {
+          text, ranges,
+          label: wordCountLabel(text) + coverage + " · " + confidence + "%" + measure,
+          editable: true,
+          missing: regionResults.flatMap((item, i) => item.text ? [] : [i + 1])
+        };
+      }
 
-        isRecognizing = true;
-        elements.uploadTab.disabled = true;
-        elements.pasteTab.disabled = true;
-        elements.urlTab.disabled = true;
-        elements.cameraTab.disabled = true;
-        elements.runButton.disabled = true;
-        elements.recropButton.disabled = true;
-        elements.resetButton.disabled = true;
-        elements.fileInput.disabled = true;
-        elements.preprocessMode.disabled = true;
-        elements.layoutMode.disabled = true;
-        elements.contentMode.disabled = true;
-        elements.textWeight.disabled = true;
-        elements.deskewToggle.disabled = true;
-        elements.output.value = "";
-        elements.output.readOnly = true;
-        elements.copyButton.disabled = true;
-        elements.resultStat.textContent = "Recognition in progress";
-        elements.progressWrap.style.display = "block";
-        updateProgress(0, "Loading OCR engine…");
-        setStatus("OCR runs locally. The first scan may take a little longer.");
+      function sourceWords(best, source, target, top, factor) {
+        // Undo the OCR border, scaling and deskew before positioning the search layer.
+        const canvas = best.canvas;
+        const angle = -(canvas.deskewAngle || 0) * Math.PI / 180;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        const ratio = factor / canvas.ocrScale;
+        return (best.result.data.words || []).filter(word => word.bbox && word.text.trim()).map(word => {
+          const { x0, y0, x1, y1 } = word.bbox;
+          const dx = (x0 + x1 - canvas.width) / 2, dy = (y0 + y1 - canvas.height) / 2;
+          const width = ratio * (Math.abs(cos) * (x1 - x0) + Math.abs(sin) * (y1 - y0));
+          const height = ratio * (Math.abs(sin) * (x1 - x0) + Math.abs(cos) * (y1 - y0));
+          const x = source.width * factor / 2 + ratio * (cos * dx - sin * dy) - width / 2;
+          const y = top + source.height * factor / 2 + ratio * (sin * dx + cos * dy) - height / 2;
+          return { text: word.text.trim(), x: x / target.width, y: y / target.height,
+            w: width / target.width, h: height / target.height };
+        });
+      }
 
-        try {
-          const activeWorker = await getWorker();
-          await configureWorker(activeWorker);
-          let text = "";
-          let confidence = 0;
-          if (multiRegionOcrCanvases.length > 1) {
-            const regionResults = [];
-            for (let index = 0; index < multiRegionOcrCanvases.length; index++) {
-              setStatus("Recognizing region " + (index + 1) + " of " + multiRegionOcrCanvases.length + " locally…");
-              const regionBest = await recognizeBestCandidate(activeWorker, multiRegionOcrCanvases[index], false);
-              regionResults.push(regionBest);
+      async function recognizeRegions(signal, fullImage = null) {
+        const activeWorker = await getWorker();
+        signal.throwIfAborted();
+        await configureWorker(activeWorker);
+        signal.throwIfAborted();
+        const sources = fullImage ? [fullImage] : multiRegionOcrCanvases.length > 1 ? multiRegionOcrCanvases : [ocrSourceCanvas];
+        const results = [];
+        const target = fullImage || ocrSourceCanvas;
+        const factor = sources.length === 1 ? 1 : target.width / Math.max(...sources.map(source => source.width));
+        let top = 0;
+        const words = [];
+        for (const [index, source] of sources.entries()) {
+          if (sources.length > 1) setStatus("Recognizing region " + (index + 1) + " of " + sources.length + "…");
+          const best = await recognizeBestCandidate(activeWorker, source, !fullImage && sources.length === 1, signal);
+          const text = (best.result.data.text || "").trim();
+          if (text) words.push(...sourceWords(best, source, target, top, factor));
+          top += Math.round(source.height * factor) + Math.round(24 * factor);
+          results.push({ text, rotation: best.rotation, confidence: best.confidence, ranges: uncertainWords(text, best.result.data.words) });
+        }
+        const result = summarizeRegions(results);
+        if (elements.accuracyMode.value === "high") {
+          result.label += " · High Accuracy";
+          if (results.length === 1 && results[0].rotation) result.label += " · Rotated " + results[0].rotation + "° for OCR";
+        }
+        const mode = elements.contentMode.value;
+        result.layout = {
+          text: result.text, words, width: target.width, height: target.height,
+          fullPage: !!fullImage || target === originalCropSourceCanvas,
+          gridMode: ["table", "receipt"].includes(mode) ? mode : null,
+          // Only manual scans need a snapshot. Batches can reopen each file on demand.
+          image: !fullImage && result.text ? await OcrDocuments.imageBlob(target) : null
+        };
+        return result;
+      }
+
+      function setRecognizing(busy) {
+        isRecognizing = busy;
+        recognitionStage = "";
+        for (const control of [...sourceTabs, elements.fileInput, elements.accuracyMode, detectCodes, $("rescanCodes"), elements.quickExtract, elements.pasteButton,
+          elements.ocrLanguage, elements.reviewToggle, elements.extractBatch, elements.pageRange, elements.itemJump, elements.searchablePdf,
+          elements.loadUrlButton, elements.startCameraButton, elements.preprocessMode, elements.layoutMode,
+          elements.contentMode, elements.textWeight, elements.deskewToggle, elements.restoreResult]) {
+          control.disabled = busy;
+        }
+        elements.addLanguage.disabled = busy || elements.addLanguage.options.length === 1;
+        for (const button of elements.extraLanguages.children) button.disabled = busy;
+        elements.runButton.disabled = elements.recropButton.disabled = elements.resetButton.disabled = busy || !imageReady;
+        elements.cancelOcr.hidden = !busy;
+        elements.runButton.hidden = busy;
+        updateNavigation();
+      }
+
+      elements.cancelOcr.addEventListener("click", () => currentJob?.abort());
+
+      function withCancellation(work, signal) {
+        // A terminated OCR worker can leave its pending promise unsettled.
+        return Promise.race([work, new Promise((_, reject) => {
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+        })]);
+      }
+
+      async function extractItems(numbers, signal) {
+        for (const [index, number] of numbers.entries()) {
+          signal.throwIfAborted();
+          batchProgress = (index + 1) + "/" + numbers.length + " · ";
+          updateProgress(index / numbers.length, "Preparing source…");
+          setStatus("Extracting " + itemName(number) + " (" + (index + 1) + " of " + numbers.length + ")…");
+          try {
+            const source = await readItem(number, false, signal);
+            signal.throwIfAborted();
+            const scan = detectCodes.checked ? await scanSourceCodes(source.canvas, number, signal, true) : null;
+            const result = source.result || await recognizeRegions(signal, source.canvas);
+            result.codeScan = scan;
+            signal.throwIfAborted();
+            if (!result.text && !scan?.codes.length) {
+              itemFailures.add(number);
+            } else {
+              itemResults.set(number, { result, previousResult: null });
+              itemFailures.delete(number);
+              if (number === itemNumber) {
+                showResult(result);
+                elements.output.readOnly = true;
+              }
             }
-            const readableResults = regionResults.filter(function (item) { return (item.result.data.text || "").trim(); });
-            text = readableResults.map(function (item) { return item.result.data.text.trim(); }).join("\n\n");
-            confidence = readableResults.length
-              ? readableResults.reduce(function (total, item) { return total + item.confidence; }, 0) / readableResults.length
-              : 0;
-          } else {
-            const best = await recognizeBestCandidate(activeWorker, ocrSourceCanvas, true);
-            text = (best.result.data.text || "").trim();
-            confidence = best.confidence;
+          } catch (error) {
+            signal.throwIfAborted();
+            itemFailures.add(number);
+            discardWorker();
           }
+          updateBatchCount();
+        }
+      }
 
+      async function runBatch() {
+        if (isRecognizing || !elements.imageProgressModal.hidden || itemCount() < 2) return;
+        const requested = selectedItems();
+        if (!requested) return;
+        const numbers = requested.filter(n => !itemResults.has(n));
+        if (!numbers.length) {
+          setStatus("All selected items already have results. Run OCR on an individual item to replace it.");
+          return;
+        }
+        if (reviewing) toggleReview(false);
+        elements.cancelBatch.hidden = false;
+        elements.extractBatch.hidden = true;
+        const job = new AbortController();
+        currentJob = job;
+        setRecognizing(true);
+        elements.output.readOnly = true;
+        elements.progressWrap.style.display = "block";
+        try {
+          await withCancellation(extractItems(numbers, job.signal), job.signal);
+          const failed = numbers.filter(n => itemFailures.has(n));
+          setStatus(failed.length ? "Could not extract items " + failed.join(", ") + ". Other results are saved."
+            : "Extraction complete. Review each item or download the combined text.", failed.length ? "error" : "success");
+        } catch (error) {
+          discardWorker();
+          setStatus(job.signal.aborted ? "Batch cancelled. Completed results are saved." : "Batch stopped. Completed results are saved.", "error");
+        } finally {
+          batchProgress = "";
+          elements.cancelBatch.hidden = true;
+          elements.extractBatch.hidden = false;
+          currentJob = null;
+          elements.progressWrap.style.display = "none";
+          elements.output.readOnly = !itemResults.has(itemNumber);
+          setRecognizing(false);
+        }
+      }
+
+      elements.extractBatch.addEventListener("click", runBatch);
+      elements.cancelBatch.addEventListener("click", () => currentJob?.abort());
+
+      async function runOcr() {
+        if (!imageReady || isRecognizing || !elements.imageProgressModal.hidden) return;
+        const before = currentResult();
+        const job = new AbortController();
+        currentJob = job;
+        setRecognizing(true);
+        elements.output.readOnly = true;
+        elements.progressWrap.style.display = "block";
+        updateProgress(0, detectCodes.checked ? "Looking for QR codes and barcodes…" : "Loading OCR engine…");
+        setStatus("OCR runs locally. The first scan may take a little longer.");
+        try {
+          const scan = detectCodes.checked ? await scanSourceCodes(ocrSourceCanvas, itemNumber, job.signal,
+            ocrSourceCanvas === originalCropSourceCanvas) : null;
+          job.signal.throwIfAborted();
+          if (scan && !before.text) {
+            codeScan = scan;
+            renderCodes();
+            paintReviewBoxes();
+          }
+          const result = await withCancellation(recognizeRegions(job.signal), job.signal);
+          result.codeScan = scan;
+          if (!result.text && !scan?.codes.length) {
+            setStatus("No readable text found. Try a sharper image or a different crop.", "error");
+            return;
+          }
+          showResult(result, before.text || before.codeScan?.codes.length ? before : previousResult);
           updateProgress(1, "Recognition complete");
-          elements.output.value = text;
-          elements.output.readOnly = false;
-
-          if (text) {
-            const wordCount = text.split(/\s+/).filter(Boolean).length;
-            elements.resultStat.textContent = wordCount + (wordCount === 1 ? " word" : " words") + " extracted · " + Math.round(confidence) + "% confidence";
-            elements.copyButton.disabled = false;
-            setStatus(multiRegionOcrCanvases.length > 1
-              ? "Text extracted from " + multiRegionOcrCanvases.length + " regions successfully."
-              : "Text extracted successfully.", "success");
+          if (!result.text) {
+            setStatus("Codes decoded. No readable text found.", "success");
+          } else if (result.missing.length) {
+            setStatus("Partial result. No text in region(s) " + result.missing.join(", ") + ". Check the crop.", "error");
           } else {
-            elements.resultStat.textContent = "No readable text found";
-            setStatus("No readable text was found. Try a sharper, well-lit image with larger text.", "error");
+            setStatus("Text extracted successfully.", "success");
           }
         } catch (error) {
-          console.error("OCR failed:", error);
-          elements.progressWrap.style.display = "none";
-          elements.resultStat.textContent = "Recognition failed";
-          setStatus("OCR could not start. Check your connection so the browser can load Tesseract.js, then try again.", "error");
-          if (worker) {
-            try {
-              await worker.terminate();
-            } catch (_) {
-              // The worker may already be unavailable.
-            }
-            worker = null;
-            workerDictionaryMode = "";
+          discardWorker();
+          if (job.signal.aborted) {
+            setStatus("OCR cancelled.");
+          } else if (codeScan?.codes.length && !before.text) {
+            setStatus("Codes decoded. Text recognition failed. You can still review and export the codes.", "error");
+          } else {
+            console.error("OCR failed:", error);
+            setStatus("OCR failed. Check your connection or try a different crop.", "error");
           }
         } finally {
-          isRecognizing = false;
-          elements.uploadTab.disabled = false;
-          elements.pasteTab.disabled = false;
-          elements.urlTab.disabled = false;
-          elements.cameraTab.disabled = false;
-          elements.fileInput.disabled = false;
-          elements.preprocessMode.disabled = false;
-          elements.layoutMode.disabled = false;
-          elements.contentMode.disabled = false;
-          elements.textWeight.disabled = false;
-          elements.deskewToggle.disabled = false;
-          elements.runButton.disabled = !imageReady;
-          elements.recropButton.disabled = !imageReady;
-          elements.resetButton.disabled = !imageReady;
+          currentJob = null;
+          elements.progressWrap.style.display = "none";
+          elements.output.readOnly = !before.editable && !elements.output.value && !codeScan?.codes.length;
+          setRecognizing(false);
         }
       }
 
@@ -4348,6 +6318,22 @@
           setStatus("Copying was blocked. The text is selected so you can copy it manually.", "error");
         }
       }
+
+      const offlineDetails = $("offlineTools");
+      if (/Mac|iPhone|iPad/.test(window.navigator?.platform || "")) {
+        elements.dropZone.querySelector("kbd").textContent = "⌘";
+      }
+      document.addEventListener("click", event => {
+        if (!offlineDetails.contains(event.target)) offlineDetails.open = false;
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && offlineDetails.open) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          offlineDetails.open = false;
+          offlineDetails.querySelector("summary").focus();
+        }
+      });
 
       elements.dropZone.addEventListener("click", function () {
         if (!isRecognizing) elements.fileInput.click();
@@ -4375,11 +6361,11 @@
       });
 
       elements.dropZone.addEventListener("drop", function (event) {
-        loadFile(event.dataTransfer && event.dataTransfer.files[0]);
+        loadFiles(event.dataTransfer?.files);
       });
 
       elements.fileInput.addEventListener("change", function () {
-        loadFile(elements.fileInput.files[0]);
+        loadFiles(elements.fileInput.files);
       });
 
       elements.uploadTab.addEventListener("click", function () {
@@ -4409,7 +6395,9 @@
 
       elements.pasteButton.addEventListener("click", pasteImage);
       document.addEventListener("paste", function (event) {
-        if (activeMode !== "paste" || isRecognizing) return;
+        if (isRecognizing || !elements.cropModal.hidden || !elements.imageProgressModal.hidden) return;
+        if (event.target.closest?.("textarea, input:not([type=checkbox]), [contenteditable]") &&
+            event.clipboardData?.getData("text/plain")) return;
         const files = Array.from((event.clipboardData && event.clipboardData.files) || []);
         let pastedFile = files.find(isSupportedImageFile);
         if (!pastedFile) {
@@ -4423,12 +6411,10 @@
             }
           }
         }
-        if (!pastedFile) {
-          setStatus("The pasted clipboard content does not contain an image.", "error");
-          return;
-        }
+        if (!pastedFile) return;
         event.preventDefault();
-        loadFile(pastedFile);
+        setMode("paste", false);
+        loadFiles(files.length > 1 ? files : [pastedFile]);
       });
       elements.loadUrlButton.addEventListener("click", loadImageUrl);
       elements.imageUrl.addEventListener("keydown", function (event) {
@@ -4781,6 +6767,15 @@
         recordCropHistory();
         renderCropCanvas();
       });
+      elements.findDocument.addEventListener("click", () => {
+        if (multiRegionEnabled) {
+          elements.detectTextStatus.textContent = "Turn off multi-region mode to detect a single document.";
+          return;
+        }
+        elements.detectTextStatus.textContent = detectDocumentBoundary()
+          ? "Document detected. Check the four corners before scanning."
+          : "No clear page outline. Kept your current crop.";
+      });
       elements.autoTrimButton.addEventListener("click", function () { autoTrimBorders(false); });
       elements.cropAutoDeskew.addEventListener("change", function () { elements.deskewToggle.checked = elements.cropAutoDeskew.checked; });
       Array.from(document.querySelectorAll("[data-nudge]")).forEach(function (button) {
@@ -4797,12 +6792,14 @@
       });
       elements.retakeButton.addEventListener("click", restartCropSource);
       elements.closeCropButton.addEventListener("click", cancelCrop);
-      elements.previousPdfPageButton.addEventListener("click", function () { renderPdfPage(pdfPageNumber - 1); });
-      elements.nextPdfPageButton.addEventListener("click", function () { renderPdfPage(pdfPageNumber + 1); });
+      elements.previousPdfPageButton.addEventListener("click", function () { openItem(itemNumber - 1); });
+      elements.nextPdfPageButton.addEventListener("click", function () { openItem(itemNumber + 1); });
       document.addEventListener("keydown", function (event) {
         if (elements.cropModal.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key === "Escape") {
           event.preventDefault();
+          // Escape belongs to the crop dialog while it is above Focus Mode.
+          event.stopImmediatePropagation();
           resetCropAdjustments();
           return;
         }
@@ -4863,6 +6860,15 @@
       [elements.preprocessMode, elements.layoutMode, elements.contentMode, elements.textWeight, elements.deskewToggle].forEach(function (control) {
         control.addEventListener("change", updateQualitySummary);
       });
+      elements.accuracyMode.addEventListener("change", () => {
+        const hint = $("accuracyHint");
+        const mode = elements.accuracyMode.value;
+        hint.classList.toggle("visually-hidden", mode === "balanced");
+        hint.textContent = mode === "high"
+          ? "High Accuracy checks four orientations and compares three readings per region. Allow extra time for large batches."
+          : mode === "fast" ? "Fast reads each region once and skips word retries."
+          : "Balanced retries difficult scans and rechecks uncertain words with automatic cleanup.";
+      });
       elements.preprocessMode.addEventListener("change", refreshPreview);
       elements.textWeight.addEventListener("change", refreshPreview);
       elements.deskewToggle.addEventListener("change", refreshPreview);
@@ -4870,7 +6876,9 @@
       window.addEventListener("pagehide", function () {
         stopCamera();
         if (objectUrl) URL.revokeObjectURL(objectUrl);
-        if (worker) worker.terminate();
+        if (reviewImageUrl) URL.revokeObjectURL(reviewImageUrl);
+        currentJob?.abort();
+        discardWorker();
       });
     })();
   </script>
