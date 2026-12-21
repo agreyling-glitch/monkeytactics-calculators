@@ -1,3 +1,4 @@
+import { privateInput } from "../utils/privateInput";
 import type { ChangeEvent } from "react";
 import type { AveryTemplate, PdfLayout, PosterGrid } from "../utils/pdfLayout";
 import type { BatchCsvAnalysis } from "../utils/csvBatch";
@@ -99,7 +100,7 @@ export function SidebarExport(props: Props) {
       {props.batchAnalysis && <BatchCsvPreview analysis={props.batchAnalysis} />}
       {props.batchFileName && <div className="qr-batch-package-options">
         <label className="qr-field"><span>Batch output</span><select disabled={props.isExporting} value={props.batchMode} onChange={(event) => props.onBatchModeChange(event.target.value as BatchExportMode)}><option value="selected">Selected format files ({props.format.toUpperCase()})</option><option value="pdf-booklet">PDF booklet · one QR per page</option><option value="svg-set">SVG set</option><option value="mixed">Mixed formats · PNG + SVG</option></select></label>
-        <label className="qr-field"><span>Filename pattern</span><input disabled={props.isExporting} value={props.filenamePattern} onChange={(event) => props.onFilenamePatternChange(event.target.value)} placeholder="{name}" /><small>Available tokens: <code>{"{index}"}</code>, <code>{"{name}"}</code>, <code>{"{type}"}</code>, and <code>{"{data_hash}"}</code>.</small></label>
+        <label className="qr-field"><span>Filename pattern</span><input {...privateInput} disabled={props.isExporting} value={props.filenamePattern} onChange={(event) => props.onFilenamePatternChange(event.target.value)} placeholder="{name}" /><small>Available tokens: <code>{"{index}"}</code>, <code>{"{name}"}</code>, <code>{"{type}"}</code>, and <code>{"{data_hash}"}</code>.</small></label>
         <h4>Package metadata</h4>
         <Toggle label="Include manifest.json" checked={props.includeManifest} disabled={props.isExporting} onChange={props.onIncludeManifestChange} />
         <Toggle label="Include final QR list CSV" checked={props.includeFinalCsv} disabled={props.isExporting} onChange={props.onIncludeFinalCsvChange} />

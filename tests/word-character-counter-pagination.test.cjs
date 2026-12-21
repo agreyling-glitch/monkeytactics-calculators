@@ -282,12 +282,8 @@ test("unsupported-language text disables only the readability detail tab", () =>
   assert.match(html, /Stopword filtering unavailable for this language/);
   assert.match(html, /excludeStop\.checked = preferredExcludeStopwords/);
   assert.match(html, /id="analysis-language"[\s\S]*value="english"[\s\S]*value="chinese"[\s\S]*value="other"/);
-  assert.match(html, /id="writing-assistance" type="checkbox" role="switch" aria-label="Browser writing assistance" checked/);
-  assert.match(html, /spellcheck="true"[\s\S]*autocorrect="on"[\s\S]*autocapitalize="sentences"/);
+  assert.doesNotMatch(html, /writing-assistance|writingAssistance|textInput\.spellcheck\s*=/i);
   assert.match(html, /textInput\.lang = languageTags\[language\] \|\| '';/);
-  assert.match(html, /textInput\.spellcheck = enabled;[\s\S]*setAttribute\('spellcheck', String\(enabled\)\)/);
-  assert.doesNotMatch(html, /id="writing-assistance-state"/);
-  assert.match(html, /word-character-counter-writing-assistance-v2/);
   assert.match(html, /confidentlyDetected \? 'Auto \(' \+ detectedLanguage \+ '\)' : 'Auto'/);
   assert.match(html, /editor-selection-status[\s\S]*id="analysis-language-hint" hidden>English assumed—choose a language for matching analysis/);
   assert.match(html, /function updateLanguageHint\(showAutoLatinHint\)/);
@@ -300,7 +296,7 @@ test("unsupported-language text disables only the readability detail tab", () =>
   assert.match(integration, /structure-selection-change/);
   assert.match(integration, /name \+ " " \+ \(index \+ 1\) \+ " of " \+ ranges\.length/);
   assert.match(html, /id="draft-autosave" type="checkbox" role="switch" aria-label="Save draft locally" checked/);
-  assert.match(html, /<details class="editor-preferences">[\s\S]*<summary>Editor settings<\/summary>[\s\S]*id="analysis-language"[\s\S]*id="writing-assistance"[\s\S]*id="draft-autosave"[\s\S]*<\/details>/);
+  assert.match(html, /<details class="editor-preferences">[\s\S]*<summary>Editor settings<\/summary>[\s\S]*id="analysis-language"[\s\S]*id="draft-autosave"[\s\S]*<\/details>/);
   assert.match(html, /draft-storage\.js\?v=20260907-indexeddb-autosave-1/);
   assert.doesNotMatch(html, /Draft is too large to autosave|autosaveByteLimit/);
   assert.match(html, /const autosaveIdleDelay = 3_000;/);

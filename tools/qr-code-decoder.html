@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://monkeytactics.com/tools/qr-code-decoder">
   <meta name="robots" content="index, follow">
   <meta name="author" content="MonkeyTactics">
-  <meta name="date" content="2026-08-27">
+  <meta name="date" content="2026-12-21">
   <meta property="og:title" content="Free QR Code &amp; Barcode Decoder — Images &amp; Camera">
   <meta property="og:description" content="Automatically detect up to 10 QR codes and common barcodes locally from one image, screenshot, URL, or camera frame.">
   <meta property="og:url" content="https://monkeytactics.com/tools/qr-code-decoder">
@@ -43,7 +43,7 @@
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@id": "https://monkeytactics.com/#organization" },
-        "dateModified": "2026-08-27"
+        "dateModified": "2026-12-21"
       },
       {
         "@type": "BreadcrumbList",
@@ -537,7 +537,7 @@
   <script src="/assets/js/shared/ads.js" defer></script>
   <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
 </head>
-<body class="premium-tool-page qr-decoder-tool-page">
+<body class="premium-tool-page qr-decoder-tool-page" spellcheck="false" writingsuggestions="false">
   <main>
     <div id="mt-header"></div>
     <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
@@ -616,7 +616,7 @@
           <section id="paste-panel" class="method-panel" role="tabpanel"
                    aria-labelledby="paste-tab" tabindex="0" hidden>
             <h3 id="paste-heading">Paste an image</h3>
-            <textarea id="pasteZone" class="paste-zone" aria-label="Paste an image from your clipboard" placeholder="Click here, then press Ctrl+V (or Command+V) to paste an image."></textarea>
+            <textarea id="pasteZone" class="paste-zone" aria-label="Paste an image from your clipboard" placeholder="Click here, then press Ctrl+V (or Command+V) to paste an image." spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
             <p class="input-hint">Screenshots and copied images are detected automatically.</p>
           </section>
 
@@ -626,7 +626,7 @@
             <div class="input-group">
               <label for="imageUrl">Image URL</label>
               <div class="url-row">
-                <input id="imageUrl" type="url" inputmode="url" placeholder="https://example.com/qr-code.png">
+                <input id="imageUrl" type="url" inputmode="url" placeholder="https://example.com/qr-code.png" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
                 <button id="urlButton" class="btn-primary" type="button">Decode</button>
               </div>
               <p class="input-hint">The image host must allow cross-origin browser access (CORS).</p>

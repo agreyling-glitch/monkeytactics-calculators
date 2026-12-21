@@ -74,7 +74,7 @@ test("decoder defers optional work and exposes consistent technical SEO metadata
   assert.match(decoderHtml, /property="og:image"/);
   assert.match(decoderHtml, /name="twitter:card" content="summary"/);
   assert.match(decoderHtml, /https:\/\/monkeytactics\.com\/tools\/#utilities/);
-  assert.match(toolsSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/qr-code-decoder<\/loc>\s*<lastmod>2026-08-27<\/lastmod>/);
+  assert.match(toolsSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/qr-code-decoder<\/loc>\s*<lastmod>2026-12-21<\/lastmod>/);
 });
 
 test("decoder exposes automatic, QR-only, and barcode-only modes with camera guides", () => {

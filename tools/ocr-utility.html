@@ -1939,7 +1939,7 @@
   <script data-ocr-offline src="/assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
 </head>
 
-<body class="premium-tool-page ocr-tool-page">
+<body class="premium-tool-page ocr-tool-page" spellcheck="false" writingsuggestions="false">
   <main>
     <div id="mt-header"></div>
     <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
@@ -2145,7 +2145,7 @@
           <button class="toolbar-button icon-button" id="nextPdfPageButton" type="button" aria-label="Next item">→</button>
         </div>
         <label class="range-field" for="pageRange"><span id="rangeLabel">Pages</span>
-          <input type="text" id="pageRange" placeholder="e.g. 1-3, 5" autocomplete="off" aria-describedby="batchHint">
+          <input type="text" id="pageRange" placeholder="e.g. 1-3, 5" aria-describedby="batchHint" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
         </label>
         <button class="button button-primary" id="extractBatch" type="button">Extract all</button>
         <button class="button button-secondary" id="cancelBatch" type="button" hidden>Cancel batch</button>
@@ -2214,7 +2214,7 @@
             <p>Enter a direct HTTPS link to a supported image. The image host must allow browser access.</p>
             <div class="url-controls">
               <label class="visually-hidden" for="imageUrl">Image URL</label>
-              <input id="imageUrl" type="url" inputmode="url" placeholder="https://example.com/image.jpg" autocomplete="url">
+              <input id="imageUrl" type="url" inputmode="url" placeholder="https://example.com/image.jpg" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
               <button class="button button-primary" id="loadUrlButton" type="button">Load image</button>
             </div>
           </div>
@@ -2457,7 +2457,7 @@
           <div class="output-wrap">
             <div id="highlights" dir="auto" aria-hidden="true"></div>
             <label class="visually-hidden" for="output">Extracted text</label>
-            <textarea id="output" dir="auto" spellcheck="true" placeholder=" " readonly></textarea>
+            <textarea id="output" dir="auto" placeholder=" " readonly spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
             <div class="empty-result" aria-hidden="true">
               <svg viewBox="0 0 88 68" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 13V7h8m32 0h8v6m0 42v6h-8m-32 0h-8v-6" stroke="#f5b942" stroke-width="2"/>
@@ -2482,7 +2482,7 @@
           <form id="wordEditor" hidden>
             <canvas id="wordCrop" aria-label="Magnified source word"></canvas>
             <span id="wordInfo"></span>
-            <input id="wordEdit" aria-label="Correct selected word" autocomplete="off" dir="auto">
+            <input id="wordEdit" aria-label="Correct selected word" dir="auto" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
             <button type="submit" class="toolbar-button" id="applyWord">Apply edit</button>
           </form>
           <div id="alternativeReview" hidden>
@@ -4051,6 +4051,14 @@
           const row = table.insertRow();
           for (let j = 0; j < width; j++) {
             const cell = document.createElement("input");
+            cell.spellcheck = false;
+            cell.autocomplete = "off";
+            cell.autocapitalize = "off";
+            cell.setAttribute("autocorrect", "off");
+            cell.setAttribute("writingsuggestions", "false");
+            cell.setAttribute("data-gramm", "false");
+            cell.setAttribute("data-gramm_editor", "false");
+            cell.setAttribute("data-enable-grammarly", "false");
             cell.setAttribute("aria-label", "Row " + (i + 1) + ", column " + (j + 1));
             cell.value = values[j] || "";
             cell.addEventListener("input", () => {

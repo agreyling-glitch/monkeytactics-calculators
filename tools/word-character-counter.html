@@ -842,7 +842,7 @@
       padding: 0.5rem 1.8rem 0.5rem 0.65rem;
     }
     .language-status { color: var(--muted); font-size: 0.75rem; }
-    .writing-assistance-control {
+    .autosave-control {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -851,14 +851,14 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .writing-assistance-control input {
+    .autosave-control input {
       position: absolute;
       width: 1px;
       height: 1px;
       opacity: 0;
       pointer-events: none;
     }
-    .writing-assistance-switch {
+    .autosave-switch {
       position: relative;
       width: 2.1rem;
       height: 1.15rem;
@@ -867,7 +867,7 @@
       background: var(--card-bg);
       transition: background 0.15s, border-color 0.15s;
     }
-    .writing-assistance-switch::after {
+    .autosave-switch::after {
       content: '';
       position: absolute;
       top: 0.14rem;
@@ -878,15 +878,15 @@
       background: var(--muted);
       transition: transform 0.15s, background 0.15s;
     }
-    .writing-assistance-control input:checked + .writing-assistance-switch {
+    .autosave-control input:checked + .autosave-switch {
       border-color: var(--accent);
       background: color-mix(in srgb, var(--accent) 22%, var(--card-bg));
     }
-    .writing-assistance-control input:checked + .writing-assistance-switch::after {
+    .autosave-control input:checked + .autosave-switch::after {
       transform: translateX(0.95rem);
       background: var(--accent);
     }
-    .writing-assistance-control input:focus-visible + .writing-assistance-switch {
+    .autosave-control input:focus-visible + .autosave-switch {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -1437,7 +1437,7 @@
   <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
 </head>
 
-<body class="premium-tool-page counter-tool-page">
+<body class="premium-tool-page counter-tool-page" spellcheck="false" writingsuggestions="false">
   <main>
 
     <!-- HEADER -->
@@ -1502,15 +1502,10 @@
                     <option value="other">Other</option>
                   </select>
                 </label>
-                <label class="writing-assistance-control" title="Request your browser's available spelling and grammar assistance">
-                  <span>Browser Assistance</span>
-                  <input id="writing-assistance" type="checkbox" role="switch" aria-label="Browser writing assistance" checked>
-                  <span class="writing-assistance-switch" aria-hidden="true"></span>
-                </label>
-                <label class="writing-assistance-control" title="Save this draft and its settings in this browser">
+                <label class="autosave-control" title="Save this draft and its settings in this browser">
                   <span class="autosave-control-label" id="autosave-control-label" aria-live="polite">Autosave</span>
                   <input id="draft-autosave" type="checkbox" role="switch" aria-label="Save draft locally" checked>
-                  <span class="writing-assistance-switch" aria-hidden="true"></span>
+                  <span class="autosave-switch" aria-hidden="true"></span>
                 </label>
                 </div>
               </details>
@@ -1550,10 +1545,7 @@
               <textarea id="text-input"
                         placeholder="Paste or type your text here..."
                         aria-label="Text to analyse"
-                        spellcheck="true"
-                        autocorrect="on"
-                        autocapitalize="sentences"
-                        data-text-size="medium"></textarea>
+                        data-text-size="medium" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
               <dialog class="editor-find-dialog" id="editor-find-dialog" aria-labelledby="editor-find-title">
                 <div class="editor-find-dialog-inner">
                   <div class="editor-find-dialog-header">
@@ -1561,8 +1553,8 @@
                     <button class="btn-ghost" id="editor-find-close" type="button" aria-label="Close Find and Replace">&times;</button>
                   </div>
                   <div class="editor-find-grid">
-                    <label>Find <input id="editor-find-text" type="text" autocomplete="off"></label>
-                    <label>Replace with <input id="editor-replace-text" type="text" autocomplete="off"></label>
+                    <label>Find <input id="editor-find-text" type="text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></label>
+                    <label>Replace with <input id="editor-replace-text" type="text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></label>
                     <div class="editor-find-options">
                       <label><input id="editor-match-case" type="checkbox"> Match case</label>
                       <label><input id="editor-whole-words" type="checkbox"> Whole words</label>
@@ -2030,7 +2022,6 @@
     const textInput      = document.getElementById('text-input');
     const languageSelect = document.getElementById('analysis-language');
     const languageHint = document.getElementById('analysis-language-hint');
-    const writingAssistance = document.getElementById('writing-assistance');
     const draftAutosave = document.getElementById('draft-autosave');
     const autosaveControlLabel = document.getElementById('autosave-control-label');
     const autosaveStatus = document.getElementById('autosave-status');
@@ -2092,7 +2083,6 @@
     let stopwordLanguageGuardActive = false;
     let activeSpeedMode = 'words';
     const savedSpeedSettings = new Map();
-    const writingAssistanceStorageKey = 'word-character-counter-writing-assistance-v2';
     const autosavePreferenceKey = 'word-character-counter-autosave-enabled';
     const legacyAutosaveDraftKey = 'word-character-counter-draft-v1';
     const autosaveIdleDelay = 3_000;
@@ -2164,17 +2154,12 @@
       immediateRenderFrame = requestAnimationFrame(renderAnalysis);
     }
 
-    function applyWritingAssistance(language) {
+    function setEditorLanguage(language) {
       const languageTags = {
         english: 'en', chinese: 'zh', japanese: 'ja', thai: 'th',
         french: 'fr', spanish: 'es', german: 'de'
       };
       textInput.lang = languageTags[language] || '';
-      const enabled = writingAssistance.checked;
-      textInput.spellcheck = enabled;
-      textInput.setAttribute('spellcheck', String(enabled));
-      textInput.setAttribute('autocorrect', enabled ? 'on' : 'off');
-      textInput.setAttribute('autocapitalize', enabled ? 'sentences' : 'off');
     }
 
     const editorTextSizes = ['small', 'medium', 'large'];
@@ -2567,11 +2552,6 @@
       editorFindStatus.textContent = prefix + count + (count === 1 ? ' match' : ' matches');
     }
 
-    try {
-      const savedWritingAssistance = localStorage.getItem(writingAssistanceStorageKey);
-      if (savedWritingAssistance === 'on' || savedWritingAssistance === 'off') writingAssistance.checked = savedWritingAssistance === 'on';
-    } catch (_) {}
-
     function numericTarget(input) {
       return input.value && Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : 0;
     }
@@ -2724,7 +2704,7 @@
     function renderAnalysis() {
       const text = textInput.value;
       const support = detectAnalysisSupport(text, languageSelect.value);
-      applyWritingAssistance(support.language);
+      setEditorLanguage(support.language);
       const autoLanguageOption = languageSelect.querySelector('option[value="auto"]');
       const detectedLanguage = support.language[0].toUpperCase() + support.language.slice(1);
       const confidentlyDetected = ['chinese', 'japanese', 'thai'].includes(support.language);
@@ -2810,11 +2790,6 @@
       updateSelectionStatistics();
     });
     languageSelect.addEventListener('change', renderAnalysis);
-    writingAssistance.addEventListener('change', function () {
-      applyWritingAssistance(detectAnalysisSupport(textInput.value, languageSelect.value).language);
-      try { localStorage.setItem(writingAssistanceStorageKey, writingAssistance.checked ? 'on' : 'off'); } catch (_) {}
-      textInput.focus();
-    });
     draftAutosave.addEventListener('change', async function () {
       clearTimeout(autosaveTimer);
       autosaveGeneration += 1;

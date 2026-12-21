@@ -1,3 +1,4 @@
+import { privateInput } from "../utils/privateInput";
 import type { ChangeEvent } from "react";
 import type { QrProject } from "../utils/qrProjects";
 
@@ -35,10 +36,10 @@ export function SidebarProjects(props: Props) {
     <section className="qr-style-section">
       <h3>Current project</h3>
       <p className="qr-help">Save every content, styling, batch, and export setting together. Projects stay in this browser unless you export a JSON copy.</p>
-      <label className="qr-field"><span>Project name</span><input value={props.name} onChange={(event) => props.onNameChange(event.target.value)} placeholder="Spring campaign" required /></label>
-      <label className="qr-field"><span>Description</span><textarea rows={2} value={props.description} onChange={(event) => props.onDescriptionChange(event.target.value)} placeholder="What this QR project is for" /></label>
-      <label className="qr-field"><span>Tags</span><input value={props.tags} onChange={(event) => props.onTagsChange(event.target.value)} placeholder="campaign, print, spring-2026" /><small>Separate tags with commas.</small></label>
-      <label className="qr-field"><span>Notes</span><textarea rows={2} value={props.notes} onChange={(event) => props.onNotesChange(event.target.value)} placeholder="Production notes or reminders" /></label>
+      <label className="qr-field"><span>Project name</span><input {...privateInput} value={props.name} onChange={(event) => props.onNameChange(event.target.value)} placeholder="Spring campaign" required /></label>
+      <label className="qr-field"><span>Description</span><textarea {...privateInput} rows={2} value={props.description} onChange={(event) => props.onDescriptionChange(event.target.value)} placeholder="What this QR project is for" /></label>
+      <label className="qr-field"><span>Tags</span><input {...privateInput} value={props.tags} onChange={(event) => props.onTagsChange(event.target.value)} placeholder="campaign, print, spring-2026" /><small>Separate tags with commas.</small></label>
+      <label className="qr-field"><span>Notes</span><textarea {...privateInput} rows={2} value={props.notes} onChange={(event) => props.onNotesChange(event.target.value)} placeholder="Production notes or reminders" /></label>
       <div className="qr-project-actions">
         <button type="button" onClick={props.onNew}>New Project</button>
         <button type="button" className="primary" onClick={props.onSave}>Save Project</button>
