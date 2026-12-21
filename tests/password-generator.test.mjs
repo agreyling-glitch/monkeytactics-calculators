@@ -8,7 +8,7 @@ const siteRoot = path.resolve(import.meta.dirname, "..");
 const modulePath = path.join(siteRoot, "assets", "js", "tools", "password-generator", "password-generator.js");
 const moduleSource = fs.readFileSync(modulePath, "utf8");
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(moduleSource).toString("base64")}`;
-const { generatePassword } = await import(moduleUrl);
+const { generatePassword, generatePasswordDetails, generatePin, passwordChecks } = await import(moduleUrl);
 const analyticsPath = path.join(siteRoot, "assets", "js", "tools", "password-generator", "credential-analytics.js");
 const analyticsSource = fs.readFileSync(analyticsPath, "utf8");
 const analyticsUrl = `data:text/javascript;base64,${Buffer.from(analyticsSource).toString("base64")}`;
@@ -59,11 +59,11 @@ test("password generator preserves optional prefix and suffix within the request
 
 test("password generator control exposes the 2,048-character maximum", () => {
   const html = fs.readFileSync(path.join(siteRoot, "tools", "password-generator.html"), "utf8");
-  assert.match(html, /id="lengthSlider" min="4" max="2048"/);
+  assert.match(html, /id="lengthSlider" min="4" max="64"/);
   assert.match(html, /id="lengthInput" type="number" min="4" max="2048"/);
   assert.match(html, /lengthInput\.addEventListener\('input'/);
-  assert.match(html, /lengthSlider\.value = String\(normalized\)/);
-  assert.match(html, /password-generator\.js\?v=20260810-2/);
+  assert.match(html, /lengthSlider\.max = extended.checked \? '2048' : '64'/);
+  assert.match(html, /password-generator\.js\?v=20261221-1/);
   assert.match(html, /id="passwordEndsWith"[^>]*placeholder="Optional suffix"/);
   assert.match(html, /endsWith: passwordEndsWith\.value/);
 });
@@ -98,7 +98,7 @@ test("password generator publishes capability-aligned SEO metadata and content",
   assert.match(html, /name="twitter:card"\s+content="summary"/);
   assert.match(html, /"@type": "WebApplication"/);
   assert.match(html, /"Batch generation of up to 100 passwords"/);
-  assert.match(html, /"dateModified": "2026-08-28"/);
+  assert.match(html, /"dateModified": "2026-12-21"/);
   assert.match(html, /aria-label="Password generator guide"/);
   assert.match(html, /aria-label="Password generator capabilities"/);
   assert.match(html, /Password Generator, Analyzer &amp; Breach Checker/);
@@ -255,13 +255,13 @@ test("check-my-password tab exposes strength, analytics, and breach controls", (
   assert.match(html, /Collision Probability/);
   assert.match(html, /Character Heatmap/);
   assert.match(html, /checkPwnedPassword\(password\)/);
-  assert.match(html, /credential-analytics\.js\?v=20260811-3/);
+  assert.match(html, /credential-analytics\.js\?v=20261221-1/);
 });
 
 test("analytics modal renders premium randomness and attack-resistance panels", () => {
   const html = fs.readFileSync(path.join(siteRoot, "tools", "password-generator.html"), "utf8");
 
-  assert.match(html, /credential-analytics\.js\?v=20260811-3/);
+  assert.match(html, /credential-analytics\.js\?v=20261221-1/);
   assert.match(html, /id="chiSquareStatus"/);
   assert.match(html, /id="runsStatus"/);
   assert.match(html, /id="monobitStatus"/);
@@ -377,4 +377,90 @@ test("batch password deep link opens and reveals the quantity workflow", () => {
   assert.match(html, /window\.location\.hash !== '#batch-passwords'/);
   assert.match(html, /byId\('passwordAdvanced'\)\.open = true/);
   assert.match(html, /window\.addEventListener\('hashchange', restorePasswordHashState\)/);
+});
+
+test("entropy credits actual choices and excludes fixed text", () => {
+  const digits = { uppercase: false, lowercase: false, digits: true, length: 8 };
+  assert.equal(generatePasswordDetails(digits).bits, Math.floor(8 * Math.log2(10)));
+  assert.equal(generatePasswordDetails({ ...digits, beginsWith: "007", endsWith: "5", word: "83" }).bits, 6);
+  assert.equal(generatePasswordDetails({ ...digits, beginsWith: "12345678" }).bits, 0);
+  assert.equal(generatePasswordDetails({ ...digits, noDuplicates: true }).bits, Math.floor(Math.log2(1814400)));
+  assert.equal(generatePasswordDetails({ ...digits, excluded: "23456789" }).bits, 8);
+  assert.equal(generatePasswordDetails({ ...digits, excluded: "23456789", noAdjacent: true }).bits, 1);
+  assert.equal(generatePasswordDetails({ ...digits, digits: false, symbols: true, allowedSymbols: "!!" }).bits, 0);
+});
+
+test("combined website rules hold across a batch, including fixed text", () => {
+  const policy = {
+    length: 24, minLength: 20, maxLength: 25, startLetter: true, symbols: true,
+    minUpper: 3, minLower: 4, minDigits: 4, minSymbols: 2,
+    allowedSymbols: "!@%!", excluded: "@x0", noSequences: true, noAdjacent: true,
+    endsWith: "q7", word: "K9"
+  };
+  for (let i = 0; i < 100; i++) {
+    const password = generatePassword(policy);
+    assert.match(password, /^[A-Za-z][A-Za-z1-9!%]+q7$/);
+    assert.doesNotMatch(password, /x|(.)\1/);
+    assert.ok(password.includes("K9"));
+    assert.ok(password.match(/[!%]/g).length >= 2);
+    assert.ok(password.match(/\d/g).length >= 4);
+    assert.ok(passwordChecks(password, policy).every(([, ok]) => ok));
+  }
+  assert.ok(passwordChecks("Abcdef9876543210", policy).some(([, ok]) => !ok));
+});
+
+test("conflicting website rules fail clearly", () => {
+  assert.throws(() => generatePassword({ length: 12, minLength: 14 }), /between/);
+  assert.throws(() => generatePassword({ length: 16, maxLength: 12 }), /between/);
+  assert.throws(() => generatePassword({ symbols: true, allowedSymbols: "a!" }), /punctuation/);
+  assert.throws(() => generatePassword({ symbols: true, allowedSymbols: "!", excluded: "!" }), /symbols/);
+  assert.throws(() => generatePassword({ beginsWith: "x", excluded: "x" }), /allowed set/);
+  assert.throws(() => generatePassword({ beginsWith: "2", startLetter: true }), /letter/);
+  assert.throws(() => generatePassword({ word: "cBa", noSequences: true }), /sequence/);
+  assert.throws(() => generatePassword({ word: "aa", noAdjacent: true }), /repeat/);
+  assert.throws(() => generatePassword({ minUpper: 10, minLower: 10, length: 12 }), /at least/);
+});
+
+test("PIN presets, custom sizes and repeat and sequence rules", () => {
+  for (const length of [4, 6, 8, 10, 17, 32]) {
+    const pin = generatePin({ length, noSequences: true, noDuplicates: length <= 10 });
+    assert.match(pin, /^\d+$/);
+    assert.equal(pin.length, length);
+    if (length <= 10) assert.equal(new Set(pin).size, length);
+    for (let i = 2; i < length; i++) {
+      const step = pin[i] - pin[i - 1];
+      assert.ok(Math.abs(step) !== 1 || step !== pin[i - 1] - pin[i - 2]);
+    }
+  }
+  assert.throws(() => generatePin({ length: 11, noDuplicates: true }), /10 digits/);
+  for (const length of [3, 6.5, 33]) assert.throws(() => generatePin({ length }), /4 to 32/);
+});
+
+test("installed generator has a dedicated scope, focus mode and local offline assets", () => {
+  const read = file => fs.readFileSync(path.join(siteRoot, file), "utf8");
+  const html = read("tools/password-generator.html");
+  const manifest = JSON.parse(read("password-generator.webmanifest"));
+  assert.equal(manifest.scope, "/tools/password-generator");
+  assert.equal(manifest.start_url, manifest.scope);
+  assert.equal(manifest.display, "standalone");
+  assert.match(html, /data-focus-mode-installed/);
+  assert.match(html, /href="\/password-generator.webmanifest"/);
+  const worker = read("password-generator-sw.js");
+  const files = JSON.parse(worker.match(/const STATIC = (\[[\s\S]*?\]);/)[1]);
+  assert.ok(files.includes("/assets/images/password-vault.svg"));
+  assert.ok(files.some(file => file.includes("/password-generator/presentation.js?v=")));
+  for (const file of files) {
+    assert.ok(file.startsWith("/") && fs.existsSync(path.join(siteRoot, file.split("?")[0])), file);
+  }
+  for (const [, file] of html.matchAll(/["'](\/assets\/(?:js\/tools\/password-generator|css\/|js\/shared\/focus-mode)[^"']+\?v=[\w-]+)["']/g)) {
+    assert.ok(files.includes(file), file);
+  }
+});
+
+test("generated password analytics use the generator estimate even at zero bits", () => {
+  const fixed = analyzeCredential("Example9!", 0);
+  assert.equal(fixed.bruteForce.entropyBits, 0);
+  assert.equal(fixed.bruteForce.log10Space, 0);
+  assert.equal(fixed.collision.probability, 1);
+  assert.ok(analyzeCredential("Example9!").bruteForce.entropyBits > 0);
 });

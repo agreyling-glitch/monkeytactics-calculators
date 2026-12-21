@@ -118,7 +118,7 @@ function collisionEstimate(log10Space) {
  * Analyze a generated credential by Unicode code point.
  * Observed entropy is the zero-order Shannon entropy of the sample itself.
  */
-export function analyzeCredential(value) {
+export function analyzeCredential(value, generatedBits) {
   const characters = Array.from(String(value || ""));
   const distribution = {
     lowercase: 0,
@@ -167,7 +167,9 @@ export function analyzeCredential(value) {
   const coincidenceNearExpected = expectedCoincidence > 0
     && Math.abs(indexOfCoincidence - expectedCoincidence) <= Math.max(expectedCoincidence * 0.5, 2 / Math.max(1, characters.length));
   const theoreticalEntropy = estimatedPoolSize > 0 ? Math.log2(estimatedPoolSize) : 0;
-  const log10Space = estimatedPoolSize > 0 ? characters.length * Math.log10(estimatedPoolSize) : -Infinity;
+  // Keep sample statistics separate from the generator's known random choices.
+  const entropyBits = generatedBits ?? theoreticalEntropy * characters.length;
+  const log10Space = estimatedPoolSize > 0 ? entropyBits * Math.LOG10E * Math.LN2 : -Infinity;
   const log10SecondsPerYear = Math.log10(SECONDS_PER_YEAR);
   const binary = binaryDiagnostics(String(value || ""));
 
@@ -196,7 +198,7 @@ export function analyzeCredential(value) {
     },
     bruteForce: {
       log10Space,
-      entropyBits: theoreticalEntropy * characters.length,
+      entropyBits,
       estimates: [
         { guessesPerSecond: 1e12, log10Years: log10Space - 12 - log10SecondsPerYear },
         { guessesPerSecond: 1e18, log10Years: log10Space - 18 - log10SecondsPerYear }
