@@ -291,7 +291,7 @@ const OcrDocuments = (() => {
       " >>\nstartxref\n" + offset + "\n%%EOF\n"], { type: "application/pdf" });
   }
 
-  return { tableRows, receiptRows, csv, enhance, imageBlob, searchablePdf, removeDividers };
+  return { rowsOf, tableRows, receiptRows, csv, enhance, imageBlob, searchablePdf, removeDividers };
 })();
 
 if (typeof module !== "undefined") module.exports = OcrDocuments;

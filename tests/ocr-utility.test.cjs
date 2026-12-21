@@ -24,9 +24,18 @@ test("Focus Mode covers both OCR panes and ships with the offline workspace", ()
 
 test("all language choices and the browser engine have matching local assets", () => {
   const hashes = JSON.parse(fs.readFileSync(path.join(ocrRoot, "sha256.json"), "utf8"));
+  const full = "models-4.0.0_best/eng.traineddata.gz";
+  assert.equal(hashes[full], "341ff75b44432480cf6cab965c3e7c23fae4de240dfb49fa9604e6008f95a708");
   const codes = new Set(languages.map(option => option.value));
   assert.equal(codes.size, 44);
   assert.equal(languages[0].value, "eng");
+  const offline = fs.readFileSync(path.resolve(__dirname, "../assets/js/tools/ocr-offline.js"), "utf8");
+  const engine = html.match(/const OCR_ENGINE = "\/assets\/ocr\/([^"]+)"/)[1];
+  for (const name of ["tesseract.min.js", "worker.min.js", "tesseract-core-lstm.wasm.js",
+    "tesseract-core-simd-lstm.wasm.js", "tesseract-core-relaxedsimd-lstm.wasm.js"]) {
+    assert.ok(hashes[engine + "/" + name], name);
+    assert.ok(offline.includes('"' + name + '"'), name);
+  }
   for (const code of codes) assert.ok(hashes["models-4.0.0_best_int/" + code + ".traineddata.gz"], code);
   for (const [file, hash] of Object.entries(hashes)) {
     const bytes = fs.readFileSync(path.join(ocrRoot, file));
@@ -37,7 +46,7 @@ test("all language choices and the browser engine have matching local assets", (
 });
 
 // Exercise the page's own handlers without downloading an OCR model in CI.
-function loadPage() {
+function loadPage(storage = new Map()) {
   const controls = {};
   function Option(textContent, value) { Object.assign(this, { textContent, value }); }
   const document = {
@@ -47,8 +56,8 @@ function loadPage() {
     getElementById(id) {
       assert.ok(html.includes('id="' + id + '"'), id);
       return controls[id] ??= {
-        hidden: true, parentElement: {}, style: {}, dataset: {}, value: id === "ocrLanguage" ? "eng" : "",
-        options: id === "ocrLanguage" ? languages : [{}], children: [],
+        id, hidden: true, parentElement: {}, classList: { toggle() {} }, style: {}, dataset: {}, value: id === "ocrLanguage" ? "eng" : "",
+        options: id === "ocrLanguage" ? languages : id === "cropMode" ? ["auto", "free", "skip"].map(value => ({ value })) : [{}], children: [],
         add(option) { this.options.push(option); },
         append(child) { this.children.push(child); },
         replaceChildren() { this.children = []; },
@@ -57,13 +66,25 @@ function loadPage() {
       };
     }
   };
-  const context = { OcrAccuracy: require("../assets/js/tools/ocr-accuracy.js"), document, Option, Blob, window: { addEventListener() {} }, AbortController, setTimeout, clearTimeout, console: { error() {} } };
+  const context = { localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) }, OcrReview: require("../assets/js/tools/ocr-review.js"), OcrAccuracy: require("../assets/js/tools/ocr-accuracy.js"), document, Option, Blob, window: { addEventListener() {} }, AbortController, setTimeout, clearTimeout, console: { error() {} } };
   vm.runInNewContext(script.replace("})();", [
-    "globalThis.api = { pdfText, summarizeRegions, runOcr, showResult,",
-    "  isSupportedImageFile, isTiff, TIFF_SCRIPTS,",
+    "globalThis.api = { openResultReview, pdfText, summarizeRegions, runOcr, showResult,",
+    "  isSupportedImageFile, isTiff, TIFF_SCRIPTS, prepareExports, pageScans,",
+    "  detectTextRegions, keepManualCrop, moveCropHistory, selection: () => ({ ...cropSelection }),",
+    "  stubCrop(recognize) {",
+    "    window.Tesseract = { PSM: { AUTO: 3 } };",
+    "    getWorker = async () => ({ setParameters() {}, recognize });",
+    "    copyCanvas = source => source; renderCropCanvas = renderDetectedRegionControls = () => {};",
+    "    elements.cropEditor.hidden = false;",
+    "    Object.assign(elements.cropCanvas, { width: 400, height: 300 });",
+    "    Object.assign(elements.cameraCaptureCanvas, { width: 800, height: 600 });",
+    "    cropSelection = { x: 0, y: 0, width: 400, height: 300 }; recordCropHistory();",
+    "  },",
+    "  stubReview() { toggleReview = enabled => { reviewing = enabled; }; },",
+    "  isReviewing() { return reviewing; },",
     "  review(enabled) { reviewing = enabled; },",
     "  parseRange, combinedText, uncertainWords, linkWords, adjustRanges, recheckWords,",
-    "  runBatch, itemResults, itemFailures, getWorker, selectedLanguages,",
+    "  runBatch, itemResults, itemFailures, getWorker, selectedLanguages, readOcrPage,",
     "  batch(read, download) {",
     "    imageReady = true; imageFiles = ['a', 'b', 'c'].map(name => ({ name }));",
     "    readItem = read; downloadTxt = download;",
@@ -71,8 +92,28 @@ function loadPage() {
     "  simulate(fn) { imageReady = true; recognizeRegions = fn; }",
     "}; })();"
   ].join("\n")), context);
-  return { ...context.api, controls, window: context.window };
+  return { ...context.api, controls, storage, window: context.window };
 }
+
+test("v7 recognition keeps word boxes and confidence in reading order across blocks", async () => {
+  const { readOcrPage, uncertainWords } = loadPage();
+  const block = (...words) => ({ paragraphs: [{ lines: words.map(word => ({ words: [word] })) }] });
+  const token = (text, confidence, x0) => ({ text, confidence, bbox: { x0, y0: 1, x1: x0 + 20, y1: 10 }, symbols: [] });
+  const data = { text: "Total\nTotal\n112.00", confidence: 86, blocks: [
+    block(token("Total", 96, 10), token("Total", 64, 40)), block(token("112.00", 98, 90))
+  ] };
+  const worker = { async recognize(image, options, output) {
+    assert.equal(output.blocks, true);
+    assert.equal(output.text, true);
+    return { data };
+  } };
+  const page = await readOcrPage(worker, {});
+  assert.deepEqual(Array.from(page.words, word => word.bbox.x0), [10, 40, 90]);
+  assert.equal(page.words[0].symbols, undefined);
+  assert.equal(uncertainWords(page.text, page.words)[0].start, 6);
+  data.blocks = null;
+  assert.equal((await readOcrPage(worker, {})).words.length, 0);
+});
 
 test("review gestures anchor zoom at the pointer and allow panning after a pinch", () => {
   const { controls, review } = loadPage();
@@ -157,8 +198,8 @@ test("multilingual workers load from this site, reuse the same selection and ref
   const created = [];
   window.Tesseract = { async createWorker(codes, mode, paths) {
     created.push([...codes]);
-    assert.equal(paths.workerPath, "/assets/ocr/tesseract.js@5.1.1/worker.min.js");
-    assert.equal(paths.corePath, "/assets/ocr/tesseract.js@5.1.1");
+    assert.equal(paths.workerPath, "/assets/ocr/tesseract.js@7.0.0/worker.min.js");
+    assert.equal(paths.corePath, "/assets/ocr/tesseract.js@7.0.0");
     assert.equal(paths.langPath, "/assets/ocr/models-4.0.0_best_int");
     return { terminate() {} };
   } };
@@ -283,6 +324,8 @@ test("unreadable regions count toward confidence and are identified", () => {
 
 test("cancelled, failed and empty retries preserve edits, successful retries can be undone", async () => {
   const { controls, showResult, simulate, runOcr } = loadPage();
+  // This fixture stubs text recognition without an image or a review pane.
+  controls.detectCodes.checked = controls.autoReview.checked = false;
   const original = { text: "Corrected", label: "1 word · Edited", editable: true };
   showResult(original);
   simulate(() => new Promise(() => {}));
@@ -308,4 +351,165 @@ test("cancelled, failed and empty retries preserve edits, successful retries can
   controls.output.input();
   assert.equal(controls.downloadText.disabled, true);
   assert.equal(controls.copyButton.disabled, true);
+});
+
+test("Maximum Accuracy returns to High Accuracy for multiple languages", async () => {
+  const { controls, getWorker, window } = loadPage();
+  controls.accuracyMode.value = "maximum";
+  controls.accuracyHint = { classList: { toggle() {} } };
+  controls.addLanguage.value = "fra";
+  controls.addLanguage.change();
+  assert.equal(controls.maximumOption.disabled, true);
+  assert.equal(controls.accuracyMode.value, "high");
+  await assert.rejects(getWorker(true), /English comparison unavailable/);
+  controls.extraLanguages.children[0].click();
+  assert.equal(controls.maximumOption.disabled, false);
+  window.Tesseract = { createWorker(codes, mode, options) {
+    options.errorHandler(new Error("Missing language"));
+    return new Promise(() => {});
+  } };
+  await assert.rejects(getWorker(), /Missing language/);
+});
+
+test("English comparisons preserve alternatives through region offsets and edits", () => {
+  const { uncertainWords, summarizeRegions, adjustRanges } = loadPage();
+  const ranges = uncertainWords("Total", [{ text: "Total", confidence: 52, alternative: "TOTAL" }]);
+  const result = summarizeRegions([{ text: "Hello", confidence: 90 }, { text: "Total", confidence: 52, ranges }]);
+  assert.equal(result.ranges[0].start, 7);
+  assert.equal(result.ranges[0].alternative, "TOTAL");
+  const shifted = adjustRanges(result.ranges, result.text, "A " + result.text);
+  assert.equal(shifted[0].start, 9);
+  assert.equal(shifted[0].alternative, "TOTAL");
+  assert.equal(adjustRanges(result.ranges, result.text, "Hello\n\nTOTAL").length, 0);
+});
+
+test("Auto-detect combines padded regions, supports undo and ignores late results", async () => {
+  const { controls, stubCrop, selection, detectTextRegions, moveCropHistory, keepManualCrop } = loadPage();
+  const result = { data: { blocks: [
+    { bbox: { x0: 40, y0: 60, x1: 260, y1: 120 } },
+    { bbox: { x0: 310, y0: 400, x1: 798, y1: 480 } }
+  ] } };
+  assert.equal(controls.cropMode.value, "auto");
+  stubCrop(async () => result);
+  const full = selection();
+  await detectTextRegions(true);
+  assert.deepEqual({ ...selection() }, { x: 14, y: 24, width: 386, height: 222 });
+  moveCropHistory(-1);
+  assert.deepEqual(selection(), full);
+  stubCrop(async () => ({ data: { blocks: [] } }));
+  await detectTextRegions(true);
+  assert.deepEqual(selection(), full);
+  stubCrop(async () => { keepManualCrop(); return result; });
+  await detectTextRegions(true);
+  assert.deepEqual(selection(), full);
+  assert.match(controls.detectTextStatus.textContent, /stopped/);
+});
+
+test("Results tab navigation preserves the text and independent panel positions", () => {
+  const { controls, showResult } = loadPage();
+  showResult({ text: "Edited text", editable: true, label: "2 words" });
+  controls.output.scrollTop = 80;
+  controls.imagesTab.click();
+  assert.equal(controls.imagePanel.hidden, false);
+  assert.equal(controls.textPanel.hidden, true);
+  controls.imagePanel.scrollTop = 120;
+  controls.imagesTab.keydown({ key: "ArrowRight", preventDefault() {} });
+  assert.equal(controls.codePanel.hidden, false);
+  assert.equal(controls.codesTab.tabIndex, 0);
+  controls.codesTab.keydown({ key: "Home", preventDefault() {} });
+  assert.equal(controls.textPanel.hidden, false);
+  assert.equal(controls.output.value, "Edited text");
+  assert.equal(controls.output.scrollTop, 80);
+  controls.imagesTab.click();
+  assert.equal(controls.imagePanel.scrollTop, 120);
+});
+
+test("Export separates the current page, selected range and codes on other pages", () => {
+  const { controls, batch, itemResults, prepareExports, pageScans, showResult } = loadPage();
+  batch();
+  showResult({ text: "First", editable: true, label: "1 word" });
+  controls.pageRange.value = "2-3";
+  prepareExports();
+  assert.equal(controls.currentExports.hidden, false);
+  assert.equal(controls.batchPdf.disabled, true);
+  assert.equal(controls.downloadBatch.disabled, true);
+  assert.equal(controls.codeExports.hidden, true);
+  itemResults.set(2, { result: { text: "Second" } });
+  pageScans.set(3, { codes: [{ value: "code" }] });
+  prepareExports();
+  assert.match(controls.batchScope.textContent, /1 of 2 ready/);
+  assert.equal(controls.batchPdf.disabled, false);
+  assert.equal(controls.downloadBatch.disabled, false);
+  assert.equal(controls.codeExports.hidden, false);
+  assert.equal(controls.allCodes.checked, true);
+  assert.equal(controls.allCodes.disabled, true);
+});
+
+test("Settings restores validated preferences and resets without clearing edits", () => {
+  const key = "monkeytactics.ocr.settings.v1";
+  const storage = new Map([[key, JSON.stringify({
+    ocrLanguage: "spa", additionalLanguages: ["spa", "eng", "unknown"],
+    quickExtract: true, accuracyMode: "invalid", deskewToggle: "false"
+  })]]);
+  const { controls, selectedLanguages } = loadPage(storage);
+  assert.deepEqual([...selectedLanguages()], ["spa", "eng"]);
+  assert.equal(controls.cropMode.value, "skip");
+  assert.equal(controls.accuracyMode.value, "balanced");
+  assert.equal(controls.deskewToggle.checked, true);
+  assert.equal(controls.languageSummary.dataset.changed, "true");
+  controls.extraLanguages.children[0].click();
+  assert.deepEqual(JSON.parse(storage.get(key)).additionalLanguages, []);
+  controls.output.value = "Edited";
+  controls.restoreSettings.click();
+  assert.equal(controls.output.value, "Edited");
+  assert.equal(controls.customSummary.hidden, true);
+  assert.deepEqual([...loadPage(storage).selectedLanguages()], ["eng"]);
+  assert.equal(JSON.parse(storage.get(key)).cropMode, "auto");
+  controls.cropMode.value = "free";
+  controls.ocrSettings.change();
+  assert.equal(loadPage(storage).controls.cropMode.value, "free");
+  storage.set(key, "{");
+  assert.equal(loadPage(storage).controls.autoReview.checked, true);
+  assert.equal(loadPage(new Map([["monkeytactics.ocr.autoReview", "off"]])).controls.autoReview.checked, false);
+});
+
+test("review defaults on and stores only the preference, never the document", () => {
+  const { controls, storage, simulate, openResultReview, stubReview, isReviewing } = loadPage();
+  stubReview();
+  controls.reviewBar = { getBoundingClientRect: () => ({ top: 0 }) };
+  assert.equal(controls.autoReview.checked, true);
+  simulate(() => {});
+  controls.reviewBar.hidden = false;
+  controls.output.value = "Private text";
+  controls.autoReview.checked = false;
+  controls.ocrSettings.change();
+  openResultReview();
+  assert.equal(JSON.parse(storage.get("monkeytactics.ocr.settings.v1")).autoReview, false);
+  assert.doesNotMatch([...storage.values()].join(""), /Private text/);
+  controls.autoReview.checked = true;
+  controls.ocrSettings.change();
+  controls.output.value = " ";
+  openResultReview();
+  assert.equal(JSON.parse(storage.get("monkeytactics.ocr.settings.v1")).autoReview, true);
+  assert.equal(isReviewing(), false);
+  controls.output.value = "Private text";
+  openResultReview();
+  assert.equal(isReviewing(), true);
+});
+
+test("The upload area and active Upload tab open the picker without clearing results", () => {
+  const { controls, simulate } = loadPage();
+  simulate(() => {});
+  controls.output.value = "My edited scan";
+  let opened = 0;
+  controls.fileInput.click = () => { opened++; };
+  controls.dropZone.click();
+  controls.fileInput.files = [];
+  controls.fileInput.change();
+  controls.uploadTab.click();
+  assert.equal(opened, 2);
+  assert.equal(controls.output.value, "My edited scan");
+  controls.cropModal.hidden = false;
+  controls.dropZone.click();
+  assert.equal(opened, 2);
 });

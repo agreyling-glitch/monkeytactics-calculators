@@ -106,6 +106,28 @@ const OcrAccuracy = (() => {
     return match;
   }
 
+  // Both engines read the same pixels. Offer only aligned, confident single tokens.
+  function compare(best, second, peers, uncertain) {
+    const { data } = best;
+    const plane = { width: 0, height: 0, scale: 1 };
+    const candidates = second.words.filter(w => w.bbox && w.confidence >= 80 && /^\S{1,64}$/u.test(w.text.trim()))
+      .map(w => ({ ...bounds(w, plane), token: w.text.trim() }));
+    for (const word of data.words.filter(w => w.bbox && w.confidence < 75).slice(0, 256)) {
+      const token = matchingWord(bounds(word, plane), candidates);
+      if (token && token !== word.text.trim()) word.alternative = token;
+    }
+    // Require the full model and another cleanup pass to agree before changing a word.
+    // Keep the original available for manual review, even after an automatic change.
+    const pending = uncertain.filter(({ word }) => word.alternative);
+    const originals = new Map(pending.map(({ word }) => [word, word.text]));
+    const full = { ...best, words: second.words };
+    for (const peer of peers) {
+      if (!pending.length) break;
+      const changed = vote(best, [full, peer], pending);
+      for (const word of changed) word.alternative = originals.get(word);
+    }
+  }
+
   function vote(best, others, uncertain) {
     const peers = others.map(pass => pass.words.filter(word => word.bbox && word.confidence >= 85)
       .map(word => ({ ...bounds(word, pass), token: word.text.trim().normalize("NFC") })));
@@ -128,7 +150,7 @@ const OcrAccuracy = (() => {
     return accepted;
   }
 
-  return { profile, eligible, plausible, passes, score, orientation, singleLine, vote };
+  return { profile, eligible, plausible, passes, score, orientation, singleLine, vote, compare };
 })();
 
 if (typeof module !== "undefined") module.exports = OcrAccuracy;

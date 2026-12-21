@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { profile, eligible, plausible, passes, score, orientation, singleLine, vote } = require("../assets/js/tools/ocr-accuracy.js");
+const { profile, eligible, plausible, passes, score, orientation, singleLine, vote, compare } = require("../assets/js/tools/ocr-accuracy.js");
 
 test("accuracy plans respect manual cleanup and limit Fast to one reading", () => {
   assert.deepEqual(passes("fast", "auto"), [{ mode: "grayscale", scale: 1 }]);
@@ -68,4 +68,25 @@ test("word voting requires two confident, overlapping peers and preserves review
   assert.equal(original.text, "Museum");
   assert.equal(original.confidence, 41);
   assert.ok(vote(best, [peer, scaled], uncertain).has(original), "unanimous words skip crop retries");
+});
+
+test("English comparison requires a second vote and keeps amounts manual", () => {
+  const word = (text, x, confidence) => ({ text, confidence, bbox: { x0: x, y0: 0, x1: x + 40, y1: 12 } });
+  const words = [word("Museyp", 0, 42), word("112.00", 60, 51), word("Door", 120, 53)];
+  const data = { text: "Museyp 112.00 Door", words };
+  const plane = { width: 200, height: 30, scale: 1 };
+  const best = { ...plane, data };
+  const second = { words: [word("Museum", 0, 94), word("172.00", 60, 97), word("Poor", 160, 93)] };
+  const pending = words.map(word => {
+    const start = data.text.indexOf(word.text);
+    return { word, start, end: start + word.text.length };
+  });
+  compare(best, second, [], pending);
+  assert.equal(data.text, "Museyp 112.00 Door");
+  assert.equal(words[0].alternative, "Museum");
+  assert.equal(words[2].alternative, undefined);
+  compare(best, second, [{ ...plane, ...second }], pending);
+  assert.equal(data.text, "Museum 112.00 Door");
+  assert.equal(words[0].alternative, "Museyp");
+  assert.equal(words[1].alternative, "172.00");
 });

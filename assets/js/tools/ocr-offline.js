@@ -1,6 +1,6 @@
 "use strict";
 
-function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets = []) {
+function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets = [], extraModel, includeExtra) {
   const save = document.getElementById("saveOffline");
   const remove = document.getElementById("removeOffline");
   const status = document.getElementById("offlineStatus");
@@ -16,7 +16,8 @@ function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets
       document.querySelector('script[src^="/assets/wasm/menu/menu.js"]').src.replace("menu.js", name)),
     "/assets/wasm/menu/tools-manifest.json?v=20260915-anagram-architect",
     "/assets/images/logo/monkeytactics-monkey-logo.png",
-    ...["tesseract.min.js", "worker.min.js", "tesseract-core-lstm.wasm.js", "tesseract-core-simd-lstm.wasm.js"]
+    ...["tesseract.min.js", "worker.min.js", "tesseract-core-lstm.wasm.js",
+      "tesseract-core-simd-lstm.wasm.js", "tesseract-core-relaxedsimd-lstm.wasm.js"]
       .map(name => engine + "/" + name)
   ];
   if (!window.isSecureContext || !navigator.serviceWorker || !window.caches) {
@@ -41,15 +42,19 @@ function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets
       return;
     }
     status.textContent = "Saved for offline use: " + languages.map(([, name]) => name).join(", ") +
+      (urls.has(extraModel) ? " (including Maximum Accuracy for English)" : "") +
       ". Save again to add languages or refresh the tool.";
   }
 
   save.addEventListener("click", async () => {
     save.disabled = remove.disabled = true;
     try {
+      const selection = selectedLanguages();
+      const extra = includeExtra?.();
       const registration = await navigator.serviceWorker.register("/ocr-offline-sw.js", { scope });
       if (!registration.active) await navigator.serviceWorker.ready;
-      const urls = [...assets, ...selectedLanguages().map(code => models + "/" + code + ".traineddata.gz")];
+      const urls = [...assets, ...selection.map(code => models + "/" + code + ".traineddata.gz")];
+      if (extra) urls.push(extraModel);
       // Fetch first so an incomplete refresh cannot replace a working package.
       const entries = [];
       for (const url of urls) {
@@ -61,7 +66,13 @@ function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets
         entries.push([url, response]);
       }
       const cache = await caches.open(cacheName);
-      for (const [url, response] of entries) await cache.put(url, response);
+      // Publish the cached page only after all the assets it needs are present.
+      for (const [url, response] of entries.slice(1)) await cache.put(url, response);
+      await cache.put(scope, entries[0][1]);
+      for (const request of await cache.keys()) {
+        const path = new URL(request.url).pathname;
+        if (path.startsWith("/assets/ocr/tesseract.js@5.1.1/")) await cache.delete(request);
+      }
       await describe();
     } catch (error) {
       console.error("Offline package failed", error);

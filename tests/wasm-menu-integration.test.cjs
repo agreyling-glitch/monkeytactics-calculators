@@ -202,7 +202,8 @@ test("the All Tools page mirrors the WASM menu hierarchy", () => {
   const appLinks = [...applications.matchAll(/<a class="directory-tool" data-application href="([^"]+)"/g)].map(([, url]) => url);
   const homepage = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
   const featuredLinks = [...homepage.matchAll(/<article class="home-app [^"]+">[\s\S]*?<a href="([^"]+)"/g)].map(([, url]) => url);
-  assert.deepEqual(appLinks.toSorted(), featuredLinks.toSorted());
+  // The homepage features a subset of the full application directory.
+  assert.deepEqual(appLinks.toSorted(), [...featuredLinks, "https://dupeharbor.monkeytactics.com/"].toSorted());
   assert.doesNotMatch(html, /class="filter-tab/);
 });
 
@@ -254,7 +255,7 @@ test("the homepage features twelve designated popular tools", () => {
   assert.match(html, /Import, export, restore, and share complete Pick Lists/);
   assert.match(html, /home\.css\?v=20261124-featured-apps-3/);
   const appCards = [...html.matchAll(/<article class="home-app [^"]+">[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.deepEqual(appCards.map((card) => card.match(/<h3>([^<]+)<\/h3>/)[1]), ["Monkey Commander", "Ironwood Chess", "SnipSecure", "QR Studio", "DupeHarbor"]);
+  assert.deepEqual(appCards.map((card) => card.match(/<h3>([^<]+)<\/h3>/)[1]), ["Monkey Commander", "Ironwood Chess", "SnipSecure", "QR Studio"]);
   assert.match(appCards[0], /class="featured-tool__new">NEW<\/span>/);
   assert.match(appCards[2], /href="https:\/\/snipsecure\.monkeytactics\.com\/"/);
   assert.match(html, /href="https:\/\/qrstudio\.monkeytactics\.com\/"/);
@@ -413,28 +414,29 @@ test("the OCR Utility uses the premium private recognition presentation", () => 
   assert.match(html, /meta property="og:title"/);
   assert.match(html, /"@type": "WebApplication"/);
   assert.match(html, /"@type": "FAQPage"/);
-  assert.match(html, /"dateModified": "2026-12-20"/);
+  assert.match(html, /"dateModified": "2026-12-21"/);
   assert.match(html, /class="premium-tool-page ocr-tool-page"/);
   assert.match(html, /class="premium-tool-hero"/);
   assert.match(html, /class="ocr-workspace-intro"/);
   assert.match(html, /01 \/ Extract/);
   assert.match(html, /Local Tesseract\.js OCR/);
   assert.match(html, /Private OCR with document-grade cropping tools/);
-  assert.match(html, /tesseract\.js@5\.1\.1/);
+  assert.match(html, /tesseract\.js@7\.0\.0/);
   assert.match(html, /id="preprocessMode"/);
   assert.match(html, /id="layoutMode"/);
   assert.match(html, /id="contentMode"/);
   assert.match(html, /id="textWeight"/);
   assert.match(html, /id="deskewToggle"/);
-  assert.match(html, /class="quality-settings"/);
+  assert.match(html, /<details id="ocrSettings" class="ocr-settings">/);
   assert.match(html, /id="mobileScanStatus"/);
   assert.match(html, /id="mobileAdjustButton"/);
   assert.match(html, /id="mobileUseScanButton"[^>]*>Use Scan</);
-  assert.match(html, /isMobileCropMode\(\) && !preserveOriginal/);
+  assert.match(html, /id="cropMode"/);
+  assert.match(html, /cropMode: "auto"/);
   assert.match(html, /function detectDocumentBoundary\(\)/);
-  assert.match(html, /corners and perspective corrected automatically/);
-  assert.match(html, /autoTrimBorders\(true\);\s*snapCropToEdges\(\);/);
-  assert.match(html, /Advanced OCR settings/);
+  assert.match(html, /Document detected. Check the four corners/);
+  assert.match(html, /else if \(detectDocumentBoundary\(\)\) \{[^}]+\} else \{\s*detectTextRegions\(true\)/);
+  assert.match(html, /id="restoreSettings"[^>]*>Restore defaults/);
   assert.match(html, /id="pasteTab"/);
   assert.match(html, /id="urlTab"/);
   assert.match(html, /id="pasteButton"/);
@@ -530,7 +532,7 @@ test("the OCR Utility uses the premium private recognition presentation", () => 
   assert.match(productivity, /HEIC and HEIF\s+images are converted in the browser/);
   assert.match(productivity, /https:\/\/monkeytactics\.com\/tools\/ocr-utility"/);
   assert.match(wordCounter, /Extract editable text from images, HEIC files, PDFs/);
-  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>2026-12-20<\/lastmod>/);
+  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>2026-12-21<\/lastmod>/);
   assert.doesNotMatch(html, /Top Display Ad/);
   assert.equal((html.match(/class="ad-container"/g) || []).length, 0);
 });

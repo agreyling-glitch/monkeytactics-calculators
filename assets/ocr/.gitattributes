@@ -1,3 +1,4 @@
 # Preserve the bytes of the upstream files listed in sha256.json.
-tesseract.js@5.1.1/** -text
+tesseract.js@7.0.0/** -text
 models-4.0.0_best_int/** binary
+models-4.0.0_best/** binary
