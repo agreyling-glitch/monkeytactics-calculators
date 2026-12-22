@@ -55,7 +55,7 @@ test("Sedecordle supports four, five, and six letter games",()=>{
   assert.match(engine,/Engine\.crosswordSearch\("\?"\.repeat\(wordLength\)/);
   assert.match(engine,/pattern\.length===entryWordLength/);
   assert.match(engine,/Enter exactly \$\{wordLength\} letters first/);
-  assert.match(html,/multi-board-word-solver\.js\?v=20260904-wiktionary-4/);
+  assert.match(html,/multi-board-word-solver\.js\?v=20261221-5/);
   assert.match(html,/sedecordle-solver\.js\?v=20260902-word-length-2/);
 });
 

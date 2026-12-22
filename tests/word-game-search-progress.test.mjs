@@ -29,7 +29,7 @@ test("multi-board solvers publish readable aggregate progression", () => {
   assert.match(engine, /solved:boardIndices\.map\(solved\)/);
   for (const page of ["quordle-solver.html", "octordle-solver.html", "sedecordle-solver.html"]) {
     const html = read(`tools/${page}`);
-    assert.match(html, /multi-board-word-solver\.js\?v=20260904-wiktionary-4/);
+    assert.match(html, /multi-board-word-solver\.js\?v=20261221-5/);
     assert.match(html, /word-game-search-progress\.css\?v=20260904-1/);
     assert.match(html, /word-game-search-progress\.js\?v=20260904-2/);
   }

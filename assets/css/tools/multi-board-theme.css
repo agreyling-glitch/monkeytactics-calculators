@@ -1,0 +1,162 @@
+/* Keep each game's split keyboard and configurable board grid. */
+.wordle-page .premium-hero-grid { grid-template-columns: minmax(0, 1fr) 36%; align-items: center; }
+.wordle-page .premium-tool-hero h1 { text-wrap: balance; font-size: clamp(2rem, 3.6vw, 3rem); }
+.wordle-page .board-art {
+  min-width: 0;
+  min-height: 0;
+  padding: .6rem;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+}
+.board-art > span, .board-art small { color: #bde9ea; text-align: center; }
+.board-art .hero-quad {
+  width: 96%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .6rem .9rem;
+  transform: perspective(650px) rotateY(-12deg) rotateZ(-5deg);
+  filter: drop-shadow(0 14px 12px #02061780);
+}
+.board-art .hero-quad span { display: grid; grid-template-columns: repeat(5,1fr); gap: .2rem; }
+.board-art .hero-quad b {
+  width: 100%;
+  font-size: clamp(.65rem,1.2vw,1.05rem);
+  color: #f1f5f9;
+  background: linear-gradient(140deg,#597591,#314762);
+  box-shadow: inset 0 1px #ffffff44, 0 3px #14263b;
+  border-radius: 18%;
+  animation: reveal-row .45s backwards;
+}
+.board-art .hero-quad .present { color: #432c02; background: linear-gradient(145deg,#ffe48c,#f5b942); box-shadow: 0 3px #986016; }
+.board-art .hero-quad .correct { color: #073d35; background: linear-gradient(145deg,#80f4ce,#23bc8c); box-shadow: 0 3px #106653; }
+.board-art .hero-quad span:nth-child(even) b { animation-delay: .12s; }
+.board-art .hero-quad span:nth-child(n+5) b { animation-delay: .22s; }
+.sedecordle-page .board-art .hero-quad { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .55rem; }
+.sedecordle-page .board-art .hero-quad span { gap: .09rem; }
+.sedecordle-page .board-art .hero-quad b { font-size: clamp(.42rem,.7vw,.65rem); }
+
+.multi-board-layout-root { --key-idle: #293f5a; }
+.multi-board-layout-root .guess-heading { justify-content: flex-start; margin-bottom: .45rem; }
+.guess-settings > label[for=word-length], .board-layout-control label, .board-layout-control output { color: var(--muted); }
+.guess-settings #word-length, .wordle-page .shared-guess-view-control select {
+  background: #172a41;
+  border: 1px solid #38546f;
+  color: var(--text);
+  border-radius: .6rem;
+}
+#shared-starters { align-items: center; justify-content: start; margin-top: .7rem; }
+#shared-starters span { font-size: .76rem; color: var(--muted); }
+#shared-starters button { padding: .42rem .7rem; font-size: .76rem; }
+.multi-board-layout-root .board-layout-control { margin: .85rem 0; gap: .4rem .85rem; }
+.multi-board-layout-root .board-layout-control input[type=range] { accent-color: var(--accent); opacity: 1; }
+.multi-board-layout-root .feedback-board-card,
+.multi-board-layout-root .board-result,
+.multi-board-layout-root .analysis-progress-item {
+  border: 1px solid #314c66;
+  border-radius: .85rem;
+  background: #13243a;
+}
+.multi-board-layout-root .feedback-board-card { container-type: inline-size; }
+.multi-board-layout-root .feedback-board-card.is-active {
+  background: linear-gradient(135deg,#143842,#102339);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px #2dd4bf14;
+}
+.multi-board-layout-root .feedback-board-card.is-complete,
+.multi-board-layout-root .board-result[data-solved=true] { background: #10332f; border-color: #42d49988; }
+.feedback-board-card .board-control-row .board-tab { color: #d7e5f5; }
+.feedback-board-card .board-control-row .board-tab[aria-pressed=true] { color: #5eead4; }
+.feedback-board-card .board-complete { color: #bcd4ed; background: #13253b; border-color: #395877; }
+.feedback-board-card .board-complete:is(:hover,[aria-pressed=true]) { color: #99f6e4; border-color: var(--accent); }
+.feedback-board-card .feedback-board { justify-content: center; gap: min(2cqi,.44rem); }
+.feedback-board-card .feedback-board button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 3.45rem;
+  min-height: 0;
+  padding: 0;
+  font-size: clamp(.8rem,8cqi,1.5rem);
+  border-radius: 16%;
+  box-shadow: inset 0 1px #ffffff18, 0 3px #030b1880;
+}
+.feedback-board-card .feedback-board button.neutral { border-color: #405b77; background: #0c192d; color: #839bb5; }
+.feedback-board-card .feedback-board button.neutral[data-filled] { border-color: #6684a2; color: #f1f5f9; }
+.feedback-board-card .feedback-board button.present { color: #3e2902; }
+.feedback-board-card .feedback-board button.correct { color: #07362b; }
+.feedback-board-card .feedback-board button[data-filled]:hover { border-color: white; }
+@container (max-width: 185px) {
+  .board-control-row { flex-wrap: wrap; gap: .3rem; }
+  .feedback-board-card .board-control-row .board-tab { font-size: .75rem; white-space: nowrap; }
+  .board-control-row .board-complete { font-size: .63rem; padding: .3rem .36rem; }
+}
+.multi-board-layout-root .tile-hint { color: var(--text); }
+.multi-board-layout-root #tile-help { max-width: 44rem; }
+.multi-board-layout-root .wordle-keyboard { background: transparent; padding: 0; }
+.multi-board-layout-root .keyboard-key--wide { font-size: 1rem; }
+.multi-board-layout-root .keyboard-key[data-positive=true] {
+  color: white;
+  text-shadow: 0 1px 2px #071727, 1px 0 2px #071727, -1px 0 2px #071727;
+}
+.wordle-page .multi-board-layout-root .results-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-color: var(--premium-line);
+  background: radial-gradient(#88cacf15 1px, transparent 1px) 0 0/16px 16px, #0c192d;
+}
+.multi-board-layout-root .search-progress-chart { order: 2; }
+.multi-board-layout-root .search-progress-chart svg { max-width: 38rem; margin-inline: auto; }
+.multi-board-layout-root .analysis-update-status { color: var(--muted); }
+.multi-board-layout-root .board-result.has-no-matches { border-color: #fb818f; background: #321e31; }
+.multi-board-layout-root .results-heading h2 { font: 750 1.35rem/1.2 system-ui,sans-serif; }
+.multi-board-layout-root .remaining-count {
+  color: #99f6e4;
+  border-color: #2dd4bf66;
+  background: #2dd4bf12;
+}
+.multi-board-layout-root :is(#results-summary, .analysis-progress-item > span, .board-empty, .candidate-limit, .candidate-pagination span, .candidate-group-heading, .guess-explanation-intro, .guess-explanation-guide) { color: var(--muted); }
+.multi-board-layout-root .analysis-progress-item progress { accent-color: var(--accent); }
+.multi-board-layout-root .analysis-progress-item:not([data-feasibility="at-risk"],[data-feasibility="impossible"]) progress::-webkit-progress-value,
+.multi-board-layout-root .entropy-fill { background: linear-gradient(90deg,#0d9488,#5eead4); }
+.multi-board-layout-root :is(.entropy-track, .candidate-group-tabs) { background: #0d192d; border-color: #395877; }
+.multi-board-layout-root .board-entropy :is(.entropy-label,output), .multi-board-layout-root .board-result h3 span { color: #bed2e7; }
+.multi-board-layout-root .board-result-toggle .board-name { color: #f1f5f9; }
+.multi-board-layout-root .board-result-toggle:is(:hover,[aria-expanded=true]) .board-name { color: #5eead4; }
+.multi-board-layout-root .candidate-list { scrollbar-color: #2e827f #0c192d; }
+.multi-board-layout-root .candidate-list button,
+.multi-board-layout-root .candidate-pagination button,
+.wordle-page .shared-guess-menu > summary,
+.wordle-page .shared-guess-menu-panel,
+.wordle-page .completion-dialog {
+  background: #182c44;
+  border-color: #36516e;
+  color: var(--text);
+}
+.multi-board-layout-root .candidate-list button:hover, .multi-board-layout-root .candidate-group-tabs button[aria-selected=true] {
+  color: #99f6e4;
+  border-color: var(--accent);
+  background: #163b46;
+}
+.multi-board-layout-root .candidate-list li small,
+.multi-board-layout-root .candidate-group-tabs button,
+.multi-board-layout-root .guess-history button { color: #b1c9e1; }
+.multi-board-layout-root .next-guess-explanation { background: #1b2634; border-color: #f5b94255; }
+.multi-board-layout-root .history-board .mini-tile:is(.present,.correct) { color: #0a252a; }
+.multi-board-layout-root .history-heading { border-color: var(--premium-line); }
+@media (max-width: 650px) {
+  .wordle-page .premium-hero-grid { grid-template-columns: 1fr; }
+  .wordle-page .board-art { display: none; }
+  .wordle-page .premium-tool-hero h1 { font-size: clamp(1.65rem,7.4vw,2.35rem); }
+  .wordle-page .premium-eyebrow { padding-right: 0; }
+  .multi-board-layout-root .solver-heading h2 { font-size: 1rem; }
+  .multi-board-layout-root .guess-settings { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem; }
+  .multi-board-layout-root .guess-heading { flex-wrap: wrap; gap: .25rem .7rem; margin: 0; }
+  .multi-board-layout-root .results-heading { flex-wrap: wrap; gap: .5rem; }
+  .multi-board-layout-root .board-layout-control { grid-template-columns: minmax(0,1fr) auto; }
+  #shared-starters button { padding: .42rem; font-size: .7rem; }
+  .multi-board-layout-root .session-history { margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-art .hero-quad b { animation: none; }
+}

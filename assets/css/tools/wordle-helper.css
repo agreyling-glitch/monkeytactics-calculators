@@ -1,13 +1,109 @@
-.wordle-page{--tile-absent:#46505a;--tile-present:#b58b22;--tile-correct:#3d9955}.premium-hero-stat{min-width:310px}.hero-tiles,.feedback-tiles{display:flex;gap:.45rem}.hero-tiles b,.feedback-tiles button,.mini-tile{display:grid;place-items:center;width:52px;aspect-ratio:1;border:0;border-radius:6px;background:var(--tile-absent);color:#fff;font:800 1.55rem/1 system-ui}.hero-tiles .present,.feedback-tiles .present,.mini-tile.present{background:var(--tile-present)}.hero-tiles .correct,.feedback-tiles .correct,.mini-tile.correct{background:var(--tile-correct)}.solver-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.dictionary-selector{border:0;margin:0;padding:0}.dictionary-selector legend{font-weight:800;margin-bottom:.45rem}.wordle-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.35rem}.guess-panel,.candidate-panel{border:1px solid var(--premium-border,#254133);border-radius:18px;background:rgba(5,20,14,.45);padding:clamp(1.25rem,3vw,2rem)}.guess-panel>label{display:block;font-weight:800;margin-bottom:.55rem}.guess-input{width:100%;box-sizing:border-box;border:1px solid #526b5e;border-radius:10px;background:#101f18;color:#f7fff9;padding:.85rem 1rem;font:800 1.35rem/1 system-ui;letter-spacing:.2em;text-transform:uppercase}.feedback-tiles{margin:1rem 0}.feedback-tiles button{cursor:pointer;border:2px solid transparent}.feedback-tiles button:focus-visible{outline:3px solid #50e68a;outline-offset:3px}.tile-hint{display:flex;flex-wrap:wrap;gap:.35rem .6rem;color:#a9cdb7;font-size:.88rem}.tile-hint span{color:#fff;font-weight:800}.primary-action{width:100%;margin-top:1rem;border:0;border-radius:12px;background:#48df82;color:#07140c;padding:.85rem 1rem;font-weight:900;cursor:pointer}.primary-action:disabled{opacity:.55;cursor:wait}.result-kicker{color:#50e68a;font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.candidate-panel h2{margin:.45rem 0}.candidate-placeholder{margin-top:1.2rem;border:1px dashed #345342;border-radius:12px;padding:2.5rem 1rem;text-align:center;color:#86aa94}.candidate-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:.65rem;list-style:none;padding:0;margin:1.25rem 0 0;max-height:430px;overflow:auto;scrollbar-width:thin;scrollbar-color:#32794d transparent}.candidate-list li{border:1px solid #294838;border-radius:10px;background:#0d1c15;padding:0;text-align:center;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.candidate-list button{width:100%;padding:.65rem;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.candidate-list button:hover{background:rgba(72,223,130,.1);color:#72ee9f}.candidate-list button:focus-visible{outline:2px solid #50e68a;outline-offset:-3px}.guess-history-wrap{margin-top:1.4rem;border-top:1px solid #294838;padding-top:1rem}.history-heading{display:flex;align-items:center;justify-content:space-between}.history-heading button,.guess-history button{border:0;background:transparent;color:#9fd8b4;cursor:pointer}.guess-history{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.6rem}.guess-history li{display:flex;align-items:center;gap:.35rem}.mini-tile{width:34px;font-size:.9rem}.guess-history .remove-row{margin-left:auto}.disclaimer{color:#86aa94;font-size:.85rem}#guess-message{color:#ffb3a8}.content-grid,.faq-section,.related-tools{margin-top:1.4rem}@media(max-width:760px){.wordle-layout{grid-template-columns:1fr}.solver-heading{align-items:stretch;flex-direction:column}.premium-hero-stat{min-width:0}.hero-tiles b,.feedback-tiles button{width:clamp(42px,14vw,52px)}}
-
-.wordle-keyboard{display:grid;gap:.35rem;margin-top:1rem}.keyboard-row{display:flex;justify-content:center;gap:.3rem}.keyboard-key{display:grid;min-width:0;height:42px;flex:1 1 0;place-items:center;padding:0 .25rem;border:0;border-radius:5px;background:#65717a;color:#fff;font:800 .82rem/1 system-ui;cursor:pointer;text-transform:uppercase}.keyboard-key--wide{flex:1.5 1 0;font-size:.68rem}.keyboard-key:hover{filter:brightness(1.15)}.keyboard-key:focus-visible{outline:2px solid #50e68a;outline-offset:2px}.keyboard-key[data-state="absent"]{background:var(--tile-absent)}.keyboard-key[data-state="present"]{background:var(--tile-present)}.keyboard-key[data-state="correct"]{background:var(--tile-correct)}
-.feedback-tiles button.neutral{background:#65717a}
-.clue-actions{display:flex;align-items:center;gap:.65rem;margin-left:auto}.guess-history .edit-row{color:#66e894;font-weight:800}.guess-history .remove-row{margin-left:0}.guess-history-wrap.has-active-guess .edit-row{display:none}
-.guess-history li:focus{border-radius:7px;outline:2px solid #50e68a;outline-offset:4px}
-.wordle-page .tool-widget{position:relative}.focus-view-toggle{position:absolute;z-index:4;top:.8rem;right:.8rem;display:grid;width:38px;height:38px;place-items:center;padding:0;border:1px solid rgba(183,247,207,.18);border-radius:9px;background:#0b1711;color:#a9cdb7;cursor:pointer}.focus-view-toggle:hover{border-color:#48df82;color:#66e894}.focus-view-toggle:focus-visible{outline:2px solid #50e68a;outline-offset:3px}.focus-view-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.focus-view-toggle .collapse-icon{display:none}.wordle-page .tool-widget>.solver-heading{padding-right:2.75rem}.wordle-page .tool-widget.is-maximized{position:fixed;z-index:10000;inset:0;width:auto;max-width:none;height:100dvh;box-sizing:border-box;margin:0;padding:clamp(1rem,3vw,2rem);overflow:auto;border:0;border-radius:0;background:#08130d;overscroll-behavior:contain}.wordle-page .tool-widget.is-maximized .focus-view-toggle{position:fixed;top:1rem;right:1rem}.wordle-page .tool-widget.is-maximized .expand-icon{display:none}.wordle-page .tool-widget.is-maximized .collapse-icon{display:block}.wordle-focus-view-open{overflow:hidden}
-
-.candidate-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.candidate-heading-row h2{margin:.45rem 0 0}.hard-mode-toggle{display:flex;align-items:center;gap:.55rem;flex:0 0 auto;color:#dcebe1;cursor:pointer}.hard-mode-toggle input{position:absolute;width:1px;height:1px;opacity:0}.hard-mode-toggle>span:last-child{display:grid;gap:.05rem}.hard-mode-toggle strong{font-size:.78rem}.hard-mode-toggle small{color:#86aa94;font-size:.66rem}.toggle-track{position:relative;width:38px;height:22px;border:1px solid #496052;border-radius:999px;background:#223128;transition:.18s}.toggle-track::after{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#9caf9f;content:"";transition:.18s}.hard-mode-toggle input:checked+.toggle-track{border-color:#48df82;background:rgba(72,223,130,.2)}.hard-mode-toggle input:checked+.toggle-track::after{transform:translateX(16px);background:#48df82}.hard-mode-toggle input:focus-visible+.toggle-track{outline:2px solid #50e68a;outline-offset:2px}.next-guess-card{display:grid;width:100%;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:center;margin-top:1rem;padding:.85rem 1rem;border:1px solid rgba(72,223,130,.35);border-radius:12px;background:linear-gradient(135deg,rgba(72,223,130,.12),rgba(72,223,130,.035));color:#f4fff7;text-align:left;cursor:pointer}.next-guess-card[hidden]{display:none}.next-guess-card:hover{border-color:#48df82;background:rgba(72,223,130,.15)}.next-guess-card:focus-visible{outline:2px solid #50e68a;outline-offset:3px}.next-guess-kicker{grid-column:1/-1;color:#66e894;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.next-guess-card strong{font-size:1.25rem;letter-spacing:.14em}.next-guess-card small{justify-self:end;color:#a9cdb7;font-size:.72rem;text-align:right}
-
-@media(max-width:430px){.wordle-keyboard{gap:.25rem}.keyboard-row{gap:.2rem}.keyboard-key{height:38px;padding:0 .1rem;font-size:.72rem}.keyboard-key--wide{font-size:.6rem}.candidate-heading-row{align-items:stretch;flex-direction:column}.next-guess-card{grid-template-columns:1fr}.next-guess-card small{justify-self:start;text-align:left}.wordle-page .tool-widget>.solver-heading{padding-right:2.4rem}}
-
+.wordle-layout { display: grid; grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); gap: 1rem; }
+.candidate-panel {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 25% 0, #2dd4bf0f, transparent 22rem),
+    radial-gradient(#8abed912 .85px, transparent 1px) 0 0/14px 14px, #101e32;
+}
+.feedback-tiles { display: flex; justify-content: center; gap: 2.2%; margin: 1.25rem auto .95rem; max-width: 23rem; }
+.feedback-tiles button, .mini-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 18%;
+  padding: 0;
+  border: 1px solid #ffffff24;
+  border-radius: 16%;
+  background: var(--tile-absent);
+  color: white;
+  font: 800 clamp(1.3rem,2.4vw,1.95rem)/1 system-ui,sans-serif;
+  box-shadow: inset 0 1px #ffffff24,0 4px #030b1880;
+}
+.feedback-tiles button.neutral { background: #16253b; color: #7085a0; border: 2px solid #364d68; }
+.feedback-tiles button.neutral[data-filled] { color: white; border-color: #6791ae; }
+.feedback-tiles button[data-filled]:hover { border-color: #e2e8f0; }
+.candidate-heading-row { align-items: flex-start; }
+.candidate-panel h2 { margin-top: .45rem; font-size: clamp(1.15rem,1.75vw,1.45rem); }
+#candidate-summary, .starter-panel p, .candidate-placeholder {
+  margin: .75rem 0 0;
+  color: #b6c9df;
+  line-height: 1.55;
+  font-size: .88rem;
+}
+.hard-mode-toggle { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; cursor: pointer; }
+.hard-mode-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hard-mode-toggle > span:last-child { display: grid; }
+.hard-mode-toggle strong { font-size: .8rem; }
+.hard-mode-toggle small { color: var(--muted); font-size: .68rem; }
+.toggle-track { position: relative; width: 38px; height: 22px; border: 1px solid #496581; border-radius: 999px; background: #20354c; }
+.toggle-track::after { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #b1c2d6; content: ""; transition: .18s; }
+.hard-mode-toggle input:checked + .toggle-track { border-color: var(--accent); background: #2dd4bf28; }
+.hard-mode-toggle input:checked + .toggle-track::after { transform: translateX(16px); background: var(--accent); }
+.hard-mode-toggle input:focus-visible + .toggle-track { outline: 2px solid var(--gold); outline-offset: 3px; }
+.starter-panel, .candidate-placeholder {
+  padding: clamp(1.3rem,3vw,2.5rem) 1rem;
+  text-align: center;
+  margin-top: 1.4rem;
+  border: 1px dashed #3c6075;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 28%,#2dd4bf16,transparent 60%),#0c192bd9;
+}
+.starter-panel svg { width: 9.5rem; filter: drop-shadow(0 8px 12px #02061777); margin-bottom: .65rem; }
+.starter-panel p { margin: .35rem 0 1.1rem; }
+.candidate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(105px,1fr));
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.15rem 0 0;
+  max-height: 22rem;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2e827f transparent;
+}
+.candidate-list:empty { display: none; }
+.candidate-list li { text-align: center; }
+.candidate-list button { width: 100%; padding: .72rem .35rem; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; }
+.wordle-page .candidate-list li button:focus-visible { outline-offset: -3px; border-radius: .6rem; }
+.candidate-list li:nth-child(-n+8) { animation: lift-in .26s ease-out; }
 .word-game-related-guides{margin-top:1.4rem}.word-game-related-guides-heading h2{margin:.2rem 0 .45rem;color:var(--premium-ink);font:500 clamp(1.45rem,2.6vw,2rem)/1.15 Georgia,serif}.word-game-related-guides-heading>p:last-child{max-width:52rem;margin:0;color:var(--premium-muted)}.word-game-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:1.15rem}.word-game-guide-card{display:flex;min-width:0;flex-direction:column;padding:1rem;border:1px solid rgba(183,247,207,.12);border-radius:.85rem;background:rgba(255,255,255,.018)}.word-game-guide-card>span{color:var(--premium-green);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.word-game-guide-card h3{margin:.45rem 0;font-size:1.05rem;line-height:1.3}.word-game-guide-card h3 a{color:var(--premium-ink);text-decoration:none}.word-game-guide-card h3 a:hover{color:var(--premium-green)}.word-game-guide-card p{flex:1;margin:0 0 .8rem;color:var(--premium-muted);font-size:.84rem;line-height:1.55}.word-game-guide-link{align-self:flex-start;color:var(--premium-green);font-size:.8rem;font-weight:800;text-decoration:none}.word-game-guide-link:hover{text-decoration:underline}@media(max-width:700px){.word-game-guide-grid{grid-template-columns:1fr}}
+.history-heading button, .guess-history button { border: 0; background: transparent; color: #b8cede; padding: 0; font: 600 .8rem system-ui; }
+.guess-history { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .7rem; }
+.guess-history li { display: flex; align-items: center; gap: .3rem; }
+.guess-history li:focus { border-radius: 7px; outline: 2px solid var(--accent); outline-offset: 4px; }
+.mini-tile { width: min(12%,34px); font-size: .9rem; }
+.clue-actions { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
+.guess-history .edit-row { color: var(--premium-green); }
+.guess-history-wrap.has-active-guess .edit-row { display: none; }
+
+@media (max-width: 880px) {
+  .wordle-layout { grid-template-columns: minmax(0,1fr); }
+}
+
+body.wordle-page.antiwordle-page { --tile-correct: #fb818f; }
+.antiwordle-page .art-row .correct {
+  background: linear-gradient(145deg, #fda4af, #f56e80);
+  color: #4c1021;
+  box-shadow: inset 0 2px #fecdd3, 0 5px #9b344d;
+}
+.antiwordle-page :is(.feedback-tiles .correct, .mini-tile.correct, .keyboard-key[data-state="correct"]) { color: #480d1d; }
+.antiwordle-page .hard-mode-toggle { cursor: default; }
+.absurdle-page .absurdle-progress { order: 1; border-color: var(--premium-line); background: #0c1729; }
+.absurdle-page :is(.absurdle-progress__summary, .absurdle-progress__legend) { color: var(--muted); }
+.absurdle-page .candidate-list small { font-weight: 500; }
+.absurdle-page .candidate-list li button:hover { color: #99f6e4; }
+@media (max-width: 650px) {
+  .absurdle-page .candidate-list button { padding: .65rem; gap: .4rem; flex-wrap: wrap; }
+  .absurdle-page .candidate-list small { text-align: left; }
+}
+
+@media (max-width: 500px) {
+  .feedback-tiles { margin-top: 1rem; }
+  .candidate-heading-row { align-items: flex-start; flex-direction: column; }
+  .clue-actions { flex-wrap: wrap; justify-content: end; gap: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candidate-list li:nth-child(-n+8) { animation: none; }
+}

@@ -39,7 +39,7 @@ test("Octordle supports four, five, and six letter games",()=>{
   assert.match(html,/id="word-length"/);
   assert.match(html,/<option value="4">4 letters<\/option>/);
   assert.match(html,/<option value="6">6 letters<\/option>/);
-  assert.match(html,/multi-board-word-solver\.js\?v=20260904-wiktionary-4/);
+  assert.match(html,/multi-board-word-solver\.js\?v=20261221-5/);
   assert.match(html,/octordle-solver\.js\?v=20260902-word-length-2/);
 });
 
@@ -76,7 +76,10 @@ test("Octordle completed boards retain and display their solved word",()=>{
   assert.match(script,/reopenedBoards=Array\(boardCount\)\.fill\(false\)/);
   assert.match(script,/function automaticCompletedWord\(board\)/);
   assert.match(script,/function completedWord\(board\)/);
-  assert.match(script,/const answer=completedWord\(board\),displayedState=answer\?"correct":feedback\[board\]\[i\]/);
+  assert.match(script,/const answer = completedWord\(board\)/);
+  assert.match(script,/const letter = answer\[i\] \|\| word\[i\]/);
+  assert.match(script,/const state = answer \? "correct" : feedback\[board\]\[i\]/);
+  assert.match(script,/WordTileUI\.renderTile\(tile, letter, state,/);
   assert.match(script,/Solved · \$\{completedWord\(i\)\.toUpperCase\(\)\}/);
   assert.match(script,/function syncCompletedHistory\(\)/);
   assert.match(script,/index<=solvedAt\?scoreGuess\(answer,guess\.word\)\[i\]:guess\.feedback\[board\]\[i\]/);

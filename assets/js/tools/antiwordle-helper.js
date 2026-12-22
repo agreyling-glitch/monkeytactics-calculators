@@ -50,7 +50,12 @@
   const entropy=p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p);
   function avoidanceScore(word,stats){const information=[...new Set(word)].reduce((sum,letter)=>sum+entropy((stats.presence[letter]||0)/stats.total),0)+[...word].reduce((sum,letter,index)=>sum+entropy((stats.positions[index][letter]||0)/stats.total),0);return information}
   function selectWord(word){input.value=word.toUpperCase();feedback=Array(5).fill("neutral");syncTiles();hideMessage();input.focus()}
-  function syncTiles(){const word=clean(input.value);historyWrap.classList.toggle("has-active-guess",word.length>0);tiles.forEach((tile,index)=>{tile.textContent=(word[index]||"–").toUpperCase();tile.className=feedback[index];tile.setAttribute("aria-label",`${word[index]||`Letter ${index+1}`}: ${labels[feedback[index]]}`)});updateKeyboard()}
+  function syncTiles() {
+    const word = clean(input.value);
+    historyWrap.classList.toggle("has-active-guess", word.length > 0);
+    WordTileUI.updateRow(tiles, word, feedback, labels);
+    updateKeyboard();
+  }
   function updateKeyboard(){
     const rules=constraints(),required=new Set(Object.keys(rules.minimum)),locked=new Set(rules.locked.filter(Boolean));
     keyboard.querySelectorAll("[data-letter]").forEach(key=>{const letter=key.dataset.letter;delete key.dataset.state;key.disabled=false;if(rules.maximum[letter]===0){key.dataset.state="absent";key.disabled=true}else if(locked.has(letter))key.dataset.state="correct";else if(required.has(letter))key.dataset.state="present"});

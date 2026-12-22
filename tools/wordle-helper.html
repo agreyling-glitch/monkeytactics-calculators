@@ -72,7 +72,6 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="../assets/css/shared/style.css?v=20260903-branded-scrollbars">
   <link rel="stylesheet" href="../assets/css/shared/premium-tool.css?v=20260807-2">
-  <link rel="stylesheet" href="../assets/css/tools/wordle-helper.css?v=20260904-learn-more-11">
   <link rel="stylesheet" href="../assets/css/tools/multi-board-word-solver-enhancements.css?v=20260902-shared-guess-menu-1">
   <link rel="stylesheet" href="../assets/css/tools/word-game-search-progress.css?v=20260904-1">
   <link rel="stylesheet" href="../assets/css/shared/dictionary-selector.css?v=20261012-solvers-5">
@@ -95,6 +94,10 @@
     @media(max-width:800px){.wordle-page .content-grid{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="../assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="stylesheet" href="../assets/css/tools/word-tile-theme.css?v=20261221-5">
+  <link rel="stylesheet" href="../assets/css/tools/wordle-helper.css?v=20261221-5">
 </head>
 <body class="premium-tool-page wordle-page">
   <main>
@@ -103,31 +106,75 @@
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/#word-games">Word Games</a><span class="sep">/</span><span aria-current="page">Wordle Helper</span></nav>
       <div class="premium-hero-grid">
-        <div><p class="premium-eyebrow">Private, feedback-first word search</p><h1 id="tool-heading">Wordle Solver &amp; Helper</h1><p class="premium-hero-copy">Turn your green, yellow, and gray tiles into a focused list of possible five-letter words.</p><div class="premium-hero-pills"><span>Duplicate-letter aware</span><span>Searches stay local</span></div></div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>Your next guess, narrowed</span><div class="hero-tiles"><b>C</b><b class="present">R</b><b class="correct">A</b><b>N</b><b class="correct">E</b></div><small>Match every clue from every row.</small></div>
+        <div>
+          <p class="premium-eyebrow">MonkeyTactics · Word games</p>
+          <h1 id="tool-heading">Wordle Solver <span>&amp; Helper</span></h1>
+          <p class="premium-hero-copy">Match your tile colors to narrow down possible answers and choose your next five-letter guess.</p>
+          <div class="premium-hero-pills"><span>Duplicate-letter aware</span><span>Searches stay local</span></div>
+        </div>
+        <div class="tile-art" aria-hidden="true">
+          <div class="art-row"><b>T</b><b class="present">R</b><b class="correct">A</b><b>C</b><b class="correct">E</b></div>
+          <div class="art-row"><b class="correct">S</b><b>H</b><b class="correct">A</b><b class="correct">R</b><b class="correct">E</b></div>
+          <div class="art-row solved"><b>S</b><b>P</b><b>A</b><b>R</b><b>E</b></div>
+          <svg viewBox="0 0 48 48"><path d="M23 0Q25 21 46 23 25 25 23 46 21 25 0 23 21 21 23 0Z"/></svg>
+        </div>
       </div>
     </section>
     <section class="tool-widget" aria-labelledby="solver-heading" data-focus-mode data-focus-mode-label="Wordle Helper">
-      <div class="solver-heading"><div><div class="premium-section-kicker">01 / Enter your result</div><h2 id="solver-heading">What did your guess reveal?</h2><p>Build a five-letter guess, then click its keyboard letters again to cycle yellow, green, gray, and neutral.</p></div><fieldset class="dictionary-selector"><legend class="visually-hidden">Dictionary</legend><div class="segmented-control"><label data-tooltip="Choose ENABLE for this search: a broad, public-domain English word list used for North American word-game searches."><input type="radio" name="dictionary" value="1" aria-describedby="dictionary-enable-description" checked><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--enable" aria-hidden="true"></span><span>ENABLE</span></span></label><label data-tooltip="Choose EXPANDED for this search: an international English word list containing British and North American word-game vocabulary."><input type="radio" name="dictionary" value="2" aria-describedby="dictionary-expanded-description"><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--expanded" aria-hidden="true"></span><span>EXPANDED</span></span></label><label data-tooltip="Choose Both for this search to combine the Standard (ENABLE) dictionary with duplicate words removed."><input type="radio" name="dictionary" value="3" aria-describedby="dictionary-both-description"><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--both" aria-hidden="true"></span><span>Both</span></span></label></div><span class="visually-hidden" id="dictionary-enable-description">A broad, public-domain English word list used for North American word-game searches.</span><span class="visually-hidden" id="dictionary-expanded-description">An international English word list containing British and North American word-game vocabulary.</span><span class="visually-hidden" id="dictionary-both-description">Search the combined Standard (ENABLE) dictionary with duplicate words removed.</span></fieldset></div>
+      <div class="solver-heading">
+        <div class="solver-title">
+          <svg class="solver-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 23l3 3 6-7"/></svg>
+          <div><div class="premium-section-kicker">01 / Solve</div><h2 id="solver-heading">Guess workspace</h2></div>
+        </div>
+        <fieldset class="dictionary-selector"><legend class="visually-hidden">Dictionary</legend><div class="segmented-control"><label data-tooltip="Choose ENABLE for this search: a broad, public-domain English word list used for North American word-game searches."><input type="radio" name="dictionary" value="1" aria-describedby="dictionary-enable-description" checked><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--enable" aria-hidden="true"></span><span>ENABLE</span></span></label><label data-tooltip="Choose EXPANDED for this search: an international English word list containing British and North American word-game vocabulary."><input type="radio" name="dictionary" value="2" aria-describedby="dictionary-expanded-description"><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--expanded" aria-hidden="true"></span><span>EXPANDED</span></span></label><label data-tooltip="Choose Both for this search to combine the Standard (ENABLE) dictionary with duplicate words removed."><input type="radio" name="dictionary" value="3" aria-describedby="dictionary-both-description"><span class="dictionary-option"><span class="dictionary-icon dictionary-icon--both" aria-hidden="true"></span><span>Both</span></span></label></div><span class="visually-hidden" id="dictionary-enable-description">A broad, public-domain English word list used for North American word-game searches.</span><span class="visually-hidden" id="dictionary-expanded-description">An international English word list containing British and North American word-game vocabulary.</span><span class="visually-hidden" id="dictionary-both-description">Search the combined Standard (ENABLE) dictionary with duplicate words removed.</span></fieldset></div>
       <div class="wordle-layout">
         <section class="guess-panel">
-          <label for="guess-input">Your guess</label>
-          <input id="guess-input" class="guess-input" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CRANE" aria-describedby="guess-message">
+          <div class="guess-heading">
+            <label for="guess-input">Your guess</label>
+            <span id="letter-count">0 / 5 letters</span>
+          </div>
+          <input id="guess-input" class="guess-input" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CRANE" aria-describedby="tile-help guess-message">
           <div class="feedback-tiles" id="feedback-tiles" aria-label="Set feedback for each letter"><button type="button" data-index="0" aria-label="Letter 1: not marked">–</button><button type="button" data-index="1" aria-label="Letter 2: not marked">–</button><button type="button" data-index="2" aria-label="Letter 3: not marked">–</button><button type="button" data-index="3" aria-label="Letter 4: not marked">–</button><button type="button" data-index="4" aria-label="Letter 5: not marked">–</button></div>
-          <p class="tile-hint"><span class="hint-present">Yellow</span> wrong spot <span class="hint-correct">Green</span> correct spot <span class="hint-absent">Gray</span> absent. Unmarked letters count as gray.</p>
+          <div class="tile-hint">
+            <span class="hint-present">Wrong spot</span>
+            <span class="hint-correct">Correct spot</span>
+            <span class="hint-absent">Absent</span>
+          </div>
+          <p id="tile-help">Tap a tile to change its color. Unmarked tiles count as gray when submitted.</p>
           <div class="wordle-keyboard" id="wordle-keyboard" aria-label="Wordle keyboard"></div>
           <button class="primary-action" id="add-guess" type="button" disabled>Loading dictionary…</button><p id="guess-message" role="alert" hidden></p>
           <div class="guess-history-wrap" id="guess-history-wrap" hidden><div class="history-heading"><strong>Your clues</strong><button id="clear-guesses" type="button">Clear all</button></div><ul id="guess-history" class="guess-history"></ul></div>
         </section>
         <section class="candidate-panel" id="candidate-panel" aria-live="polite" aria-busy="false">
-          <div class="candidate-heading-row"><div><span class="result-kicker">Possible answers</span><h2 id="candidate-heading">Ready for your first guess</h2></div><label class="hard-mode-toggle"><input id="hard-mode" type="checkbox"><span class="toggle-track" aria-hidden="true"></span><span><strong>Hard Mode</strong><small>Require revealed hints</small></span></label></div>
-          <p id="candidate-summary">Add feedback to see only words that satisfy every tile.</p>
+          <div class="candidate-heading-row"><div><span class="result-kicker">Possible answers</span><h2 id="candidate-heading">Start with a guess</h2></div><label class="hard-mode-toggle"><input id="hard-mode" type="checkbox"><span class="toggle-track" aria-hidden="true"></span><span><strong>Hard Mode</strong><small>Require revealed hints</small></span></label></div>
+          <p id="candidate-summary">Submit your colored row to see ranked matches and a suggested next guess.</p>
           <button class="next-guess-card" id="next-guess-card" type="button" hidden><span class="next-guess-kicker">Optimal next guess</span><strong id="next-guess-word"></strong><small id="next-guess-metrics"></small></button>
-          <ol class="candidate-list" id="candidate-list"></ol><div class="candidate-placeholder" id="candidate-placeholder">Your candidates will appear here</div>
+          <ol class="candidate-list" id="candidate-list"></ol>
+          <div class="candidate-placeholder" id="candidate-placeholder" hidden></div>
+          <div class="starter-panel" id="starter-panel">
+            <svg viewBox="0 0 160 110" aria-hidden="true">
+              <g transform="rotate(-9 80 55)" stroke-width="1.5">
+                <rect x="24" y="32" width="41" height="41" rx="8" fill="#244362" stroke="#6d91b0"/>
+                <rect x="72" y="32" width="41" height="41" rx="8" fill="#4a4029" stroke="#f5b942"/>
+                <path d="M36 60l8-17 8 17m-13-5h10M101 43H85v18h16M85 52h12" stroke="#e2e8f0" stroke-width="4" fill="none" stroke-linejoin="round"/>
+              </g>
+              <circle cx="96" cy="50" r="33" fill="#103b4b" fill-opacity=".4" stroke="#061729" stroke-width="10"/>
+              <path d="m119 74 21 21" stroke="#f5b942" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="96" cy="50" r="33" stroke="#5eead4" stroke-width="6" fill="none"/>
+              <path d="M74 45q4-15 20-18M20 14v12m-6-6h12m107 5h10m-5-5v10" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <h3>Need a first word?</h3>
+            <p>Pick a starter to fill the row.</p>
+            <div class="starter-words">
+              <button type="button">SLATE</button>
+              <button type="button">CRANE</button>
+              <button type="button">AUDIO</button>
+            </div>
+          </div>
         </section>
       </div>
     </section>
-    <section class="content-grid"><article class="content-card"><p class="premium-section-kicker">02 / Enter the result</p><h2>How to Use the Wordle Solver</h2><ol><li><strong>Choose a dictionary:</strong> use ENABLE for a broad North American list, EXPANDED for British and North American vocabulary, or Both for the widest combined results. Hover over or focus an option for details.</li><li>Type the five letters from a completed guess, or enter them with the Wordle-style keyboard.</li><li>After the row is full, click or press each matching keyboard letter again to cycle yellow, green, gray, and neutral. You can click an individual tile when duplicate copies need different colors.</li><li>Press <strong>Enter</strong> or select <strong>Add guess &amp; find words</strong>. Any unmarked letter is submitted as gray.</li><li>Add later guesses the same way. If the newest clue is wrong, select <strong>Edit</strong> to return it to the guess row.</li><li>Select any possible answer—or the optimal next guess—to fill the guess field automatically.</li><li>Use <strong>Hard Mode</strong> when suggestions must honor every revealed green and yellow hint.</li></ol></article><aside class="content-card"><p class="premium-section-kicker">Built for the tricky cases</p><h2>How Repeated Letters Work</h2><p>Wordle scores duplicate letters according to how many copies exist in the answer. If one copy is yellow or green while another is gray, the answer contains exactly the confirmed number of copies. This solver applies that maximum instead of incorrectly removing the letter altogether.</p><p>For example, if one E is green and a second E is gray, matching words must contain exactly one E—and it must remain in the green position.</p><p>Pressing a keyboard letter colors every matching copy together. When duplicate copies received different colors, click their individual tiles to set them separately.</p><p class="disclaimer">Wordle is a trademark of The New York Times Company. MonkeyTactics is not affiliated with or endorsed by The New York Times.</p></aside></section>
+    <section class="content-grid"><article class="content-card"><p class="premium-section-kicker">02 / Enter the result</p><h2>How to Use the Wordle Solver</h2><ol><li><strong>Choose a dictionary:</strong> open the flag button and select ENABLE for a broad North American list, EXPANDED for British and North American vocabulary, or Both for the widest combined results. Hover over or focus the dictionary button to identify the current selection.</li><li>Type the five letters from a completed guess, or enter them with the Wordle-style keyboard.</li><li>After the row is full, click or press each matching keyboard letter again to cycle yellow, green, gray, and neutral. You can click an individual tile when duplicate copies need different colors.</li><li>Press <strong>Enter</strong> or select <strong>Add guess &amp; find words</strong>. Any unmarked letter is submitted as gray.</li><li>Add later guesses the same way. If the newest clue is wrong, select <strong>Edit</strong> to return it to the guess row.</li><li>Select any possible answer—or the optimal next guess—to fill the guess field automatically.</li><li>Use <strong>Hard Mode</strong> when suggestions must honor every revealed green and yellow hint.</li></ol></article><aside class="content-card"><p class="premium-section-kicker">Built for the tricky cases</p><h2>How Repeated Letters Work</h2><p>Wordle scores duplicate letters according to how many copies exist in the answer. If one copy is yellow or green while another is gray, the answer contains exactly the confirmed number of copies. This solver applies that maximum instead of incorrectly removing the letter altogether.</p><p>For example, if one E is green and a second E is gray, matching words must contain exactly one E—and it must remain in the green position.</p><p>Pressing a keyboard letter colors every matching copy together. When duplicate copies received different colors, click their individual tiles to set them separately.</p><p class="disclaimer">Wordle is a trademark of The New York Times Company. MonkeyTactics is not affiliated with or endorsed by The New York Times.</p></aside></section>
     <section class="content-grid wordle-explainer"><article class="content-card"><p class="premium-section-kicker">03 / Tile meanings</p><h2>Green, Yellow, and Gray Explained</h2><dl><dt>Green letter</dt><dd>The answer contains the letter in that exact position.</dd><dt>Yellow letter</dt><dd>The answer contains the letter, but not in that position.</dd><dt>Gray letter</dt><dd>The answer does not contain another copy of that letter beyond any green or yellow copies shown in the same row.</dd></dl><p>For keyboard navigation, press <strong>Arrow Up</strong> from the guess field to reach the newest clue, use the arrow keys to move through clues, and press <strong>Enter</strong> on the newest clue to edit it.</p></article><aside class="content-card"><p class="premium-section-kicker">Choosing a candidate</p><h2>What to Try Next</h2><p>Possible answers are ranked by unique-letter coverage and positional information. The <strong>Optimal next guess</strong> highlights the strongest information-gathering choice; selecting it or any candidate fills the guess field.</p><p>Turn on <strong>Hard Mode</strong> to require suggestions to reuse revealed green and yellow information. Leave it off for exploratory guesses that test new letters.</p><p>Use the expand icon in the upper-right corner of the solver to enter <strong>Focus Mode</strong> and give the result-entry workspace the full browser viewport.</p><p>The result list is a dictionary-based candidate set, not a prediction of the official daily answer list.</p></aside></section>
     <section class="content-card faq-section"><p class="premium-section-kicker">04 / Common questions</p><h2>Wordle Solver FAQ</h2><details><summary>How do I use the Wordle solver?</summary><p>Type a completed five-letter guess or enter it with the on-screen keyboard. Click its letters again to cycle yellow, green, gray, and neutral, then press Enter or select Add guess and find words. Add later guesses the same way to narrow the answer list.</p></details><details><summary>How do keyboard colors work?</summary><p>After entering five letters, press or click a matching letter to cycle every copy of that letter through yellow, green, gray, and neutral. You can also click individual result tiles when duplicate copies need different colors. Unmarked letters are submitted as gray.</p></details><details><summary>How are possible answers and the optimal next guess ranked?</summary><p>Possible answers are ranked using unique-letter coverage and positional information. The Optimal next guess emphasizes a word that tests useful letters and positions; selecting it or any possible answer fills the guess field automatically.</p></details><details><summary>What does Hard Mode do?</summary><p>Hard Mode limits next-guess suggestions to words that reuse revealed green and yellow information. Turn it off when you want exploratory guesses that test different letters.</p></details><details><summary>Can I correct an added clue?</summary><p>Yes. Select Edit on the latest clue to return it to the guess row. With the keyboard, press Arrow Up from the guess field to enter the clue list, use the arrow keys to navigate, and press Enter on the latest clue to edit it.</p></details><details><summary>Does gray always mean a letter is absent?</summary><p>Not when a guess repeats a letter. A gray copy can mean the answer has fewer copies than your guess. The solver uses the yellow and green copies in that row to determine the exact limit.</p></details><details><summary>Which dictionary should I use?</summary><p>ENABLE is the best general starting point. EXPANDED adds international word-game vocabulary and may include obscure words that are not accepted as Wordle answers.</p></details><details><summary>Are my guesses sent anywhere?</summary><p>No. The dictionary and matching engine run locally in your browser.</p></details></section>
     <section class="word-game-related-guides" id="wordle-related-guides" aria-labelledby="wordle-guides-heading">
@@ -155,9 +202,10 @@
   </main>
   <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section>
   <footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  <script src="../assets/js/tools/word-tile-ui.js?v=20261221-4" defer></script>
   <script src="../assets/js/tools/word-unscrambler/wasm-bridge.js?v=20261012-solvers-3" defer></script>
   <script src="../assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
-  <script src="../assets/js/tools/wordle-helper.js?v=20260904-wiktionary-23" defer></script>
+  <script src="../assets/js/tools/wordle-helper.js?v=20261221-4" defer></script>
   <script src="../assets/js/tools/word-game-search-progress.js?v=20260904-2" defer></script>
 <script src="../assets/js/shared/dictionary-offline-controls.js?v=20261012-solvers-11" defer></script>
 </body>
