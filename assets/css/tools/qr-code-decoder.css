@@ -50,7 +50,7 @@
   background: currentColor;
 }
 .qr-decoder-tool-page main :is(h1, h2),
-.qr-decoder-tool-page main .seo-section h2,
+.qr-decoder-tool-page main :is(.seo-section, .faq-section) h2,
 .qr-decoder-tool-page main #related-heading {
   font-family: system-ui, sans-serif;
   font-weight: 750;
@@ -63,6 +63,11 @@
   letter-spacing: -.054em;
 }
 .qr-decoder-tool-page h1 span { color: var(--accent); }
+.qr-decoder-tool-page .troubleshooting-number {
+  background: var(--accent-soft);
+  border-color: var(--border);
+  color: var(--accent);
+}
 .qr-decoder-tool-page .premium-hero-copy {
   margin-top: .7rem;
   max-width: 61ch;

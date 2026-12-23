@@ -29,7 +29,7 @@ body.ocr-tool-page {
   color: var(--muted);
 }
 .ocr-tool-page .breadcrumb a:hover { color: var(--green); }
-.ocr-tool-page .breadcrumb .sep { color: #66809c; }
+.ocr-tool-page .breadcrumb .sep { color: #91abc7; }
 .ocr-tool-page .premium-tool-hero {
   margin: 0;
   padding: 0 30px;

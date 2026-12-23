@@ -777,9 +777,9 @@
       max-height: calc(100vh - 2rem);
       margin: 0;
       padding: 0;
-      border: 1px solid rgba(245,196,81,0.4);
+      border: 1px solid var(--border);
       border-radius: 0.75rem;
-      background: #08130e !important;
+      background: var(--premium-panel);
       color: var(--text);
       box-shadow: 0 24px 70px rgba(0,0,0,0.72);
       overflow: auto;
@@ -1379,12 +1379,12 @@
       padding: clamp(1rem, 3vw, 2rem);
       border: 1px solid var(--border);
       border-radius: 1.25rem;
-      background: #0d1812;
+      background: var(--premium-panel);
     }
-    .word-counter-related-guides-heading h2 { margin: 0.2rem 0 0.45rem; color: var(--text); font: 500 clamp(1.45rem, 2.6vw, 2rem)/1.15 Georgia, serif; }
+    .word-counter-related-guides-heading h2 { margin: 0.2rem 0 0.45rem; color: var(--text); font-size: clamp(1.45rem, 2.6vw, 2rem); }
     .word-counter-related-guides-heading > p:last-child { max-width: 52rem; margin: 0; color: var(--muted); }
     .word-game-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.9rem; margin-top: 1.15rem; }
-    .word-game-guide-card { display: flex; min-width: 0; flex-direction: column; padding: 1rem; border: 1px solid rgba(183,247,207,0.12); border-radius: 0.85rem; background: rgba(255,255,255,0.018); }
+    .word-game-guide-card { display: flex; min-width: 0; flex-direction: column; padding: 1rem; border: 1px solid var(--border); border-radius: 0.85rem; background: #0e1a2e; }
     .word-game-guide-card > span { color: var(--accent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
     .word-game-guide-card h3 { margin: 0.45rem 0; font-size: 1.05rem; line-height: 1.3; }
     .word-game-guide-card h3 a { color: var(--text); text-decoration: none; }

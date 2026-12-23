@@ -1,4 +1,4 @@
-const CACHE = "mt-password-generator-v8";
+const CACHE = "mt-password-generator-v9";
 const PAGE = "/tools/password-generator";
 const STATIC = [
   "/assets/wasm/menu/menu.js?v=20261223-menu-2",
@@ -13,7 +13,7 @@ const STATIC = [
   "/assets/css/shared/style.css?v=20260903-branded-scrollbars",
   "/assets/css/shared/premium-tool.css?v=20260807-3",
   "/assets/css/shared/focus-mode.css?v=20260829-2",
-  "/assets/css/tools/password-generator.css?v=20261221-3",
+  "/assets/css/tools/password-generator.css?v=20261223-2",
   "/assets/js/tools/password-generator/presentation.js?v=20261221-3",
   "/assets/images/password-vault.svg",
   "/assets/js/shared/recent-tool.js?v=20261223-1",

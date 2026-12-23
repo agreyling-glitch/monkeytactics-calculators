@@ -132,6 +132,14 @@ body.wordle-page {
   overflow-y: auto;
 }
 .wordle-page .reference-dictionary-modal::backdrop { background: #020617cc; }
+.wordle-page .completion-dialog { background: var(--panel); border-color: var(--premium-line); color: var(--text); }
+.wordle-page .completion-dialog::backdrop { background: #020617cc; }
+.wordle-page .completion-dialog-icon { background: #2dd4bf22; color: var(--premium-green); }
+.wordle-page .completion-dialog h2 { font: 750 1.45rem/1.2 system-ui, sans-serif; color: var(--premium-ink); }
+.wordle-page .completion-dialog p { color: var(--muted); }
+.wordle-page .completion-dialog-actions button { background: #0b1729; color: var(--text); border-color: var(--premium-line); }
+.wordle-page .completion-dialog-actions .primary-action { background: var(--premium-green); color: #062c31; }
+.wordle-page .completion-dialog-actions button:focus-visible { outline-color: var(--premium-green); }
 .wordle-page .reference-dictionary-card header {
   display: flex;
   flex-direction: row;

@@ -20,7 +20,7 @@
   font: 800 clamp(1.3rem,2.4vw,1.95rem)/1 system-ui,sans-serif;
   box-shadow: inset 0 1px #ffffff24,0 4px #030b1880;
 }
-.feedback-tiles button.neutral { background: #16253b; color: #7085a0; border: 2px solid #364d68; }
+.feedback-tiles button.neutral { background: #16253b; color: #9db4cf; border: 2px solid #364d68; }
 .feedback-tiles button.neutral[data-filled] { color: white; border-color: #6791ae; }
 .feedback-tiles button[data-filled]:hover { border-color: #e2e8f0; }
 .candidate-heading-row { align-items: flex-start; }

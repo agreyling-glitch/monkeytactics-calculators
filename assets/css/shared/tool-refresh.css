@@ -315,6 +315,114 @@ body#top main { max-width: 1180px; }
 #top .tools-grid .tool-card h3 { font-size: 1.07rem; line-height: 1.3; }
 #top.collection-page .btn-primary { background: var(--aqua); color: #0c2d33; box-shadow: none; }
 
+/* Keep explanatory panels and recommendations on the workspace palette. */
+#top main :is(.growth-section, .related-tools, .word-game-related-guides-heading) h2,
+#top main #related-heading {
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+#top main :is(.faq-section details, .how-it-works details, .info-panel,
+  .example-block, .amort-wrap, .growth-wrap, .word-game-related-guides,
+  .related-card, .related-tools-grid a, .related-section .related-grid a) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+#top main :is(.faq-info-icon, .info-icon) {
+  background: var(--accent-soft);
+  color: var(--aqua);
+  border-color: var(--line);
+}
+#top main :is(.word-game-guide-card, .reference-dictionary-trigger,
+  .btn-growth-action, .btn-copy-link, .precision-options, .unit-toggle,
+  .bmi-layout, .segmented-control, .compound-input, .cost-bar) {
+  background-color: var(--navy);
+  border-color: var(--line);
+}
+#top main :is(.growth-section, .amort-section) select {
+  background-color: var(--navy);
+  color: var(--ink);
+  border-color: var(--line);
+}
+#top main :is(.related-card, .related-tools-grid a, .related-section .related-grid a,
+  .word-game-guide-card, .btn-growth-action, .btn-copy-link, .reference-dictionary-trigger):hover {
+  border-color: var(--aqua);
+}
+#top main .word-game-guide-card :is(h3 a:hover, .word-game-guide-link) { color: var(--aqua); }
+#top main .btn-reset-filters span, #top main .related-tools-grid a strong { color: var(--aqua); }
+#top.energy-tool-page .radio-group label { background-color: var(--navy); }
+#top.energy-tool-page .radio-group label:has(:checked) {
+  background-color: var(--accent-soft);
+  border-color: var(--aqua);
+}
+
+/* Native dialogs can be siblings of main, including both mortgage helpers. */
+#top :is(.scenario-limit-dialog, .date-add-dialog, .history-confirm, .qr-progress-dialog, .qr-csv-dialog) {
+  box-sizing: border-box;
+  max-width: min(100% - 2rem, 34rem);
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+  color-scheme: dark;
+}
+#top .history-confirm { width: min(26rem, 100% - 2rem); }
+#top .qr-csv-dialog { border-color: #f8717180; }
+#top :is(.scenario-limit-dialog, .date-add-dialog, .history-confirm, .qr-progress-dialog, .qr-csv-dialog)::backdrop {
+  background: rgb(2 6 23 / 76%);
+  backdrop-filter: blur(4px);
+}
+#top :is(.scenario-limit-dialog, .date-add-dialog, .history-confirm, .qr-progress-dialog, .qr-csv-dialog) h2 {
+  color: var(--ink);
+  font: 750 clamp(1.2rem, 3vw, 1.5rem)/1.2 system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+#top :is(.scenario-limit-dialog, .date-add-dialog) label { color: var(--ink); }
+#top .down-payment-dialog :is(.money-field, .suffix-field),
+#top .date-add-dialog :is(input, select) {
+  background: var(--navy);
+  border-color: #526d8c;
+  color: var(--ink);
+  font-size: 1rem;
+}
+#top .down-payment-dialog :is(.money-field, .suffix-field):focus-within,
+#top .date-add-dialog :is(input, select):focus-visible {
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 3px #5eead422;
+}
+#top .dialog-calculated {
+  flex-wrap: wrap;
+  gap: .5rem;
+  background: var(--accent-soft);
+  border-color: #5eead455;
+}
+#top .dialog-calculated strong {
+  font: 750 1.35rem/1.2 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#top .scenario-limit-dialog .button-primary, #top .date-add-dialog .btn-dialog-apply {
+  background: var(--aqua);
+  color: #062c31;
+  box-shadow: none;
+}
+#top :is(.scenario-limit-dialog, .date-add-dialog, .history-confirm) button:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+#top :is(.history-confirm, .qr-progress-dialog, .qr-csv-dialog) :is(p, li, small, .qr-progress-summary) { color: var(--subtle); }
+#top .qr-progress-spinner { border-color: #5eead42e; border-top-color: var(--aqua); }
+#top .qr-progress-summary strong { color: var(--aqua); }
+#top .qr-progress-dialog progress::-webkit-progress-value { background: var(--aqua); }
+#top .qr-progress-dialog progress::-moz-progress-bar { background: var(--aqua); }
+@media (max-width: 480px) {
+  #top .scenario-limit-dialog form { padding: 1rem; }
+  #top .dialog-actions { flex-direction: column; }
+  #top :is(.history-confirm-actions, .date-add-actions) { flex-wrap: wrap; }
+}
+
 /* Directory cards */
 #top .hero-actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0 0; }
 #top .hero-actions a { font-size: .9rem; }
