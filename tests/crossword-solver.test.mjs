@@ -11,8 +11,8 @@ const offlineWorker = fs.readFileSync(new URL("../crossword-offline-sw.js", impo
 
 test("crossword solver cache-busts the Datamuse proxy release", () => {
   assert.match(html, /word-definitions\.js\?v=20261211-datamuse-proxy/);
-  assert.match(html, /crossword-solver\.js\?v=20261211-datamuse-proxy/);
-  assert.match(html, /crossword-solver\.css\?v=20260905-gold-input-labels-36/);
+  assert.match(html, /crossword-solver\.js\?v=20261223-crossword-3/);
+  assert.match(html, /crossword-solver\.css\?v=20261223-crossword-1/);
   assert.match(html, /crossword-pick-list-store\.js\?v=20260901-grid-positions-1/);
 });
 
@@ -43,12 +43,12 @@ test("crossword solver publishes distinct metadata and structured application da
   assert.match(html, /"@type": "SoftwareApplication"/);
   assert.match(html, /"@type": "FAQPage"/);
   assert.match(html, /"Crossword clue and answer search"/);
-  assert.match(html, /<h1 id="tool-heading">Crossword Clue Solver with WordNet &amp; Letter Patterns<\/h1>/);
+  assert.match(html, /<h1 id="tool-heading">Crossword <span>Solver<\/span><\/h1>/);
   assert.match(html, /Find single- and multi-word crossword answers/);
   assert.match(html, /"isAccessibleForFree": true/);
   assert.match(html, /129,000\+ clue records/);
   assert.match(html, /meta name="description" content="[^"]*offline searches with local definitions and no API calls/);
-  assert.match(html, /"dateModified": "2026-09-04"/);
+  assert.match(html, /"dateModified": "2026-12-23"/);
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(jsonLd);
   assert.doesNotThrow(() => JSON.parse(jsonLd));
@@ -249,7 +249,7 @@ test("result tiles keep breathing room beside the vertical scrollbar", () => {
 });
 
 test("results use a thin branded scrollbar", () => {
-  assert.match(css, /\.word-results \{ scrollbar-width: thin; scrollbar-color: rgba\(74, 222, 128, \.42\)/);
+  assert.match(css, /\.word-results \{ scrollbar-width: thin; scrollbar-color: rgba\(94, 234, 212, \.42\)/);
   assert.match(css, /\.word-results::\-webkit-scrollbar \{ width: 7px; \}/);
   assert.match(css, /\.word-results::\-webkit-scrollbar-thumb:hover/);
 });
@@ -300,7 +300,7 @@ test("pattern examples do not interrupt keyboard navigation to Filters", () => {
 });
 
 test("clue and pattern fields share a restrained input treatment", () => {
-  assert.match(css, /\.clue-field input,\.pattern-input \{[^}]*border: 1px solid var\(--premium-line\);[^}]*background: #111e17;/);
+  assert.match(css, /\.clue-field input,\.pattern-input \{[^}]*border: 1px solid var\(--premium-line\);[^}]*background: #122339;/);
   assert.match(css, /\.pattern-input \{[^}]*font-size: 1rem|\.clue-field input,\.pattern-input \{[^}]*font-size: 1rem/);
   assert.doesNotMatch(css, /\.pattern-input \{[^}]*border: 2px solid/);
   assert.match(css, /\.crossword-page \.clue-field > label,\.pattern-label-row label \{[^}]*color: var\(--crossword-gold\)/);
@@ -350,7 +350,7 @@ test("crossword FAQ matches the collapsible word-solver FAQ treatment", () => {
 
 test("supporting guide cards use the quiet FAQ background", () => {
   assert.match(css, /\.content-card\s*\{[^}]*background:\s*rgba\(255,255,255,\.02\)/);
-  assert.match(css, /\.crossword-page \.tool-widget\s*\{[^}]*background:\s*#101b16/);
+  assert.match(css, /\.crossword-page \.tool-widget\s*\{[^}]*background:\s*#101e32/);
 });
 
 test("dictionary icon and Offline Mode share one control row", () => {
@@ -359,10 +359,16 @@ test("dictionary icon and Offline Mode share one control row", () => {
   assert.doesNotMatch(css, /\.crossword-offline-control\s*\{[^}]*(?:border-top|padding-top|margin-top):/);
 });
 
-test("Crossword alone previews the green Offline Mode control treatment", () => {
-  assert.match(css, /\.offline-switch-track \{[^}]*border: 1px solid #22c55e;[^}]*background: rgba\(34,197,94,\.15\)/);
-  assert.match(css, /\.offline-switch-thumb \{[^}]*background: #4ade80/);
-  assert.match(css, /\.crossword-offline-control > strong \{ color: #4ade80/);
+test("Offline Mode distinguishes disabled and enabled states", () => {
+  assert.match(css, /\.offline-switch\[aria-checked="false"\] \.offline-switch-thumb \{ background: #b8c7db/);
+  assert.match(css, /\.offline-switch\[aria-checked="true"\] \.offline-switch-thumb \{ background: #5eead4/);
+});
+
+test("crossword tiles preview normalized patterns before a search", () => {
+  assert.match(html, /id="cross-preview"/);
+  assert.match(script, /patternInput\.addEventListener\("input", updatePatternPreview\)/);
+  assert.match(script, /byId\("cross-preview"\)\.hidden = true/);
+  assert.match(script, /byId\("cross-preview"\)\.hidden = false/);
 });
 
 test("opt-in Offline Mode downloads the complete solver and disables Datamuse", () => {

@@ -265,7 +265,8 @@ test("publishes capability-aligned insulation SEO metadata and helpful content",
   const page = fs.readFileSync(new URL("../tools/insulation-calculator.html", import.meta.url), "utf8");
   assert.match(page, /<title>Batt &amp; Blown Insulation Calculator: Bags, Depth &amp; Cost<\/title>/);
   assert.match(page, /name="description" content="Estimate batt packages or blown-in insulation bags/);
-  assert.match(page, /<h1>Batt &amp; Blown Insulation Calculator<\/h1>/);
+  const heading = page.match(/<h1>(.*?)<\/h1>/s)?.[1];
+  assert.equal(heading?.replace(/<\/?span>/g, ""), "Batt &amp; Blown Insulation Calculator");
   assert.match(page, /id="batt-formula-heading"/);
   assert.match(page, /id="blown-formula-heading"/);
   assert.match(page, /id="products-heading"/);

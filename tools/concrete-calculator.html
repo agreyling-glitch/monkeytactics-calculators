@@ -21,18 +21,26 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars" />
   <link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-13" />
-  <script src="/assets/js/shared/ads.js" defer></script>
   <script src="/assets/js/tools/concrete-calculator/concrete-calculator.js?v=20260726-slab-payload" defer></script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/tools/construction.css?v=20261223-1" media="screen">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="concrete-calculator"></script>
 </head>
-<body class="construction-calculator-page premium-tool-page construction-premium-page concrete-tool-page">
+<body id="top" class="construction-calculator-page premium-tool-page construction-premium-page concrete-tool-page">
 <main>
-  <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+  <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
   <section class="premium-tool-hero">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/#calculators">Calculators</a><span class="sep">/</span><span>Concrete Calculator</span></nav>
-    <div class="premium-hero-grid"><div><p class="premium-eyebrow">Plan the pour, not the guesswork</p><h1>Concrete Calculator</h1><p class="premium-hero-copy">Estimate slab volume, bag quantities, and material weight, or size a durable concrete footing for fence posts.</p><div class="premium-hero-pills" aria-label="Concrete calculator features"><span>Slabs &amp; fence posts</span><span>Volume, bags &amp; weight</span></div></div><div class="premium-hero-stat" aria-hidden="true"><span>Build from reliable numbers</span><strong>Dimensions <i>meet</i> material</strong><small>Choose the project. Plan the pour.</small></div></div>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/construction">Construction</a><span class="sep">/</span><span>Concrete Calculator</span></nav>
+    <div class="premium-hero-grid">
+      <div>
+        <p class="premium-eyebrow">Slabs &amp; footings</p>
+        <h1>Concrete <span>Calculator</span></h1>
+        <p class="premium-hero-copy">Estimate concrete volume, bags and weight for a slab or a fence post footing.</p>
+      </div>
+      <svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#orbit"/><use href="/assets/images/construction.svg?v=20261223-1#concrete"/></svg>
+    </div>
   </section>
 
   <section class="tool-widget construction-calculator-section" aria-labelledby="calc-heading">
@@ -235,7 +243,55 @@
   </section>
 
 </main>
-<section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section>
-<footer><div>&copy; 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+<footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

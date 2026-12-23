@@ -13,11 +13,12 @@
   <style>.absurdle-page .tool-widget:not(.is-focus-mode){width:100%;max-width:none;box-sizing:border-box;margin-top:1.25rem;padding:clamp(1rem,3vw,2rem);border-radius:1.5rem}.absurdle-page .candidate-panel{min-width:0}.absurdle-page .candidate-list{grid-template-columns:minmax(0,1fr);padding-right:.75rem;overflow-x:hidden;scrollbar-gutter:stable}.absurdle-page .candidate-list li{text-align:left;letter-spacing:normal;text-transform:none}.absurdle-page .candidate-list button{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem}.absurdle-page .candidate-list strong{flex:0 0 auto;letter-spacing:.13em;text-transform:uppercase}.absurdle-page .candidate-list small{min-width:0;color:var(--premium-muted);font-size:.76rem;line-height:1.35;letter-spacing:normal;text-align:right;text-transform:none;white-space:normal}.absurdle-progress{margin-top:1.25rem;padding:1rem;border:1px solid #294838;border-radius:12px;background:rgba(13,28,21,.72)}.absurdle-progress__heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}.absurdle-progress h3{margin:0;color:#f7fff9;font-size:.95rem}.absurdle-progress__legend{color:#9fc2ad;font-size:.7rem}.absurdle-progress__legend b{color:#50e68a}.absurdle-progress__legend i{color:#f5c451;font-style:normal}.absurdle-progress__summary{margin:.45rem 0 .75rem;color:#a9cdb7;font-size:.8rem;line-height:1.45}.absurdle-progress svg{display:block;width:100%;height:auto;overflow:visible}.absurdle-progress .chart-grid{stroke:#294838;stroke-width:1}.absurdle-progress .chart-axis-label{fill:#86aa94;font:10px system-ui}.absurdle-progress .chart-line{fill:none;stroke:#50e68a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.absurdle-progress .chart-projection{fill:none;stroke:#f5c451;stroke-width:2.5;stroke-dasharray:6 5}.absurdle-progress .chart-point{fill:#07140c;stroke:#50e68a;stroke-width:3}.absurdle-progress .chart-point--projection{stroke:#f5c451}.absurdle-progress .chart-value{fill:#e8fff0;font:700 10px system-ui;text-anchor:middle}.absurdle-page .content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.25rem;margin-top:1.5rem}.absurdle-page .content-card{box-sizing:border-box;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--premium-line);border-radius:1rem;background:#101b16}.absurdle-page .content-card h2{margin:.35rem 0 1rem;color:var(--premium-ink);font-family:Georgia,"Times New Roman",serif}.absurdle-page .content-card p,.absurdle-page .content-card li{color:var(--premium-muted);line-height:1.65}.absurdle-page .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}.absurdle-page .faq-grid article{padding:1rem;border:1px solid var(--premium-line);border-radius:.8rem;background:rgba(255,255,255,.018)}.absurdle-page .faq-grid h3{margin:0;color:var(--premium-ink);font-size:.95rem}.absurdle-page .faq-grid p{margin:.55rem 0 0;font-size:.88rem}.absurdle-page .faq-section,.absurdle-page .related-tools{width:100%;max-width:none;box-sizing:border-box;margin-top:1.5rem}@media(max-width:800px){.absurdle-page .content-grid{grid-template-columns:1fr}}@media(max-width:520px){.absurdle-page .candidate-list button{align-items:flex-start;flex-direction:column;gap:.35rem}.absurdle-page .candidate-list small{text-align:left}.absurdle-progress__heading{align-items:flex-start;flex-direction:column;gap:.3rem}}</style>
   <style>.absurdle-progress svg{max-width:44rem;margin-right:auto;margin-left:auto}</style>
   <link rel="stylesheet" href="../assets/css/tools/multi-board-word-solver-enhancements.css?v=20260902-shared-guess-menu-1">
-  <link rel="stylesheet" href="../assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
   <meta name="theme-color" content="#0f172a">
   <link rel="stylesheet" href="../assets/css/tools/word-tile-theme.css?v=20261221-5">
   <link rel="stylesheet" href="../assets/css/tools/wordle-helper.css?v=20261221-5">
-</head><body class="premium-tool-page wordle-page absurdle-page"><main><div id="mt-header"></div><script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="absurdle-solver"></script>
+</head><body id="top" class="premium-tool-page wordle-page absurdle-page"><main><div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div><script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
   <section class="premium-tool-hero" aria-labelledby="tool-heading"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/#word-games">Word Games</a><span class="sep">/</span><span aria-current="page">Absurdle Solver</span></nav><div class="premium-hero-grid"><div><p class="premium-eyebrow">Outmaneuver the word that moves</p><h1 id="tool-heading">Absurdle Solver <span>&amp; Helper</span></h1><p class="premium-hero-copy">Enter your color clues to narrow possible five-letter words and find a best next guess—even when Absurdle changes its target after every turn.</p><div class="premium-hero-pills"><span>Worst-case analysis</span><span>Duplicate-aware</span><span>Runs locally</span></div></div><div class="tile-art" aria-hidden="true">
           <div class="art-row"><b class="correct">S</b><b>T</b><b class="present">A</b><b>R</b><b>E</b></div>
           <div class="art-row"><b class="correct">S</b><b>N</b><b class="present">A</b><b class="present">I</b><b>L</b></div>
@@ -47,7 +48,56 @@
   <section class="content-card faq-section"><p class="premium-section-kicker">04 / Common questions</p><h2>Absurdle Solver FAQ</h2><div class="faq-grid"><article><h3>Is this a normal Wordle solver?</h3><p>No. A normal solver optimizes for one fixed answer; this one evaluates the adversarial answer pool Absurdle can retain.</p></article><article><h3>Are repeated letters supported?</h3><p>Yes. Feedback patterns are scored in two passes, so duplicate greens and yellows use the correct available letter counts.</p></article><article><h3>What does worst case mean?</h3><p>It is the size of the largest feedback partition for a guess—the reply that leaves you with the most possible answers.</p></article><article><h3>Why might a guess not be a possible answer?</h3><p>An exploratory word can split the remaining pool more effectively than guessing one of the survivors.</p></article><article><h3>Does it run privately?</h3><p>Yes. Dictionary filtering and adversarial scoring happen in your browser.</p></article><article><h3>Is it affiliated with Absurdle?</h3><p>No. This independent helper is not affiliated with or endorsed by Absurdle or its creators.</p></article></div></section>
   <section class="word-game-related-guides" id="absurdle-related-guides" aria-labelledby="absurdle-guides-heading"><div class="word-game-related-guides-heading"><p class="premium-section-kicker">Learn more</p><h2 id="absurdle-guides-heading">Related Absurdle Guides</h2><p>Explore the adversarial search behind Absurdle and the information strategy shared with traditional Wordle.</p></div><div class="word-game-guide-grid"><article class="word-game-guide-card"><span>Behind the solver</span><h3><a href="https://blog.monkeytactics.com/posts/why-absurdle-solver-technically-difficult/">Why an Absurdle Solver Is Technically Difficult to Build</a></h3><p>See how feedback partitions, worst-case ranking, duplicate letters, and browser performance shape an adversarial solver.</p><a class="word-game-guide-link" href="https://blog.monkeytactics.com/posts/why-absurdle-solver-technically-difficult/">Read guide <span aria-hidden="true">→</span></a></article><article class="word-game-guide-card"><span>Word-game strategy</span><h3><a href="https://blog.monkeytactics.com/posts/how-to-win-at-wordle-tips-strategy/">How to Win at Wordle: Tips, Tricks &amp; Strategy</a></h3><p>Learn how opening words, information-rich guesses, colored clues, and duplicate letters narrow a fixed answer pool.</p><a class="word-game-guide-link" href="https://blog.monkeytactics.com/posts/how-to-win-at-wordle-tips-strategy/">Read guide <span aria-hidden="true">→</span></a></article></div></section>
   <section class="related-tools"><h2>Related Word-Game Solvers</h2><div class="related-grid"><a href="/tools/wordle-helper" class="related-card"><strong>Wordle Solver</strong><span>Solve a fixed-answer Wordle from tile feedback.</span></a><a href="/tools/antiwordle-solver" class="related-card"><strong>Antiwordle Solver</strong><span>Find legal guesses that avoid the answer.</span></a><a href="/tools/quordle-solver" class="related-card"><strong>Quordle Solver</strong><span>Analyze four boards with one shared guess.</span></a><a href="/tools/sedecordle-solver" class="related-card"><strong>Sedecordle Solver</strong><span>Track sixteen boards with shared guesses and saved game history.</span></a></div></section>
-  </main><section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section><footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  </main><footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   <script src="../assets/js/tools/word-tile-ui.js?v=20261221-4" defer></script>
   <script src="../assets/js/tools/word-unscrambler/wasm-bridge.js?v=20261012-solvers-3" defer></script><script src="../assets/js/shared/focus-mode.js?v=20260829-2" defer></script><script src="../assets/js/tools/absurdle-solver.js?v=20261221-4" defer></script>
 <script src="../assets/js/shared/dictionary-offline-controls.js?v=20261012-solvers-11" defer></script></body></html>

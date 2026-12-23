@@ -90,7 +90,6 @@
       .calorie-features { grid-template-columns: 1fr; }
     }
   </style>
-  <script src="/assets/js/shared/ads.js" defer></script>
   <meta name="author" content="MonkeyTactics" />
   <meta name="date" content="2026-07-28" />
 
@@ -134,32 +133,42 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/tool-refresh.css?v=20261223-1" media="screen">
 </head>
 
-<body>
+<body id="top" class="collection-page">
   <main>
 
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="hero hero--inner" aria-labelledby="health-heading">
-      <h1 id="health-heading">Free Health &amp; Body Calculators</h1>
+      <div class="collection-copy">
+      <h1 id="health-heading">Health &amp; Body <span>Calculators</span></h1>
       <p>Estimate daily calorie needs, calculate BMI and healthy weight ranges, or find an exact age. Every calculation runs privately on your device.</p>
       <div class="hero-actions">
-        <a href="/tools/calorie-calculator" class="btn-primary">🔥 Try Calorie Calculator</a>
+        <a href="/tools/calorie-calculator" class="btn-primary">Try Calorie Calculator</a>
         <a href="/tools/bmi-calculator" class="btn-ghost">Try BMI Calculator</a>
       </div>
+      </div>
+      <svg class="tool-art" viewBox="0 0 240 168" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="84" r="80" fill="#35dcc111"/>
+          <ellipse cx="120" cy="84" rx="119" ry="57" transform="rotate(-18 120 84)" stroke="#6ce8de55" stroke-dasharray="3 6"/>
+          <g transform="translate(27 42)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(215 130)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g class="art-pulse"><path d="M120 149L53 81C17 30 82 1 120 45C158 1 223 30 187 81Z" stroke="none" stroke-width="0" fill="#56ead4"/></g><path d="M30 86H87L103 59L122 112L141 73L151 86H209" stroke="#112b47" stroke-width="8" fill="none"/><path d="M30 86H87L103 59L122 112L141 73L151 86H209" stroke="#ffcb68" stroke-width="5" fill="none" class="art-trace"/>
+        </svg>
     </section>
 
-    <div class="ad-container" aria-label="Advertisement"><!-- AdSense: Top Display Ad --></div>
 
     <!-- TOOLS -->
     <section aria-labelledby="health-tools-heading">
-      <h2 id="health-tools-heading" style="margin-bottom:0.75rem;">🏥 Health &amp; Body Tools <span style="font-size:0.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0.15rem 0.55rem;font-weight:600;margin-left:0.5rem;">3 tools</span></h2>
+      <h2 id="health-tools-heading" style="margin-bottom:0.75rem;">Health &amp; Body Tools <span style="font-size:0.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0.15rem 0.55rem;font-weight:600;margin-left:0.5rem;">3 tools</span></h2>
       <div class="tools-grid">
 
         <a href="/tools/bmi-calculator" class="tool-card">
-          <span class="card-icon" aria-hidden="true">⚖️</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17a10 10 0 0 1 20 0v3H2Z"/><path stroke="#ffcd72" d="M12 16l5-6M7 12l-1-1M12 9V7"/></svg></span>
           <strong>BMI Calculator</strong>
           <div>Calculate your Body Mass Index and see where you fall within healthy weight ranges for your height. Supports metric and imperial units.</div>
           <div class="card-tags">
@@ -171,7 +180,7 @@
         </a>
 
         <a href="/tools/calorie-calculator" class="tool-card">
-          <span class="card-icon" aria-hidden="true">🔥</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22C-2 18 12 8 9 2q6 3 7 9l3-3c3 6 1 12-7 14Z"/><path stroke="#ffcd72" d="M12 21q-5-3 0-8 5 5 0 8"/></svg></span>
           <strong>Calorie Calculator</strong>
           <div>Estimate your BMR, daily calorie needs (TDEE), maintenance calories, and calorie goals based on your activity level.</div>
           <div class="card-tags">
@@ -183,7 +192,7 @@
         </a>
 
         <a href="/tools/age-calculator" class="tool-card">
-          <span class="card-icon" aria-hidden="true">🎂</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18v9H3ZM6 12V8m6 4V8m6 4V8M3 16h18"/><path stroke="#ffcd72" d="M6 5V3m6 2V3m6 2V3"/></svg></span>
           <strong>Age Calculator</strong>
           <div>Find your exact age in years, months, and days from any birth date, or calculate the time between any two dates.</div>
           <div class="card-tags">
@@ -328,17 +337,55 @@
 
   </main>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
 </body>

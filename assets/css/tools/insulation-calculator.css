@@ -752,7 +752,6 @@
   body.print-insulation { color: #111; background: #fff !important; }
   body.print-insulation main > * { display: none !important; }
   body.print-insulation main > #insulationPrintReport { display: block !important; }
-  body.print-insulation > .review-collector,
   body.print-insulation > footer { display: none !important; }
   body.print-insulation .insulation-print-report {
     width: auto;

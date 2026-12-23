@@ -17,7 +17,7 @@ test("Wordiply solver has distinct metadata and structured data", () => {
 });
 
 test("Wordiply SEO copy is descriptive, useful, and transparent", () => {
-  assert.match(html, /<h1 id="tool-heading">Wordiply Solver: Find the Longest Words<\/h1>/);
+  assert.match(html, /<h1 id="tool-heading">Wordiply <span>Solver<\/span><\/h1>/);
   assert.match(html, /<h2>What Is Wordiply\?<\/h2>/);
   assert.match(html, /<h2>How to Improve Your Wordiply Score<\/h2>/);
   assert.match(html, /<h2>Standard Dictionary and Wordiply Answers<\/h2>/);

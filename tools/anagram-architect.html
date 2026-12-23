@@ -18,7 +18,6 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="../assets/css/shared/style.css?v=20260903-branded-scrollbars">
   <link rel="stylesheet" href="../assets/css/shared/focus-mode.css?v=20260829-2">
-  <link rel="stylesheet" href="../assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
   <link rel="stylesheet" href="../assets/css/tools/anagram-architect.css?v=20260919-20">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Anagram Solver &amp; Phrase Generator — Anagram Architect">
@@ -34,11 +33,13 @@
   <meta name="twitter:description" content="Generate exact anagrams privately, reproduce shared recipes, refine phrases, and share animated letter reveals.">
   <meta name="twitter:image" content="https://monkeytactics.com/assets/images/anagram-architect-hero-badge.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://monkeytactics.com/tools/anagram-architect#app","name":"Anagram Architect","url":"https://monkeytactics.com/tools/anagram-architect","image":"https://monkeytactics.com/assets/images/anagram-architect-hero-badge.png","description":"A private browser-based anagram solver and phrase generator for finding, ranking, reproducing, refining, and animating exact multi-word name and phrase anagrams up to 60 letters.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"inLanguage":"en-US","dateModified":"2026-09-19","featureList":["Exact name and phrase anagrams","Experimental 31–60 letter Pro mode","Hardware-aware search budgets","Personal vocabulary with up to 500 words or names","Language-aware multi-word ranking","Grammar and phrase-shape scoring","Visual and custom grammar templates","Exact phrase pattern matching","Required, preferred, and excluded words","Standard 172,820-word and expanded 867,177-word dictionaries","Parallel Rust and WebAssembly browser worker search","Live search throughput and worker progress","Versioned Pick List discovery recipes","Validated JSON recipe import and export","Restore and rerun shared search settings","Focused share links with locally rendered exact-letter animation","Downloadable animated WebM reveals and static PNG sharing cards","Word-order permutations with movable position locks","Exact-letter word replacement suggestions","Local WordNet definitions for original and replacement words","Capitalization and punctuation formatting"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://monkeytactics.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://monkeytactics.com/tools/"},{"@type":"ListItem","position":3,"name":"Anagram Architect","item":"https://monkeytactics.com/tools/anagram-architect"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a phrase anagram?","acceptedAnswer":{"@type":"Answer","text":"A phrase anagram rearranges every letter from a name or phrase into new words, ignoring spaces, punctuation, and capitalization."}},{"@type":"Question","name":"Are Anagram Architect results exact?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every displayed result is checked against the source and must use exactly the same letters."}},{"@type":"Question","name":"How are anagram results ranked?","acceptedAnswer":{"@type":"Answer","text":"The solver estimates readability and naturalness using word frequency, grammar, local phrase evidence, word order, and phrase shape. Exactness is guaranteed, but ranking is an estimate."}},{"@type":"Question","name":"How do grammar templates help find anagrams?","acceptedAnswer":{"@type":"Answer","text":"Grammar templates constrain results to useful structures such as noun of noun or verb the noun while reserving connector words automatically."}},{"@type":"Question","name":"Can I add names or specialist words to the anagram dictionary?","acceptedAnswer":{"@type":"Answer","text":"Yes. Personal vocabulary accepts up to 500 words or names, stores them in the browser, and makes relevant entries available to the search without requiring them."}},{"@type":"Question","name":"What can I do with the Pick List phrase editor?","acceptedAnswer":{"@type":"Answer","text":"Save anagrams, reorder words, lock and reposition words, compare local WordNet definitions for original and replacement words, try exact-letter replacements, apply capitalization and punctuation, and copy the finished phrase."}},{"@type":"Question","name":"Can I import an Anagram Architect recipe?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste copied recipe JSON or select a JSON file. Anagram Architect validates the schema and exact letter match locally, previews the recipe, and then adds it to the Pick List so its settings can be restored or rerun."}},{"@type":"Question","name":"How do animated anagram links work?","acceptedAnswer":{"@type":"Answer","text":"Share find creates a compact link containing the before phrase, exact result, and animation choices. The recipient sees a focused 16:9 reveal rendered locally in the browser rather than a large uploaded video."}},{"@type":"Question","name":"Does the anagram solver send my phrase to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Dictionary loading, generation, ranking, filtering, formatting, recipe validation, and animation rendering operate in the browser."}},{"@type":"Question","name":"How can I find a specific anagram phrase?","acceptedAnswer":{"@type":"Answer","text":"Enter the complete known result as a phrase pattern for an exact check, or use required words, grammar templates, preferred vocabulary, and exclusions to guide discovery."}},{"@type":"Question","name":"Why did my anagram search return no results?","acceptedAnswer":{"@type":"Answer","text":"Check that required and personal words can be formed from the source letters, raise Maximum words high enough for the expected phrase, and use a phrase pattern when checking a known exact result."}},{"@type":"Question","name":"How long can an anagram phrase be?","acceptedAnswer":{"@type":"Answer","text":"Standard mode accepts phrases containing 2 to 30 letters. Experimental Pro mode extends the limit to 60 letters and adjusts search work to the device."}}]}]}</script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="anagram-architect"></script>
 </head>
-<body class="anagram-page">
+<body id="top" class="anagram-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <nav class="breadcrumb anagram-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Anagram Architect</span></nav>
     <section class="hero hero--inner anagram-hero" aria-labelledby="anagram-title">
@@ -172,12 +173,57 @@
     </section>
   </main>
 
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   <div class="anagram-progress-modal" id="anagram-progress-modal" role="dialog" aria-modal="true" aria-labelledby="anagram-progress-title" aria-describedby="anagram-progress-message" hidden>
     <div class="anagram-progress-card">
       <span class="anagram-progress-kicker" id="anagram-progress-kicker">Extended search</span>

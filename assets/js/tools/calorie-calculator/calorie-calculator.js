@@ -217,6 +217,14 @@
 
     output.bmr.textContent = formatCalories(bmr);
     output.tdee.textContent = formatCalories(tdee);
+    const share = document.getElementById('energyShare');
+    share.hidden = !(tdee > 0 && bmr > 0);
+    if (!share.hidden) {
+      const baseline = Math.round(100 * bmr / tdee);
+      share.style.setProperty('--fill', baseline + '%');
+      document.getElementById('baselineShare').textContent = 'At rest · ' + baseline + '%';
+      document.getElementById('activityShare').textContent = 'Above baseline · ' + (100 - baseline) + '%';
+    }
     output.loss.textContent = formatCalories(tdee - 500);
     output.maintenance.textContent = formatCalories(tdee);
     output.gain.textContent = formatCalories(tdee + 300);

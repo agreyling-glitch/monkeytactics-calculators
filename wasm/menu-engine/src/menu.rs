@@ -80,12 +80,18 @@ struct BlogItem {
 enum SearchResultKind {
     Tool,
     Article,
+    App,
+    Favorite,
+    Recent,
 }
 
 impl SearchResultKind {
     fn label(self) -> &'static str {
         match self {
-            Self::Tool => "Open tool",
+            Self::Tool => "Tool",
+            Self::App => "App",
+            Self::Favorite => "Favorite",
+            Self::Recent => "Recent",
             Self::Article => "Read guide",
         }
     }
@@ -292,20 +298,16 @@ fn tool_relevance(
     (score > 0).then_some(score)
 }
 
-fn matching_results_with_favorites(
-    query: &str,
+// Directory filtering includes every matching shortcut. The palette additionally
+// merges guides, deduplicates destinations and limits the visible list.
+fn ranked_tools(
+    normalized: &str,
     tools_tree: &[ToolItem],
-    blog_items: &[BlogItem],
     favorite_ids: &[String],
-) -> Vec<SearchResult> {
-    let normalized = query.trim().to_lowercase();
-    if normalized.is_empty() {
-        return Vec::new();
-    }
-
+) -> Vec<(i32, usize, usize, SearchResult)> {
     let mut matches = Vec::new();
     let tools = searchable_tools(tools_tree);
-    let query_tokens = search_tokens(&normalized);
+    let query_tokens = search_tokens(normalized);
     let document_tokens = tools
         .iter()
         .map(|tool| search_tokens(&tool_search_text(tool)))
@@ -315,7 +317,7 @@ fn matching_results_with_favorites(
     for (position, tool) in tools.into_iter().enumerate() {
         let score = tool_relevance(
             tool,
-            &normalized,
+            normalized,
             &query_tokens,
             &document_tokens[position],
             cosine_scores[position],
@@ -338,6 +340,22 @@ fn matching_results_with_favorites(
             },
         ));
     }
+
+    matches
+}
+
+fn matching_results_with_favorites(
+    query: &str,
+    tools_tree: &[ToolItem],
+    blog_items: &[BlogItem],
+    favorite_ids: &[String],
+) -> Vec<SearchResult> {
+    let normalized = query.trim().to_lowercase();
+    if normalized.is_empty() {
+        return Vec::new();
+    }
+
+    let mut matches = ranked_tools(&normalized, tools_tree, favorite_ids);
 
     for (position, article) in blog_items.iter().enumerate() {
         let title_score = text_match_score(&article.title, &normalized);
@@ -388,6 +406,143 @@ fn matching_results(
     matching_results_with_favorites(query, tools_tree, blog_items, &[])
 }
 
+const RECENT_KEY: &str = "monkeytactics.recent-tools";
+const APPS: [(&str, &str, &str, &str); 5] = [
+    (
+        "knight",
+        "Ironwood Chess",
+        "https://ironwoodchess.com/",
+        "Private play and Stockfish analysis",
+    ),
+    (
+        "snip",
+        "SnipSecure",
+        "https://snipsecure.monkeytactics.com/",
+        "Capture and redact screenshots on Windows",
+    ),
+    (
+        "qr",
+        "QR Studio",
+        "https://qrstudio.monkeytactics.com/",
+        "Advanced QR design workspace",
+    ),
+    (
+        "dupe",
+        "DupeHarbor",
+        "https://dupeharbor.monkeytactics.com/",
+        "Find duplicate photos and videos on Windows",
+    ),
+    (
+        "commander",
+        "Monkey Commander",
+        "https://commander.monkeytactics.com/",
+        "Dual-pane file manager with C64 Ultimate controls",
+    ),
+];
+
+fn recent_ids() -> Vec<String> {
+    web_sys::window()
+        .and_then(|w| w.local_storage().ok().flatten())
+        .and_then(|storage| storage.get_item(RECENT_KEY).ok().flatten())
+        .and_then(|json| serde_json::from_str::<Vec<String>>(&json).ok())
+        .unwrap_or_default()
+        .into_iter()
+        .take(6)
+        .collect()
+}
+
+fn ordered_tools(tree: &[ToolItem], ids: &[String]) -> Vec<ToolItem> {
+    let leaves = searchable_tools(tree);
+    ids.iter()
+        .filter_map(|id| leaves.iter().find(|t| &t.id == id).map(|t| (*t).clone()))
+        .collect()
+}
+
+// Keep the full directory and its deep links while grouping by task in the menu.
+fn categories(tree: &[ToolItem]) -> Vec<(&'static str, &'static str, Vec<ToolItem>)> {
+    let mut groups = vec![
+        ("finance", "Finance", vec![]),
+        ("health", "Health & Body", vec![]),
+        ("construction", "Construction", vec![]),
+        ("words", "Word Games", vec![]),
+        ("productivity", "Productivity", vec![]),
+        ("utilities", "Utilities", vec![]),
+        ("qr", "QR Tools", vec![]),
+        ("labs", "Labs", vec![]),
+        ("batch", "Batch & Automation", vec![]),
+    ];
+    fn add(items: &[ToolItem], parent: &str, groups: &mut [(&str, &str, Vec<ToolItem>)]) {
+        for tool in items {
+            if !tool.children.is_empty() {
+                add(&tool.children, &tool.id, groups);
+                continue;
+            }
+            let index = match parent {
+                "finance-calculators" => 0,
+                "health-calculators" => 1,
+                "construction-calculators" => 2,
+                "word-games" => 3,
+                "labs" => 7,
+                "batch-automation" => 8,
+                _ => match tool.id.as_str() {
+                    "password-generator" | "ocr-utility" | "word-character-counter" => 4,
+                    "qr-code-generator" | "qr-code-decoder" => 6,
+                    _ => 5,
+                },
+            };
+            groups[index].2.push(tool.clone());
+        }
+    }
+    add(tree, "", &mut groups);
+    groups.retain(|(_, _, tools)| !tools.is_empty());
+    groups
+}
+
+fn palette(
+    query: &str,
+    tree: &[ToolItem],
+    articles: &[BlogItem],
+    favorites: &[String],
+    recent: &[String],
+) -> Vec<SearchResult> {
+    let term = query.trim().to_lowercase();
+    if term.is_empty() {
+        let mut seen = HashSet::new();
+        return ordered_tools(tree, &[favorites, recent].concat())
+            .into_iter()
+            .filter(|tool| seen.insert(tool.id.clone()))
+            .map(|tool| SearchResult {
+                kind: if favorites.contains(&tool.id) {
+                    SearchResultKind::Favorite
+                } else {
+                    SearchResultKind::Recent
+                },
+                id: tool.id,
+                label: tool.label,
+                url: tool.url,
+            })
+            .collect();
+    }
+    let mut results = matching_results_with_favorites(query, tree, articles, favorites);
+    for (icon, name, url, detail) in APPS {
+        if format!("{name} {detail}").to_lowercase().contains(&term) {
+            results.push(SearchResult {
+                id: format!("app-{icon}"),
+                label: name.into(),
+                url: url.into(),
+                kind: SearchResultKind::App,
+            });
+        }
+    }
+    results.sort_by_key(|r| match r.kind {
+        SearchResultKind::App if r.label.to_lowercase().starts_with(&term) => 0,
+        SearchResultKind::App => 2,
+        SearchResultKind::Article => 3,
+        _ => 1,
+    });
+    results
+}
+
 #[component]
 fn ToolRow(
     tool: ToolItem,
@@ -401,7 +556,7 @@ fn ToolRow(
     let is_favorite = create_memo(move |_| favorite_ids.get().contains(&tool_id_for_state));
 
     view! {
-        <div class="mt-tool-row">
+        <div class="mt-tool-row" data-tool=tool.id.clone()>
             <a href=tool.url>{tool_label}</a>
             <button
                 class="mt-favorite-toggle"
@@ -434,22 +589,36 @@ pub fn Header() -> impl IntoView {
     let (favorite_ids, set_favorite_ids) = create_signal(load_favorites());
     let search_input = create_node_ref::<html::Input>();
 
+    let (recent, set_recent) = create_signal(recent_ids());
+    let (focused, set_focused) = create_signal(false);
     let results = create_memo(move |_| {
-        matching_results_with_favorites(
+        palette(
             &query.get(),
             &tools_tree.get(),
             &blog_items.get(),
             &favorite_ids.get(),
+            &recent.get(),
         )
     });
-    let favorite_tools = create_memo(move |_| {
-        let tree = tools_tree.get();
-        let favorites = favorite_ids.get();
-        searchable_tools(&tree)
-            .into_iter()
-            .filter(|tool| favorites.contains(&tool.id))
-            .cloned()
-            .collect::<Vec<_>>()
+    let expanded =
+        move || focused.get() && (!query.get().trim().is_empty() || !results.get().is_empty());
+    let favorite_tools =
+        create_memo(move |_| ordered_tools(&tools_tree.get(), &favorite_ids.get()));
+    let recent_tools = create_memo(move |_| ordered_tools(&tools_tree.get(), &recent.get()));
+    let refresh = move || {
+        let pins = load_favorites();
+        if pins != favorite_ids.get_untracked() {
+            set_favorite_ids.set(pins);
+        }
+        let ids = recent_ids();
+        if ids != recent.get_untracked() {
+            set_recent.set(ids);
+        }
+    };
+    window_event_listener(ev::storage, move |_| refresh());
+    window_event_listener(ev::pageshow, move |_| refresh());
+    window_event_listener(ev::Custom::new("mt-refresh"), move |_: web_sys::Event| {
+        refresh()
     });
 
     spawn_local(async move {
@@ -463,6 +632,35 @@ pub fn Header() -> impl IntoView {
             set_tools_tree.set(items);
         }
     });
+
+    if let Some(field) = document().get_element_by_id("toolSearch") {
+        // Use the same loaded manifest and typo-tolerant scorer as the menu.
+        create_effect(move |_| {
+            if !tools_tree.get().is_empty() {
+                if let Ok(event) = web_sys::Event::new("mt-directory-ready") {
+                    let _ = window().dispatch_event(&event);
+                }
+            }
+        });
+        window_event_listener(
+            ev::Custom::new("mt-directory-search"),
+            move |_: web_sys::Event| {
+                let term = field.get_attribute("data-query").unwrap_or_default();
+                let mut results = ranked_tools(
+                    &term,
+                    &tools_tree.get_untracked(),
+                    &favorite_ids.get_untracked(),
+                );
+                results.sort_by_key(|m| std::cmp::Reverse(m.0));
+                let ids = results
+                    .into_iter()
+                    .map(|m| m.3.id)
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                let _ = field.set_attribute("data-matches", &ids);
+            },
+        );
+    }
 
     let blog_index_url = web_sys::window()
         .and_then(|window| window.location().hostname().ok())
@@ -484,7 +682,7 @@ pub fn Header() -> impl IntoView {
         let key = event.key();
         if let Some(direction) = keyboard_event_direction(&event) {
             let items = results.get();
-            if query.get().trim().is_empty() || items.is_empty() {
+            if event.is_composing() || !expanded() || items.is_empty() {
                 return;
             }
 
@@ -500,14 +698,20 @@ pub fn Header() -> impl IntoView {
 
         match key.as_str() {
             "Escape" => {
-                set_mobile_open.set(false);
+                if expanded() {
+                    event.prevent_default();
+                    set_focused.set(false);
+                } else {
+                    set_mobile_open.set(false);
+                }
                 set_query.set(String::new());
                 set_active_result.set(None);
             }
-            "Enter" if !query.get().trim().is_empty() => {
+            "Enter" if expanded() && !event.is_composing() && !event.default_prevented() => {
                 let items = results.get();
                 if let Some(result) = active_result
                     .get()
+                    .or_else(|| (!query.get().trim().is_empty()).then_some(0))
                     .and_then(|index| items.get(index).cloned())
                 {
                     event.prevent_default();
@@ -522,6 +726,11 @@ pub fn Header() -> impl IntoView {
                     .and_then(|document| document.active_element())
                     .map(|element| {
                         matches!(element.tag_name().as_str(), "INPUT" | "TEXTAREA" | "SELECT")
+                            || element
+                                .closest("[contenteditable]")
+                                .ok()
+                                .flatten()
+                                .is_some()
                     })
                     .unwrap_or(false);
 
@@ -539,13 +748,7 @@ pub fn Header() -> impl IntoView {
     view! {
         <header class="mt-header">
             <a class="mt-brand" href="/" aria-label="MonkeyTactics home">
-                <img
-                    class="mt-brand-logo"
-                    src="/assets/images/logo/monkeytactics-monkey-logo.png"
-                    alt="MonkeyTactics logo"
-                    width="52"
-                    height="52"
-                />
+                <span class="mt-brand-logo" aria-hidden="true"></span>
                 <span class="mt-brand-copy">
                     <strong>"MonkeyTactics"</strong>
                     <small>"Free calculators & tools"</small>
@@ -558,11 +761,15 @@ pub fn Header() -> impl IntoView {
                     node_ref=search_input
                     type="search"
                     role="combobox"
-                    placeholder="Search tools and guides"
-                    aria-label="Search MonkeyTactics tools and guides"
+                    placeholder="Search tools, apps and guides"
+                    aria-label="Search MonkeyTactics tools, apps and guides"
                     aria-controls="mt-search-results"
                     aria-autocomplete="list"
-                    aria-expanded=move || (!query.get().trim().is_empty()).to_string()
+                    aria-expanded=move || expanded().to_string()
+                    autocomplete="off"
+                    on:focus=move |_| set_focused.set(true)
+                    on:click=move |_| set_focused.set(true)
+                    on:blur=move |_| { set_focused.set(false); set_active_result.set(None); }
                     aria-activedescendant=move || active_result
                         .get()
                         .and_then(|index| results.get().get(index).map(|result| format!("mt-search-option-{}", result.id)))
@@ -570,17 +777,18 @@ pub fn Header() -> impl IntoView {
                     prop:value=move || query.get()
                     on:input=move |event| {
                         let value = event_target_value(&event);
+                        set_focused.set(document().active_element().is_some_and(|e| e.get_attribute("aria-controls").as_deref() == Some("mt-search-results")));
                         set_query.set(value);
                         set_active_result.set(None);
                     }
                 />
                 <kbd aria-label="Keyboard shortcut">"/"</kbd>
 
-                <Show when=move || !query.get().trim().is_empty()>
+                <Show when=expanded>
                     <div id="mt-search-results" class="mt-search-results" role="listbox">
                         <Show
                             when=move || !results.get().is_empty()
-                            fallback=|| view! { <p class="mt-search-empty">"No matching tools or guides"</p> }
+                            fallback=|| view! { <p class="mt-search-empty">"No matching tools, apps or guides"</p> }
                         >
                             <For
                                 each=move || {
@@ -593,7 +801,7 @@ pub fn Header() -> impl IntoView {
                                         .collect::<Vec<_>>()
                                 }
                                 key=|(_, result, is_active)| (result.id.clone(), *is_active)
-                                children=move |(index, result, is_active)| {
+                                children=move |(_index, result, is_active)| {
                                     let result_id = result.id.clone();
                                     let result_url = result.url.clone();
                                     let result_label = result.label.clone();
@@ -601,8 +809,8 @@ pub fn Header() -> impl IntoView {
                                     let result_class = match (result.kind, is_active) {
                                         (SearchResultKind::Article, true) => "mt-guide-result active",
                                         (SearchResultKind::Article, false) => "mt-guide-result",
-                                        (SearchResultKind::Tool, true) => "mt-tool-result active",
-                                        (SearchResultKind::Tool, false) => "mt-tool-result",
+                                        (_, true) => "mt-tool-result active",
+                                        (_, false) => "mt-tool-result",
                                     };
                                     view! {
                                     <a
@@ -611,7 +819,8 @@ pub fn Header() -> impl IntoView {
                                         role="option"
                                         class=result_class
                                         aria-selected=is_active.to_string()
-                                        on:focus=move |_| set_active_result.set(Some(index))
+                                        tabindex="-1"
+                                        on:mousedown=move |event| event.prevent_default()
                                     >
                                         <span>{result_label}</span>
                                         <small>{result_kind}</small>
@@ -632,96 +841,84 @@ pub fn Header() -> impl IntoView {
                 aria-expanded=move || mobile_open.get().to_string()
                 on:click=move |_| set_mobile_open.update(|open| *open = !*open)
             >
-                <span></span><span></span><span></span>
+                <i><span></span><span></span><span></span></i><b>"Menu"</b>
             </button>
 
         </header>
 
-        <div
-            class="mt-drawer-backdrop"
-            class:open=move || mobile_open.get()
-            aria-hidden="true"
-            on:click=move |_| set_mobile_open.set(false)
-        ></div>
-
-        <aside
+        <dialog
             id="mt-mobile-drawer"
             class="mt-mobile-drawer"
             class:open=move || mobile_open.get()
-            aria-label="Mobile tools menu"
-            aria-hidden=move || (!mobile_open.get()).to_string()
+            aria-labelledby="mt-title"
+
         >
+          <div class="mt-sticky">
             <div class="mt-drawer-heading">
-                <strong>"Explore tools"</strong>
-                <button
-                    type="button"
-                    aria-label="Close tools menu"
-                    on:click=move |_| set_mobile_open.set(false)
-                >"×"</button>
+                <span class="mt-peek" aria-hidden="true"></span>
+                <strong id="mt-title">"Explore tools"</strong>
+                <button type="button" aria-label="Close tools menu" on:click=move |_| set_mobile_open.set(false)>"×"</button>
             </div>
-            <a class="mt-drawer-all" href="/tools">"View all tools"</a>
-            <details class="mt-applications" open>
-                <summary>"Applications"<span>"5"</span></summary>
+            <div class="mt-slot"></div>
+            <div role="status" class="mt-message"></div>
+          </div>
+          <Show when=move || !favorite_tools.get().is_empty()>
+            <section class="mt-favorites" aria-label="Favorite tools">
+                <div class="mt-favorites-heading">
+                    <strong>"Favorites"</strong>
+                    <span>{move || format!("{} / 12",favorite_tools.get().len())}</span>
+                </div>
+                <div class="mt-favorites-list">
+                    {move || favorite_tools.get().into_iter().map(|tool| view! {
+                        <ToolRow tool=tool favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
+                    }).collect_view()}
+                </div>
+            </section>
+          </Show>
+          <Show when=move || !recent_tools.get().is_empty()>
+            <details class="mt-recent">
+                <summary data-icon="clock">"Recently used"<span>{move || recent_tools.get().len()}</span></summary>
                 <div>
-                    <a href="https://ironwoodchess.com/">
-                        <strong>"Ironwood Chess"</strong>
-                        <small>"Private play and Stockfish analysis"</small>
-                    </a>
-                    <a href="https://snipsecure.monkeytactics.com/">
-                        <strong>"SnipSecure"</strong>
-                        <small>"Capture, search, and redact screenshots on Windows"</small>
-                    </a>
-                    <a href="https://qrstudio.monkeytactics.com/">
-                        <strong>"QR Studio"</strong>
-                        <small>"Advanced QR design workspace"</small>
-                    </a>
-                    <a href="https://dupeharbor.monkeytactics.com/">
-                        <strong>"DupeHarbor"</strong>
-                        <small>"Duplicate photo and video finder for Windows"</small>
-                    </a>
-                    <a href="https://commander.monkeytactics.com/">
-                        <strong>"Monkey Commander"</strong>
-                        <small>"Dual-pane Windows file manager with C64 Ultimate controls"</small>
-                    </a>
+                  {move || recent_tools.get().into_iter().map(|tool| view! {
+                      <ToolRow tool=tool favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
+                  }).collect_view()}
+                  <button class="mt-clear" type="button" on:click=move |_| {
+                      if let Some(store) = web_sys::window().and_then(|w| w.local_storage().ok().flatten()) {
+                          if store.remove_item(RECENT_KEY).is_ok() {set_recent.set(vec![]);}
+                      }
+                  }>"Clear history"</button>
                 </div>
             </details>
-            <Show when=move || !favorite_tools.get().is_empty()>
-                <section class="mt-favorites" aria-label="Favorite tools">
-                    <div class="mt-favorites-heading">
-                        <strong>"Favorites"</strong>
-                        <span>{move || favorite_tools.get().len()}</span>
-                    </div>
-                    <div class="mt-favorites-list">
-                        {move || favorite_tools.get().into_iter().map(|tool| view! {
-                            <ToolRow tool=tool favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
-                        }).collect_view()}
-                    </div>
-                </section>
-            </Show>
-            {move || tools_tree.get().into_iter().map(|group| view! {
+          </Show>
+          <div class="mt-browse">"Browse tools"</div>
+          <div class="mt-groups">
+            {move || categories(&tools_tree.get()).into_iter().map(|(icon,label,tools)| view! {
                 <details>
-                    <summary>{group.label.clone()}<span>{group.leaf_count()}</span></summary>
+                    <summary data-icon=icon>{label}<span>{tools.len()}</span></summary>
                     <div>
-                        {group.children.into_iter().map(|item| {
-                            if item.children.is_empty() {
-                                view! {
-                                    <ToolRow tool=item favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
-                                }.into_view()
-                            } else {
-                                view! {
-                                    <section class="mt-drawer-subgroup">
-                                        <strong>{item.label}</strong>
-                                        {item.children.into_iter().map(|tool| view! {
-                                            <ToolRow tool=tool favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
-                                        }).collect_view()}
-                                    </section>
-                                }.into_view()
-                            }
-                        }).collect_view()}
+                      {tools.into_iter().map(|tool| view! {
+                          <ToolRow tool=tool favorite_ids=favorite_ids set_favorite_ids=set_favorite_ids/>
+                      }).collect_view()}
                     </div>
                 </details>
             }).collect_view()}
-        </aside>
+          </div>
+          <details class="mt-applications">
+            <summary data-icon="apps">"Applications"<span>{APPS.len()}</span></summary>
+            <div>
+              {APPS.into_iter().map(|(icon,name,url,description)| view! {
+                <a href=url data-icon=icon><strong>{name}</strong><small>{description}</small></a>
+              }).collect_view()}
+            </div>
+          </details>
+          <nav class="mt-bottom" aria-label="More links">
+            <a class="mt-drawer-all" href="/tools/">"All tools →"</a>
+            <a href="https://blog.monkeytactics.com/">"Guides"</a>
+            <a href="/about">"About"</a>
+            <a href="/contact">"Contact"</a>
+            <small>"Favorites and history stay on this device."</small>
+          </nav>
+        </dialog>
     }
 }
 
@@ -860,7 +1057,43 @@ mod tests {
             .map(|result| result.id.as_str())
             .collect::<Vec<_>>();
 
-        assert_eq!(ids, ["qr-code-generator", "qr-code-decoder"]);
+        assert_eq!(ids, ["qr-code-generator", "qr-code-decoder", "ocr-utility"]);
+    }
+
+    #[test]
+    fn palette_and_menu_cover_all_tools_and_preserve_user_order() {
+        let tree = tools_tree();
+        let groups = super::categories(&tree);
+        assert_eq!(groups.len(), 9);
+        let ids = groups
+            .iter()
+            .flat_map(|g| g.2.iter().map(|t| &t.id))
+            .collect::<std::collections::HashSet<_>>();
+        assert_eq!(ids.len(), crate::tools::searchable_tools(&tree).len());
+        let pins = vec!["ocr-utility".to_string(), "wordle-helper".to_string()];
+        let items = super::palette(
+            "",
+            &tree,
+            &[],
+            &pins,
+            &["wordle-helper".into(), "age-calculator".into()],
+        );
+        assert_eq!(items.len(), 3);
+        assert_eq!(items[0].id, pins[0]);
+        assert_eq!(items[2].kind, SearchResultKind::Recent);
+        assert_eq!(
+            super::palette("snipsecure", &tree, &[], &[], &[])[0].kind,
+            SearchResultKind::App
+        );
+    }
+
+    #[test]
+    fn directory_includes_shortcuts_and_typo_matches() {
+        let tree = tools_tree();
+        let qr = super::ranked_tools("qr", &tree, &[]);
+        assert!(qr.iter().any(|m| m.3.id == "batch-qr-generator"));
+        let typo = super::ranked_tools("mortgag", &tree, &[]);
+        assert!(typo.iter().any(|m| m.3.id == "loan-mortgage-calculator"));
     }
 
     #[test]

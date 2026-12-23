@@ -28,7 +28,9 @@
     button.title = "Enter Focus Mode";
     button.innerHTML = '<svg class="focus-mode-expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><svg class="focus-mode-collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg>';
     button.addEventListener("click", () => setFocusMode(target, !target.classList.contains("is-focus-mode")));
-    target.prepend(button);
+    const start = target.querySelector(":scope > [data-focus-start]");
+    if (start) start.before(button);
+    else target.prepend(button);
   });
 
   // Only opted-in tools start focused in an installed app window.

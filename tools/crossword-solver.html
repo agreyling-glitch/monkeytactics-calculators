@@ -6,7 +6,7 @@
   <title>Crossword Solver: Clues, Patterns &amp; WordNet | MonkeyTactics</title>
   <meta name="description" content="Solve crossword clues by meaning, WordNet, pattern, and length. Download the complete solver for offline searches with local definitions and no API calls.">
   <meta name="robots" content="index, follow">
-  <meta name="date" content="2026-09-04">
+  <meta name="date" content="2026-12-23">
   <link rel="canonical" href="https://monkeytactics.com/tools/crossword-solver">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Crossword Solver: Clues, Patterns &amp; WordNet">
@@ -43,7 +43,7 @@
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "description": "A private browser-based crossword solver that ranks single- and multi-word answers with WordNet meanings, synonyms, graph relationships, letter patterns, and length, then groups candidates by grid position for export or sharing.",
-        "dateModified": "2026-09-04",
+        "dateModified": "2026-12-23",
         "isAccessibleForFree": true,
         "browserRequirements": "Requires JavaScript and a modern web browser. Offline installation requires service worker and Cache Storage support.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -84,15 +84,15 @@
   </script>
   <link rel="stylesheet" href="../assets/css/shared/style.css?v=20260903-branded-scrollbars">
   <link rel="stylesheet" href="../assets/css/shared/premium-tool.css?v=20260807-2">
-  <link rel="stylesheet" href="../assets/css/tools/crossword-solver.css?v=20260905-gold-input-labels-36">
+  <link rel="stylesheet" href="../assets/css/tools/crossword-solver.css?v=20261223-crossword-1">
   <link rel="stylesheet" href="../assets/css/shared/focus-mode.css?v=20260829-2">
-  <link rel="stylesheet" href="../assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
-  <script src="../assets/js/shared/ads.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="crossword-solver"></script>
 </head>
-<body class="premium-tool-page crossword-page">
+<body id="top" class="premium-tool-page crossword-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -102,19 +102,21 @@
       </nav>
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Private clue and pattern search</p>
-          <h1 id="tool-heading">Crossword Clue Solver with WordNet &amp; Letter Patterns</h1>
-          <p class="premium-hero-copy">Find single- and multi-word crossword answers from clue meanings, WordNet relationships, crossing letters, and 867,000+ unique entries across Standard and Expanded dictionaries.</p>
-          <div class="premium-hero-pills" aria-label="Crossword solver features"><span>867,000+ dictionary entries</span><span>129,000+ clue records</span><span>WordNet graph matching</span><span>Optional offline mode</span></div>
+          <h1 id="tool-heading">Crossword <span>Solver</span></h1>
+          <p class="premium-hero-copy">Find single- and multi-word crossword answers using a clue, crossing letters or both.</p>
+          <div class="premium-hero-pills"><span>867,000+ entries</span><span>129,000+ clue records</span><span>Optional offline mode</span></div>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>Clue meaning meets crossing letters</span><strong>?P*</strong><small>Rank answers by relevance, pattern fit, length, and source quality.</small></div>
+        <div class="cross-art" aria-hidden="true">
+          <span><small>1</small>C</span><span>L</span><span class="cross-joint"><small>2</small>U</span><span>E</span><span>S</span>
+          <span>S</span><span>E</span><span><small>3</small>W</span><span>O</span><span>R</span><span>D</span><span class="cross-joint">S</span>
+        </div>
       </div>
     </section>
 
     <section class="tool-widget" aria-labelledby="solver-heading" data-focus-mode data-focus-mode-label="Crossword Solver">
       <form id="crossword-form" novalidate>
         <div class="solver-heading">
-          <div><div class="premium-section-kicker">01 / Find the answer</div><h2 id="solver-heading">Search Crossword Clues and Answer Patterns</h2><p>Enter a clue, known crossing letters, or both. Add the answer length and filters when you need a tighter result list.</p></div>
+          <div><div class="premium-section-kicker">WordNet &amp; letter patterns</div><h2 id="solver-heading">Find an answer</h2></div>
           <div class="crossword-dictionary-controls">
             <button class="dictionary-choice-trigger" id="dictionary-choice-trigger" type="button" aria-label="Choose dictionary. Current: Both (ENABLE + Wiktionary)" title="Dictionary selected: Both (ENABLE + Wiktionary)"><span class="dictionary-active-symbol" aria-hidden="true">⊕</span></button>
             <div class="crossword-offline-control">
@@ -128,11 +130,11 @@
           <div class="solver-panel">
             <div class="field clue-field">
               <label for="crossword-clue">Crossword clue</label>
-              <input id="crossword-clue" name="clue" type="search" autocomplete="off" maxlength="140" placeholder="e.g. Come into possession of" aria-describedby="form-message">
+              <input id="crossword-clue" name="clue" type="search" autocomplete="off" maxlength="140" placeholder="e.g. Large wading bird" aria-describedby="form-message">
             </div>
-            <div class="pattern-label-row"><label for="crossword-pattern">Answer pattern</label><span id="pattern-length-preview">Use ? for one blank</span></div>
+            <div class="pattern-label-row"><label for="crossword-pattern">Answer pattern</label><span id="pattern-length-preview"></span></div>
             <input class="pattern-input" id="crossword-pattern" name="pattern" type="search" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="C?A?E" aria-describedby="pattern-hint form-message">
-            <p class="pattern-hint" id="pattern-hint"><code>?</code> is one unknown letter. <code>*</code> is any number of letters. Dots, underscores, and hyphens also become <code>?</code>.</p>
+            <p class="pattern-hint" id="pattern-hint">Use <code>?</code> for one letter or <code>*</code> for any number. Dots, underscores and hyphens count as <code>?</code>.</p>
             <div class="sample-row" aria-label="Example searches">
               <button type="button" tabindex="-1" data-pattern="C?A?E" data-length="5">Try C?A?E</button>
               <button type="button" tabindex="-1" data-pattern="??ING" data-length="5">Try ??ING</button>
@@ -156,7 +158,12 @@
           </div>
 
           <section class="results-panel" id="results" aria-live="polite" aria-busy="false" aria-labelledby="results-heading">
-            <header><div><h2 id="results-heading">Your matches will appear here</h2><p id="results-summary">Known letters stay highlighted so you can scan answers quickly.</p></div><span class="result-legend"><i class="legend-cell"></i>known</span></header>
+            <header><div><h2 id="results-heading">Matching answers</h2><p id="results-summary">Known letters appear in gold. Select an answer for its definition.</p></div><span class="result-legend"><i class="legend-cell"></i>known</span></header>
+            <div class="cross-preview" id="cross-preview" aria-hidden="true">
+              <span id="cross-preview-label">Example pattern</span>
+              <div id="cross-tiles"></div>
+              <p id="cross-preview-caption">C?A?E could be CRANE or CHASE.</p>
+            </div>
             <ul class="word-results" id="word-results"></ul>
           </section>
         </div>
@@ -210,7 +217,7 @@
 
     <section class="content-grid" aria-label="Crossword solver guide">
       <article class="content-card">
-        <p class="premium-section-kicker">02 / Narrow the possibilities</p>
+        <p class="premium-section-kicker">Narrow the possibilities</p>
         <h2>How to Use the Crossword Solver</h2>
         <ol>
           <li><strong>Choose a dictionary:</strong> Standard searches 172,000+ focused ENABLE public-domain entries, Expanded searches 854,000+ Wiktionary-derived entries, and Both searches 867,000+ unique entries after duplicates are removed. Hover over or focus the selector to confirm the active choice.</li>
@@ -250,7 +257,7 @@
 
     <section class="content-grid" aria-label="How crossword clue search works">
       <article class="content-card">
-        <p class="premium-section-kicker">03 / Ranking</p>
+        <p class="premium-section-kicker">Ranking</p>
         <h2>How WordNet Crossword Clue Ranking Works</h2>
         <p>The browser compares meaningful clue words with indexed WordNet definitions, synonyms, and graph relationships such as broader, narrower, and similar concepts. Literal terms and exact phrases rank higher than related meanings. Known pattern letters, exact answer length, dictionary membership, and dataset quality then refine the order.</p>
         <p>Results are ranked possibilities, not probabilities. “Best match” means the strongest result in the current filtered set; always confirm it against the puzzle's crossings and clue style.</p>
@@ -405,14 +412,62 @@
     </div>
   </dialog>
 
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section>
-  <footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   <script src="../assets/js/tools/word-unscrambler/wasm-bridge.js?v=20261012-solvers-3" defer></script>
   <script src="../assets/js/vendor/qrcode-1.1.0.min.js" defer></script>
   <script src="../assets/js/tools/crossword-pick-list-store.js?v=20260901-grid-positions-1" defer></script>
   <script src="../assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
   <script src="../assets/js/shared/word-definitions.js?v=20261211-datamuse-proxy" defer></script>
   <script src="../assets/js/shared/related-guides.js?v=20260903-priority-1" defer></script>
-  <script src="../assets/js/tools/crossword-solver.js?v=20261211-datamuse-proxy" defer></script>
+  <script src="../assets/js/tools/crossword-solver.js?v=20261223-crossword-3" defer></script>
 </body>
 </html>

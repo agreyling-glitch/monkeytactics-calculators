@@ -359,7 +359,6 @@
   <style>
     .age-tool-page [data-focus-mode] .age-app-title { padding-right: 2.75rem; }
   </style>
-  <script src="/assets/js/shared/ads.js" defer></script>
   <meta name="author" content="MonkeyTactics" />
   <meta name="date" content="2026-07-22" />
 
@@ -395,15 +394,17 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/tool-refresh.css?v=20261223-1" media="screen">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="age-calculator"></script>
 </head>
 
-<body class="premium-tool-page age-tool-page">
+<body id="top" class="premium-tool-page age-tool-page">
   <main>
 
     <!-- HEADER -->
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <!-- HERO -->
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
@@ -416,12 +417,18 @@
       </nav>
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Your timeline, precisely measured</p>
-          <h1 id="tool-heading">Age Calculator</h1>
-          <p class="premium-hero-copy">Find your exact age, count down to birthdays and decade milestones, and forecast a retirement date. Leap-day birthdays are handled automatically and privately.</p>
+
+          <h1 id="tool-heading">Age <span>Calculator</span></h1>
+          <p class="premium-hero-copy">Find your exact age and count down to your next birthday, decade milestone or retirement date.</p>
           <div class="premium-hero-pills" aria-label="Age calculator features"><span>Exact years, months &amp; days</span><span>Birthday &amp; retirement milestones</span></div>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>More than a number</span><strong>Age <i>meets</i> perspective</strong><small>Count the days. See what comes next.</small></div>
+        <svg class="tool-art" viewBox="0 0 240 168" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="84" r="80" fill="#35dcc111"/>
+          <ellipse cx="120" cy="84" rx="119" ry="57" transform="rotate(-18 120 84)" stroke="#6ce8de55" stroke-dasharray="3 6"/>
+          <g transform="translate(27 42)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(215 130)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <rect x="56" y="94" width="128" height="51" fill="#ffcb68" rx="10"/><rect x="73" y="64" width="94" height="38" fill="#56ead4" rx="9"/><path d="M56 108Q66 92 80 107T108 107T136 107T164 107Q174 95 184 107V101Q184 89 172 89H68Q56 89 56 101Z" stroke="none" stroke-width="0" fill="#e1f3ff"/><path d="M46 147H194" stroke="#56ead4" stroke-width="7" fill="none"/><g transform="translate(90 40)"><rect x="0" y="0" width="9" height="25" fill="#e1f3ff" rx="2"/><path d="M4 -4Q-9 -8 5 -25Q17 -8 4 -4" stroke="none" stroke-width="0" fill="#ffcb68" class="art-flame"/></g><g transform="translate(116 40)"><rect x="0" y="0" width="9" height="25" fill="#e1f3ff" rx="2"/><path d="M4 -4Q-9 -8 5 -25Q17 -8 4 -4" stroke="none" stroke-width="0" fill="#ffcb68" class="art-flame"/></g><g transform="translate(142 40)"><rect x="0" y="0" width="9" height="25" fill="#e1f3ff" rx="2"/><path d="M4 -4Q-9 -8 5 -25Q17 -8 4 -4" stroke="none" stroke-width="0" fill="#ffcb68" class="art-flame"/></g>
+        </svg>
       </div>
     </section>
 
@@ -651,22 +658,56 @@
   </main>
 
   <!-- FOOTER -->
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
   <!-- CALCULATOR SCRIPT -->

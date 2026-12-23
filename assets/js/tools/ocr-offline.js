@@ -7,8 +7,8 @@ function setupOcrOffline(selectedLanguages, names, engine, models, decoderAssets
   const cacheName = "monkeytactics-ocr-v1";
   const scope = "/tools/ocr-utility";
   const assets = [
-    scope, ...decoderAssets, "/assets/js/vendor/heic-to-1.5.2.js", "/assets/js/shared/ads.js",
-    "/assets/images/trustpilot-review.svg", "/favicon.svg", "/favicon-32x32.png", "/favicon-16x16.png",
+    scope, ...decoderAssets, "/assets/js/vendor/heic-to-1.5.2.js",
+    "/favicon.svg", "/favicon-32x32.png", "/favicon-16x16.png",
     "/assets/js/vendor/pdfjs/pdf.min.mjs", "/assets/js/vendor/pdfjs/pdf.worker.min.mjs",
     ...Array.from(document.querySelectorAll('link[rel="stylesheet"][href^="/assets/css/"],script[data-ocr-offline]'),
       el => el.href || el.src),

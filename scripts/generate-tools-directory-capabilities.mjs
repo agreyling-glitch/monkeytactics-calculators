@@ -22,19 +22,21 @@ const escapeHtml = (value) => value
   .replaceAll('"', "&quot;");
 
 const original = await readFile(directoryPath, "utf8");
-let tileIndex = 0;
+const pending = new Map(leaves.map(tool => [tool.id, tool]));
 let applicationCount = 0;
 let generated = original.replace(/<a class="directory-tool"[^>]*>[\s\S]*?<\/a>/g, (tile) => {
   if (/^<a\b[^>]*\sdata-application\b/.test(tile)) {
     applicationCount++;
     return tile;
   }
-  const tool = leaves[tileIndex++];
-  if (!tool) throw new Error("The tools directory contains more tiles than the manifest.");
+  const id = tile.match(/data-tool-id="([^"]+)"/)?.[1];
+  const tool = pending.get(id);
+  if (!tool) throw new Error(`Unknown or duplicate directory tool: ${id}`);
+  pending.delete(id);
 
   const href = tile.match(/href="([^"]+)"/)?.[1];
   if (href !== tool.url) {
-    throw new Error(`Directory tile ${tileIndex} uses ${href}; expected ${tool.url} for ${tool.id}.`);
+    throw new Error(`Directory tile ${id} uses ${href}; expected ${tool.url}.`);
   }
   if (!Array.isArray(tool.capabilities) || tool.capabilities.length !== 3) {
     throw new Error(`${tool.id} must provide exactly three capabilities.`);
@@ -51,8 +53,8 @@ let generated = original.replace(/<a class="directory-tool"[^>]*>[\s\S]*?<\/a>/g
   return updated;
 });
 
-if (tileIndex !== leaves.length) {
-  throw new Error(`The manifest contains ${leaves.length} leaves but the directory contains ${tileIndex} tiles.`);
+if (pending.size) {
+  throw new Error(`Missing directory entries: ${[...pending.keys()].join(", ")}`);
 }
 
 generated = generated.replace(

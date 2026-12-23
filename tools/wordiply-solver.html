@@ -35,16 +35,26 @@
   <link rel="stylesheet" href="../assets/css/tools/wordiply-solver.css?v=20260831-hero-fit-4">
   <link rel="stylesheet" href="../assets/css/shared/dictionary-selector.css?v=20261012-solvers-5">
   <link rel="stylesheet" href="../assets/css/shared/focus-mode.css?v=20260829-2">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/tool-refresh.css?v=20261223-1" media="screen">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="wordiply-solver"></script>
 </head>
-<body class="premium-tool-page wordiply-page">
+<body id="top" class="premium-tool-page wordiply-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/tools/#word-games">Word Games</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Wordiply Solver</span></nav>
       <div class="premium-hero-grid">
-        <div><p class="premium-eyebrow">Make the little word go further</p><h1 id="tool-heading">Wordiply Solver: Find the Longest Words</h1><p class="premium-hero-copy">Enter today’s starter and find long words that contain it as one uninterrupted sequence, ranked longest first.</p><div class="premium-hero-pills"><span>Longest first</span><span>British &amp; US word lists</span><span>Private local search</span></div></div>
-        <div class="wordiply-demo" aria-hidden="true"><span>STARTER</span><strong><i>PLAY</i>WRIGHT</strong><small>Starter letters stay joined inside every result.</small></div>
+        <div><h1 id="tool-heading">Wordiply <span>Solver</span></h1>
+          <p class="premium-hero-copy">Find the longest words containing your starter letters in order, with no gaps.</p><div class="premium-hero-pills"><span>Longest first</span><span>British &amp; US word lists</span><span>Private local search</span></div></div>
+        <svg class="tool-art" viewBox="0 0 240 168" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="84" r="80" fill="#35dcc111"/>
+          <ellipse cx="120" cy="84" rx="119" ry="57" transform="rotate(-18 120 84)" stroke="#6ce8de55" stroke-dasharray="3 6"/>
+          <g transform="translate(27 42)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(215 130)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(26 27) rotate(-6 90 30)"><g transform="translate(0 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">P</text></g></g><g transform="translate(43 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">L</text></g></g><g transform="translate(86 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#ffcb68" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">A</text></g></g><g transform="translate(129 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#e1f3ff" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">Y</text></g></g></g><g transform="translate(43 88) rotate(-6 90 30)"><g transform="translate(0 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">T</text></g></g><g transform="translate(43 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">I</text></g></g><g transform="translate(86 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#ffcb68" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">M</text></g></g><g transform="translate(129 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#e1f3ff" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">E</text></g></g></g>
+        </svg>
       </div>
     </section>
 
@@ -124,10 +134,59 @@
     </section>
     <section class="related-tools"><h2>Related Word-Game Solvers</h2><div class="related-grid"><a href="/tools/crossword-solver" class="related-card"><strong>Crossword Solver</strong><span>Search by clue, pattern, and crossing letters.</span></a><a href="/tools/word-unscrambler" class="related-card"><strong>Word Unscrambler</strong><span>Build words from a fixed rack of letters.</span></a><a href="/tools/wordle-helper" class="related-card"><strong>Wordle Solver</strong><span>Narrow five-letter words from tile feedback.</span></a></div></section>
   </main>
-  <footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   <script src="../assets/js/tools/word-unscrambler/wasm-bridge.js?v=20261012-solvers-3" defer></script>
   <script src="../assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
   <script src="../assets/js/tools/wordiply-solver.js?v=20260904-expanded-default-4" defer></script>
-<script src="../assets/js/shared/dictionary-offline-controls.js?v=20261012-solvers-11" defer></script>
+<script src="../assets/js/shared/dictionary-offline-controls.js?v=20261223-wordiply-1" defer></script>
 </body>
 </html>

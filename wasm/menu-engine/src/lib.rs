@@ -53,6 +53,7 @@ pub fn init() {
     };
 
     mount_to(mount_element, || view! { <Header/> });
+    if let Ok(Some(fallback)) = document.query_selector("#mt-header .mt-fallback") { fallback.remove(); }
 }
 
 #[wasm_bindgen(start)]

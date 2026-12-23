@@ -83,7 +83,6 @@
       .hero--inner h1 { font-size: 1.5rem; }
     }
   </style>
-  <script src="/assets/js/shared/ads.js" defer></script>
   <meta name="author" content="MonkeyTactics" />
   <meta name="date" content="2026-12-21" />
 
@@ -126,32 +125,42 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/tool-refresh.css?v=20261223-1" media="screen">
 </head>
 
-<body>
+<body id="top" class="collection-page">
   <main>
 
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="hero hero--inner" aria-labelledby="productivity-heading">
-      <h1 id="productivity-heading">Free Productivity Tools</h1>
+      <div class="collection-copy">
+      <h1 id="productivity-heading">Productivity <span>Tools</span></h1>
       <p>Generate and analyze passwords, check for known breaches, turn scans and PDFs into editable text, and count words and characters.</p>
       <div class="hero-actions">
-        <a href="/tools/password-generator" class="btn-primary">🔑 Try Password Generator</a>
+        <a href="/tools/password-generator" class="btn-primary">Try Password Generator</a>
         <a href="/tools/" class="btn-ghost">Browse all tools</a>
       </div>
+      </div>
+      <svg class="tool-art" viewBox="0 0 240 168" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="84" r="80" fill="#35dcc111"/>
+          <ellipse cx="120" cy="84" rx="119" ry="57" transform="rotate(-18 120 84)" stroke="#6ce8de55" stroke-dasharray="3 6"/>
+          <g transform="translate(27 42)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(215 130)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="rotate(-6 120 80)"><rect x="48" y="25" width="146" height="128" fill="#35688d" rx="15"/><rect x="48" y="20" width="146" height="128" fill="#e1f3ff" rx="15"/><rect x="90" y="12" width="65" height="25" fill="#56ead4" rx="8"/><g transform="translate(71 48)"><rect x="0" y="0" width="22" height="22" fill="#112b47" rx="5"/><path d="M5 10l5 6 12-15" stroke="#56ead4" stroke-width="4" fill="none" class="art-trace"/><rect x="34" y="7" width="65" height="7" fill="#73a6d4" rx="3"/></g><g transform="translate(71 80)"><rect x="0" y="0" width="22" height="22" fill="#112b47" rx="5"/><path d="M5 10l5 6 12-15" stroke="#56ead4" stroke-width="4" fill="none" class="art-trace"/><rect x="34" y="7" width="57" height="7" fill="#73a6d4" rx="3"/></g><g transform="translate(71 112)"><rect x="0" y="0" width="22" height="22" fill="#112b47" rx="5"/><path d="M5 10l5 6 12-15" stroke="#56ead4" stroke-width="4" fill="none" class="art-trace"/><rect x="34" y="7" width="49" height="7" fill="#73a6d4" rx="3"/></g></g><g class="art-float"><path d="M168 126l6-21 45-62 15 11-46 63Z" stroke="none" stroke-width="0" fill="#ffcb68"/><path d="M168 126l6-21 14 12Z" stroke="none" stroke-width="0" fill="#112b47"/></g>
+        </svg>
     </section>
 
-    <div class="ad-container" aria-label="Advertisement"><!-- AdSense: Top Display Ad --></div>
 
     <!-- TOOLS -->
     <section aria-labelledby="productivity-tools-heading">
-      <h2 id="productivity-tools-heading" style="margin-bottom:0.75rem;">⚡ Productivity Tools <span style="font-size:0.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0.15rem 0.55rem;font-weight:600;margin-left:0.5rem;">3 tools</span></h2>
+      <h2 id="productivity-tools-heading" style="margin-bottom:0.75rem;">Productivity Tools <span style="font-size:0.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0.15rem 0.55rem;font-weight:600;margin-left:0.5rem;">3 tools</span></h2>
       <div class="tools-grid">
 
         <a href="/tools/password-generator" class="tool-card">
-          <span class="card-icon" aria-hidden="true">🔑</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M12 9a5 5 0 1 1-5-5 5 5 0 0 1 5 5"/><path stroke="#ffcd72" d="M11 12l9 9m-3-3 3-3m-6 0 2-2"/></svg></span>
           <strong>Password Generator</strong>
           <div>Generate individual passwords up to 2,048 characters or batches of up to 100, inspect strength analytics, and privately check known breach exposure.</div>
           <div class="card-tags">
@@ -163,7 +172,7 @@
         </a>
 
         <a href="/tools/word-character-counter" class="tool-card">
-          <span class="card-icon" aria-hidden="true">📝</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16M4 10h11M4 15h8M4 20h6"/><path stroke="#ffcd72" d="M15 20l1-4 5-5 1 2-5 6Z"/></svg></span>
           <strong>Word &amp; Character Counter</strong>
           <div>Count multilingual text, estimate reading and speaking time, inspect readability, keywords, phrases, and document structure, and recover drafts with optional browser autosave.</div>
           <div class="card-tags">
@@ -175,7 +184,7 @@
         </a>
 
         <a href="/tools/ocr-utility" class="tool-card">
-          <span class="card-icon" aria-hidden="true">📄</span>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><path stroke="#ffcd72" d="M8 8h8m-4 0v8m-2 0h4"/></svg></span>
           <strong>Image &amp; PDF OCR Utility</strong>
           <div>Read images and PDFs in 44 languages. Review text beside the scan, save a searchable PDF or export tables and receipts as CSV.</div>
           <div class="card-tags">
@@ -307,17 +316,55 @@
 
   </main>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
 </body>

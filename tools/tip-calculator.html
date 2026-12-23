@@ -528,7 +528,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-5">
-  <script src="/assets/js/shared/ads.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/tools/tip-calculator.css?v=20261221-1">
   <meta name="author" content="MonkeyTactics" />
   <meta name="date" content="2026-07-22" />
 
@@ -564,15 +564,16 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="tip-calculator"></script>
 </head>
 
-<body class="premium-tool-page tip-tool-page">
+<body id="top" class="premium-tool-page tip-tool-page">
   <main>
 
     <!-- HEADER -->
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <!-- HERO -->
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
@@ -585,29 +586,28 @@
       </nav>
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Private, local bill planning</p>
-          <h1 id="tool-heading">Tip Calculator &amp; Bill Splitter</h1>
-          <p class="premium-hero-copy">Calculate tips using local customs, account for sales tax, split the bill across any group, and round the final amount—all instantly in your browser.</p>
-          <div class="premium-hero-pills" aria-label="Tip calculator features"><span>Tax-aware tipping</span><span>Flexible group splits</span></div>
+          <p class="premium-eyebrow">Tax-aware tipping</p>
+          <h1 id="tool-heading">Tip Calculator <span>&amp; Bill Splitter</span></h1>
+          <p class="premium-hero-copy">Choose a tip and see what everyone owes. Adjust for sales tax, check local tipping customs, or round each share up or down.</p>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>See the full check</span><strong>Tip <i>meets</i> total</strong><small>Choose the percentage. Know every person’s share.</small></div>
+        <img class="tip-art" src="/assets/images/tip-receipt.svg?v=20261221-1" width="300" height="200" alt="">
       </div>
     </section>
 
     <!-- CALCULATOR WIDGET -->
     <section class="tip-calculator-section" aria-labelledby="calc-heading">
       <div class="tool-widget">
-        <div class="premium-app-title tip-app-title"><div class="premium-section-kicker">01 / Calculate</div><h2 id="calc-heading">Enter bill details</h2><p>Set the bill, tax, tip, and party size to see a complete breakdown instantly.</p></div>
-
         <div class="calc-layout">
 
           <!-- ── LEFT: INPUTS ── -->
           <div class="inputs-col">
+            <div class="premium-section-kicker">01 / Calculate</div>
+            <h2 id="calc-heading">Bill details</h2>
 
             <!-- Bill Amount -->
             <div class="input-group">
               <label for="billAmount">
-                Bill Amount (including tax)
+                Bill amount (including tax)
                 <span class="live-val" id="billAmountVal">$50.00</span>
               </label>
               <input type="range" id="billAmountSlider"
@@ -616,13 +616,12 @@
               <input type="number" id="billAmount"
                      min="0" max="999999" step="0.01" value="50"
                      aria-label="Bill amount in dollars" />
-              <p class="input-hint">The amount on the check before adding your tip.</p>
             </div>
 
             <!-- Split between -->
             <div class="input-group">
               <label for="splitCount">
-                Split Between
+                Split between
                 <span class="live-val" id="splitCountVal">1 person</span>
               </label>
               <input type="range" id="splitCountSlider"
@@ -631,13 +630,12 @@
               <input type="number" id="splitCount"
                      min="1" max="999" step="1" value="1"
                      aria-label="Number of people sharing the bill" />
-              <p class="input-hint">Number of people sharing the bill.</p>
             </div>
 
             <!-- Tip Percentage -->
             <div class="input-group">
               <label for="tipPct">
-                Tip Percentage
+                Tip percentage
                 <span class="live-val" id="tipPctVal">18%</span>
               </label>
               <ul class="tip-presets" role="group" aria-label="Quick tip percentages">
@@ -689,7 +687,7 @@
             </div>
 
             <details class="advanced-options">
-              <summary>Advanced Options</summary>
+              <summary>Tax &amp; rounding options</summary>
               <div class="advanced-options-content">
                 <!-- Tax-aware tipping -->
                 <div class="input-group tax-panel">
@@ -762,6 +760,10 @@
 
           <!-- ── RIGHT: RESULTS ── -->
           <div class="results-col" id="resultsCol">
+            <div>
+              <div class="premium-section-kicker">02 / Breakdown</div>
+              <h2>Your receipt</h2>
+            </div>
 
             <!-- Empty state -->
             <div class="results-empty" id="resultsEmpty">
@@ -774,20 +776,20 @@
             <div id="resultsCards" style="display:none;flex-direction:column;gap:0.85rem;">
 
               <div class="result-card primary">
-                <div class="result-label">Total Per Person</div>
+                <div class="result-label">Total per person</div>
                 <div class="result-value" id="resPerPerson">—</div>
                 <div class="result-sub" id="resPerPersonSub">including tip</div>
               </div>
 
               <div class="result-card">
-                <div class="result-label">Total Bill (with tip)</div>
+                <div class="result-label">Total with tip</div>
                 <div class="result-value" id="resTotal">—</div>
                 <div class="result-sub" id="resTotalSub">bill + tip</div>
               </div>
 
               <div class="result-card">
-                <div class="result-label">Tip Amount</div>
-                <div class="result-value" id="resTip" style="color:#f87171;">—</div>
+                <div class="result-label">Tip amount</div>
+                <div class="result-value" id="resTip">—</div>
                 <div class="result-sub" id="resTipSub">—% of the bill</div>
               </div>
 
@@ -807,10 +809,11 @@
 
             <div class="share-line" id="shareLine">
               <button class="copy-link-btn" id="copyLinkBtn" type="button">
-                🔗 Copy bookmarkable link
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 6 6l3-3M16 13l3-3a4 4 0 0 0-6-6l-3 3"/></svg>
+                Copy bookmarkable link
               </button>
               <span class="copy-confirm" id="copyConfirm" role="status" aria-live="polite">
-                ✅ Link copied!
+                Link copied!
               </span>
             </div>
 
@@ -943,22 +946,56 @@
   </main>
 
   <!-- FOOTER -->
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
   <!-- CALCULATOR SCRIPT -->
@@ -1092,22 +1129,20 @@
   }
   tipPresets.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      tipPresets.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
       applyPct(parseFloat(btn.dataset.pct));
+      clearPresetIfCustom();
     });
   });
   // Clear active chip when the user sets a custom value
   function clearPresetIfCustom() {
     const v = Math.round(parseFloat(tipPctInput.value));
-    const matched = Array.prototype.some.call(tipPresets, function (b) {
-      return parseInt(b.dataset.pct, 10) === v;
-    });
     tipPresets.forEach(function (b) {
-      b.classList.toggle('active', parseInt(b.dataset.pct, 10) === v);
+      const selected = parseInt(b.dataset.pct, 10) === v;
+      b.classList.toggle('active', selected);
+      b.setAttribute('aria-pressed', String(selected));
     });
-    void matched;
   }
+  clearPresetIfCustom();
   tipPctInput.addEventListener('input', clearPresetIfCustom);
   tipPctSlider.addEventListener('input', clearPresetIfCustom);
   billAmountInput.addEventListener('input', updateTaxPreview);
@@ -1284,6 +1319,10 @@
 
   /* ── Main calculate function ── */
   function runCalculation() {
+    for (const slider of [billAmountSlider, splitCountSlider, tipPctSlider, taxRateSlider]) {
+      const fraction = (slider.valueAsNumber - slider.min) / (slider.max - slider.min);
+      slider.style.setProperty('--fill', (fraction * 100) + '%');
+    }
     calcError.style.display    = 'none';
     resultsEmpty.style.display = 'none';
 

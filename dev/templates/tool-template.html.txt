@@ -283,7 +283,6 @@
     }
 
   </style>
-  <script src="/assets/js/shared/ads.js" defer></script>
   <meta name="robots" content="noindex, nofollow" />
 </head>
 
@@ -305,9 +304,6 @@
       <p>[One or two sentences describing what the tool does and who benefits from it.]</p>
     </section>
 
-    <div class="ad-container" aria-label="Advertisement">
-      <!-- AdSense: Top Display Ad -->
-    </div>
 
     <section aria-labelledby="calc-heading">
       <div class="tool-widget">
@@ -448,9 +444,6 @@
       </div>
     </section>
 
-    <div class="ad-container" aria-label="Advertisement" style="margin-top:2rem;">
-      <!-- AdSense: Bottom Display Ad -->
-    </div>
 
   </main>
 

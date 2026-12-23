@@ -62,7 +62,6 @@
 .qr-related-tools .related-card:hover { background: #1c3022; }
 .qr-page-details a:focus-visible, .qr-page-details summary:focus-visible { outline: 2px solid #a3e6b1; outline-offset: 5px; }
 .qr-export-guide a:focus-visible { outline-color: #224b2f; }
-.qr-tool-page .review-collector { background: #15251a; border-color: #304233; }
 @media(max-width:800px) {
  .qr-section-heading, .qr-export-guide, .qr-workflow-section, .qr-tool-page .qr-faq { grid-template-columns: 1fr; gap: 1.5rem; }
  .qr-process { grid-template-columns: repeat(2,minmax(0,1fr)); }

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#bce9ef"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".5">
+      <stop stop-color="#208c95"/><stop offset=".5" stop-color="#64e9da"/><stop offset="1" stop-color="#1694a0"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#00ffe0" stop-opacity="0"/><stop offset="1" stop-color="#00ffe0" stop-opacity=".6"/>
+    </linearGradient>
+    <path id="star" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11" fill="#ffce64"/>
+    <g id="finder" fill="#0e2a44">
+      <rect width="34" height="34" rx="3"/>
+      <path fill="white" d="M6 6h22v22H6z"/>
+      <path d="M11 11h12v12H11z"/>
+    </g>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        #beam { animation: scan 2.4s ease-in-out 2 alternate; }
+        @keyframes scan { from { transform: translateY(-34px) } to { transform: translateY(40px) } }
+      }
+    </style>
+  </defs>
+  <ellipse cx="150" cy="100" rx="139" ry="63" transform="rotate(-15 150 100)" stroke="#5eead4" stroke-opacity=".45" stroke-dasharray="3 6"/>
+  <circle cx="150" cy="100" r="95" stroke="#64d7f1" stroke-opacity=".22"/>
+  <g transform="rotate(-9 136 100)">
+    <rect x="68" y="34" width="136" height="136" rx="15" fill="url(#edge)"/>
+    <rect x="68" y="28" width="136" height="136" rx="15" fill="url(#paper)"/>
+    <g transform="translate(82 42)">
+      <use href="#finder"/><use href="#finder" x="74"/><use href="#finder" y="74"/>
+      <path fill="#0e2a44" d="M40 0h12v6H40zM58 0h10v18H56v-6h2zM40 12h9v12h12v6H49v6h-9zM0 40h18v6H6v6H0zM24 40h12v12H24zM42 42h12v-6h14v12H54v12H42zM74 40h6v12h-6zM86 40h22v6H98v12H86zM0 58h12v10H0zM18 52h6v8h12v8H18zM42 66h18V54h8v12h12v6H66v12H54v-6H42zM86 64h22v12H86zM40 84h8v12h12v12H40zM66 90h8v18h-8zM80 80h16v8h12v20H96V96H80z"/>
+    </g>
+    <path d="M57 44V26q0-8 8-8h18m106 0h18q8 0 8 8v18M57 148v18q0 8 8 8h18m106 0h18q8 0 8-8v-18" stroke="#ffcc68" stroke-width="5" stroke-linecap="round"/>
+    <g id="beam">
+      <path fill="url(#light)" d="M68 66h136v30H68z"/>
+      <path d="M55 96h162" stroke="#13dccc" stroke-width="7" stroke-linecap="round"/>
+      <path d="M55 96h162" stroke="#c7fff9" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(164 117) rotate(10)">
+    <rect y="4" width="100" height="50" rx="8" fill="#a66b22"/>
+    <rect width="100" height="50" rx="8" fill="#ffce69" stroke="#ffe9a3"/>
+    <path stroke="#182b43" stroke-width="3" d="M11 10v30m10-30v30m6-30v30m16-30v30m8-30v30m11-30v30m5-30v30m16-30v30m6-30v30"/>
+    <path stroke="#182b43" stroke-width="6" d="M16 10v30m19-30v30m22-30v30m18-30v30"/>
+  </g>
+  <use href="#star" x="39" y="56"/><use href="#star" x="250" y="89"/>
+  <circle cx="44" cy="154" r="4" fill="#5eead4"/><circle cx="233" cy="36" r="3" fill="#5eead4"/>
+</svg>

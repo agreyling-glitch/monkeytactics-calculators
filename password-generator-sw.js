@@ -1,16 +1,22 @@
-const CACHE = "mt-password-generator-v3";
+const CACHE = "mt-password-generator-v8";
 const PAGE = "/tools/password-generator";
 const STATIC = [
+  "/assets/wasm/menu/menu.js?v=20261223-menu-2",
+  "/assets/wasm/menu/menu.css?v=20261223-menu-2",
+  "/assets/wasm/menu/menu_bg.wasm?v=20261223-menu-2",
+  "/assets/wasm/menu/tools-manifest.json?v=20260915-anagram-architect",
   "/password-generator.webmanifest",
+  "/favicon.svg",
+  "/assets/css/shared/site-footer.css?v=20261223-1",
   "/web-app-manifest-192x192.png",
   "/web-app-manifest-512x512.png",
   "/assets/css/shared/style.css?v=20260903-branded-scrollbars",
   "/assets/css/shared/premium-tool.css?v=20260807-3",
   "/assets/css/shared/focus-mode.css?v=20260829-2",
-  "/assets/css/shared/trustpilot-review-collector.css?v=20260731-2",
   "/assets/css/tools/password-generator.css?v=20261221-3",
   "/assets/js/tools/password-generator/presentation.js?v=20261221-3",
   "/assets/images/password-vault.svg",
+  "/assets/js/shared/recent-tool.js?v=20261223-1",
   "/assets/js/shared/focus-mode.js?v=20260829-2",
   "/assets/js/tools/password-generator/install.js?v=20261221-1",
   "/assets/js/tools/password-generator/password-generator.js?v=20261221-1",

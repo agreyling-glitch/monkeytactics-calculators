@@ -1,37 +1,27 @@
 # MonkeyTactics WASM navigation
 
-This client-side Leptos component owns the complete MonkeyTactics site header.
-It renders the brand, global tool-and-guide search, a four-group hierarchical
-menu, and a hamburger-triggered slide-in drawer at every screen size. Pressing
-`/` focuses the header search. Search results support wrapping Up/Down arrow
-navigation and Enter activation. `Escape` closes search results, dropdowns, and
-the drawer.
+The Leptos header serves every public HTML page, including the QR examples.
+The native dialog shows three columns above 819px and a drawer at smaller
+widths. Use Ctrl+K or Command+K to open the command palette. The slash key
+focuses the search field. Arrow keys select results and Enter follows a link.
+Escape dismisses suggestions, then the menu.
 
-The hierarchy is loaded at runtime from
-`/assets/wasm/menu/tools-manifest.json`:
+The Rust component loads the shared tools manifest and maps its six directory
+groups to the eight homepage categories plus Batch & Automation. Each entry
+appears once in the menu. Utilities contains four entries because the homepage
+Utilities directory also links to tools in Word Games and QR Tools. The five
+standalone applications are defined in APPS in src/menu.rs. The search uses
+prefix matching, TF-IDF cosine similarity and typo tolerance.
 
-- Generators
-- Calculators
-- Text & Data
-- Batch & Automation
+The homepage and header share up to 12 favorites and six recent tool IDs
+through localStorage. Drag a favorite or focus its grip and press an arrow key,
+Home or End to reorder. The mt-refresh event synchronizes changes in the same
+window. The storage event handles other tabs.
 
-Calculators contains a third hierarchy level with Finance, Health, Time & Date,
-and Construction subsections. Counts are computed recursively from leaf tools,
-and global search traverses the same nested tree. Changing labels, URLs, groups,
-or hierarchy only requires deploying the manifest; WASM does not need rebuilding.
-Leaf entries also provide descriptions and intent-oriented keywords. Search combines
-exact and prefix matching, TF-IDF cosine similarity, and typo tolerance to rank
-queries by purpose instead of requiring the visible tool name.
-
-Visitors can favorite up to 12 tools from the drawer. Favorite IDs are stored
-locally in a versioned `localStorage` record, shown in manifest order above the
-main hierarchy, and receive a small search-ranking bonus. No account or network
-write is involved.
-
-The header, search panel, and drawer use progressive glass styling with subtle
-disclosure, search-result, favorite, and control animations. Opaque fallbacks
-preserve contrast without backdrop-filter support, and reduced-motion settings
-disable nonessential movement.
+The build bundles interactions.js and art.svg into menu.js. Update the releases
+table in interactions.js to show a New or Updated label for lifetimeDays after
+the supplied UTC date. The native dialog provides background isolation, and
+the animation styles respect reduced motion.
 
 Each manifest leaf also owns exactly three concise `capabilities`. Run
 `npm run build:tools-directory` after editing the catalog to regenerate the
@@ -45,9 +35,9 @@ The blog generates this compact endpoint during every Hugo build; publishing a
 new tagged article is enough to add it to the menu after the endpoint's
 five-minute cache expires.
 
-When the menu runs on `127.0.0.1` or `localhost`, it loads
+When the menu runs on `127.0.0.1`, it loads
 `http://localhost:1313/menu-search.json` instead. This allows a Wrangler site at
-`http://127.0.0.1:8788/` to search articles served by the local Hugo server.
+`http://127.0.0.1:8787/` to search articles served by the local Hugo server.
 
 The component mounts only when the current hostname passes the exact allowlist
 in `src/domain.rs`. Every failure path returns silently.
@@ -77,29 +67,15 @@ on any development-server port without changing `verify_domain`.
 
 ## Page integration
 
-Replace the complete legacy site header with:
+Copy the #mt-header navigation fallback and the versioned module script from
+the root index.html. Leave the links in place until the Rust component mounts.
+An unavailable module, unsupported host or failed WebAssembly download leaves
+the HTML links in place. Use 127.0.0.1 for local testing. The domain allowlist
+excludes localhost.
 
-```html
-<div id="mt-header"></div>
-<script type="module" src="/assets/wasm/menu/menu.js"></script>
-```
-
-Do not retain the old header or its Finance, Health, Utilities, Productivity,
-and Construction navigation links. The Rust initializer also removes legacy
-`header.site-header`, direct page headers, and `.tool-categories` as a defensive
-fallback before mounting.
-
-The relevant page and template locations are:
-
-- all top-level pages: `/*.html`
-- the tool directory page: `/tools/index.html`
-- every tool and category page: `/tools/*.html`
-- the development template: `/dev/templates/tool-template.html`
-- the retired unit-converter snapshot: `/dev/archive/unit-converter-previous.html.txt`
-
-There is currently no `/templates/tools.html`; apply the same integration there
-if that template is introduced. Breadcrumbs, page content, tool-directory
-filters, and metadata remain page-owned and are not header navigation.
+Change the menu version in the public HTML pages, offline asset lists and
+tests/wasm-menu-integration.test.cjs together. The loader applies its own query
+string to menu.css and menu_bg.wasm.
 
 ## Hosting and deployment
 

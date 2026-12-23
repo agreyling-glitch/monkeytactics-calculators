@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".9" y2="1">
+      <stop stop-color="#49e7ce"/><stop offset="1" stop-color="#0b827f"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".5" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b4e2ee"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#e89020"/><stop offset=".36" stop-color="#ffdc74"/><stop offset="1" stop-color="#efa122"/>
+    </linearGradient>
+    <path id="star" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+  </defs>
+  <ellipse cx="152" cy="102" rx="137" ry="65" transform="rotate(-15 152 102)" stroke="#5eead4" stroke-opacity=".42" stroke-dasharray="3 6"/>
+  <circle cx="150" cy="100" r="94" stroke="#64d7f1" stroke-opacity=".22"/>
+  <g transform="rotate(-10 146 100)">
+    <rect x="79" y="26" width="132" height="161" rx="14" fill="#043849"/>
+    <rect x="79" y="19" width="132" height="161" rx="14" fill="url(#cover)" stroke="#73f8e2"/>
+    <rect x="91" y="33" width="110" height="140" rx="8" fill="#629fb2"/>
+    <rect x="91" y="28" width="110" height="140" rx="8" fill="url(#paper)"/>
+    <path d="M104 92h76m-76 14h54m-54 14h68m-68 14h42" stroke="#5997ac" stroke-linecap="round" stroke-width="5"/>
+    <text x="104" y="75" font-family="Georgia,serif" font-size="46" font-weight="bold" fill="#143854">Aa</text>
+    <path d="M74 45h23m-23 21h23M74 87h23m-23 21h23m-23 21h23m-23 21h23" stroke="#123952" stroke-width="7" stroke-linecap="round"/>
+    <path d="M74 43h22M74 64h22M74 85h22m-22 21h22m-22 21h22m-22 21h22" stroke="#a1d2e4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(240 32) rotate(33)">
+    <path d="M-12 18h24v114L0 158l-12-26Z" fill="url(#gold)" stroke="#b5711f"/>
+    <path d="M-12 130l6-4 6 4 6-4 6 4-12 28Z" fill="#ffe6ba"/>
+    <path d="M-5 147H5l-5 11Z" fill="#163452"/>
+    <path d="M-12 19V8Q-12 0-4 0h8q8 0 8 8v11" fill="#ff8169"/>
+    <path d="M-12 17h24v12h-24Z" fill="#c9e6f1"/>
+    <path d="M-12 26h24" stroke="#7597a8" stroke-width="3"/>
+  </g>
+  <use href="#star" x="52" y="45" fill="#ffcd60"/><use href="#star" x="251" y="124" fill="#5eead4"/>
+  <circle cx="42" cy="149" r="4" fill="#5eead4"/><circle cx="272" cy="66" r="3" fill="#ffd874"/>
+</svg>

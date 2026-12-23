@@ -92,7 +92,7 @@
   const offlineModeMessage = byId("offline-mode-message");
   const relatedGuides = byId("crossword-related-guides");
   const DICTIONARY_BITS = { enable: 1, expanded: 2, both: 3 };
-  const OFFLINE_VERSION = "20261211-datamuse-proxy";
+  const OFFLINE_VERSION = "20261223-crossword-3";
   const OFFLINE_CACHE_PREFIX = "monkeytactics-crossword-offline-";
   const OFFLINE_STORAGE_KEY = "monkeytactics.crossword-solver.offline-cache";
   const DEBUG_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
@@ -230,24 +230,23 @@
     "/crossword-offline-sw.js",
     "/assets/css/shared/style.css?v=20260903-branded-scrollbars",
     "/assets/css/shared/premium-tool.css?v=20260807-2",
-    "/assets/css/tools/crossword-solver.css?v=20260905-gold-input-labels-36",
+    "/assets/css/tools/crossword-solver.css?v=20261223-crossword-1",
     "/assets/css/shared/focus-mode.css?v=20260829-2",
-    "/assets/css/shared/trustpilot-review-collector.css?v=20260731-2",
-    "/assets/js/shared/ads.js",
-    "/assets/wasm/menu/menu.js?v=20261124-applications-v3",
-    "/assets/wasm/menu/menu.css?v=20261124-applications-v3",
-    "/assets/wasm/menu/menu_bg.wasm?v=20261124-applications-v3",
+    "/assets/css/shared/site-footer.css?v=20261223-1",
+    "/assets/wasm/menu/menu.js?v=20261223-menu-2",
+    "/assets/wasm/menu/menu.css?v=20261223-menu-2",
+    "/assets/wasm/menu/menu_bg.wasm?v=20261223-menu-2",
     "/assets/wasm/menu/tools-manifest.json?v=20260915-anagram-architect",
     "/assets/js/tools/word-unscrambler/wasm-bridge.js?v=20261012-solvers-3",
     "/assets/wasm/word-unscrambler/word_unscrambler_engine.js?v=20261012-solvers-3",
     "/assets/wasm/word-unscrambler/word_unscrambler_engine_bg.wasm?v=20261012-solvers-3",
     "/assets/js/vendor/qrcode-1.1.0.min.js",
     "/assets/js/tools/crossword-pick-list-store.js?v=20260901-grid-positions-1",
+    "/assets/js/shared/recent-tool.js?v=20261223-1",
     "/assets/js/shared/focus-mode.js?v=20260829-2",
     "/assets/js/shared/word-definitions.js?v=20261211-datamuse-proxy",
     "/assets/js/shared/related-guides.js?v=20260903-priority-1",
-    "/assets/js/tools/crossword-solver.js?v=20261211-datamuse-proxy",
-    "/assets/images/trustpilot-review.svg",
+    "/assets/js/tools/crossword-solver.js?v=20261223-crossword-3",
     MANIFEST_URL,
     CLUE_MANIFEST_URL
   ];
@@ -1358,10 +1357,7 @@
     excludeInput.value = "";
     dictionaryInputs.forEach((input) => { input.checked = input.value === selectedDictionary; });
     renderDictionaryChoice();
-    const patternLength = fixedPatternLength(restoredPattern);
-    byId("pattern-length-preview").textContent = patternLength
-      ? `${patternLength}-letter pattern`
-      : restoredPattern ? "Flexible-length pattern" : "Use ? for one blank";
+    updatePatternPreview();
     updateActiveFilterCount();
   }
 
@@ -1857,11 +1853,14 @@
     const mustInclude = includeInput.value.trim().toLowerCase();
     const excludeLetters = excludeInput.value.trim().toLowerCase();
     patternInput.value = pattern.toUpperCase();
+    updatePatternPreview();
     poolInput.value = pool.toUpperCase();
     clueInput.value = clue;
     const error = validate(clue, pattern, pool, wordLength, [startsWith, endsWith, mustInclude, excludeLetters]);
     if (error) { showMessage(error); (clue ? patternInput : clueInput).focus(); return; }
     showMessage("");
+    byId("cross-preview").hidden = true;
+    resultList.scrollTop = 0;
     setBusy(true);
     try {
       const dictionary = [...dictionaryInputs].find((input) => input.checked)?.value || "both";
@@ -1898,11 +1897,14 @@
     cancelDictionaryHover();
     form.reset();
     patternInput.value = "";
+    if (manifest) setBusy(false);
+    byId("cross-preview").hidden = false;
+    updatePatternPreview();
     poolInput.value = "";
     resultList.replaceChildren();
     resultList.classList.remove("clue-results");
-    resultsHeading.textContent = "Your matches will appear here";
-    resultsSummary.textContent = "Known letters stay highlighted so you can scan answers quickly.";
+    resultsHeading.textContent = "Matching answers";
+    resultsSummary.textContent = "Known letters appear in gold. Select an answer for its definition.";
     resultsRegion.classList.remove("has-results");
     showMessage("");
     updateActiveFilterCount();
@@ -1918,11 +1920,24 @@
   }));
   [lengthInput, sortInput, poolInput, startsInput, endsInput, includeInput, excludeInput]
     .forEach((control) => control.addEventListener("input", updateActiveFilterCount));
-  patternInput.addEventListener("input", () => {
-    const normalized = normalizePattern(patternInput.value);
-    const length = fixedPatternLength(normalized);
-    byId("pattern-length-preview").textContent = length ? `${length}-letter pattern` : normalized ? "Flexible-length pattern" : "Use ? for one blank";
-  });
+  function updatePatternPreview() {
+    const pattern = normalizePattern(patternInput.value).toUpperCase();
+    const length = fixedPatternLength(pattern);
+    byId("pattern-length-preview").textContent = length ? `${length}-letter pattern` : pattern ? "Flexible length" : "";
+    if (byId("cross-preview").hidden) return;
+    byId("cross-preview-label").textContent = pattern ? "Your pattern" : "Example pattern";
+    byId("cross-tiles").replaceChildren(...Array.from(pattern || "C?A?E", (letter) => {
+      const tile = document.createElement("span");
+      tile.className = /[A-Z]/.test(letter) ? "fixed" : "blank";
+      tile.textContent = letter;
+      return tile;
+    }));
+    byId("cross-preview-caption").textContent = !pattern ? "C?A?E could be CRANE or CHASE."
+      : pattern.includes("*") ? "A star can match zero or more letters."
+      : pattern.includes("?") ? "Each question mark fills one square." : "All letters are fixed.";
+  }
+  updatePatternPreview();
+  patternInput.addEventListener("input", updatePatternPreview);
   clearButton.addEventListener("click", clearSearch);
   resetFiltersButton.addEventListener("click", resetFilters);
   dictionaryPickButton.addEventListener("click", toggleCurrentPick);

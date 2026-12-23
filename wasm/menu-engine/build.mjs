@@ -1,4 +1,4 @@
-import { appendFile, copyFile, mkdir, rm } from "node:fs/promises";
+import { readFile, appendFile, copyFile, mkdir, rm } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,13 +39,17 @@ if (typeof document !== "undefined" && !document.getElementById("mt-header-style
   stylesheet.href = menuAssetUrl("menu.css").href;
   document.head.appendChild(stylesheet);
 }
-__wbg_init({ module_or_path: menuAssetUrl("menu_bg.wasm") }).catch((error) => {
+__wbg_init({ module_or_path: menuAssetUrl("menu_bg.wasm") }).then(enhanceMenu).catch((error) => {
   console.error("Failed to initialize the MonkeyTactics navigation.", error);
 });
 `,
   "utf8",
 );
 
+// Bundle the fixed vector artwork and browser interactions into the versioned loader.
+const artwork = await readFile(join(projectDir, "art.svg"), "utf8");
+const interactions = await readFile(join(projectDir, "interactions.js"), "utf8");
+await appendFile(join(distDir, "menu.js"), "\nconst menuArtwork = " + JSON.stringify(artwork) + ";\n" + interactions);
 await mkdir(browserDir, { recursive: true });
 await copyFile(join(distDir, "menu.js"), join(browserDir, "menu.js"));
 await copyFile(join(distDir, "menu_bg.wasm"), join(browserDir, "menu_bg.wasm"));

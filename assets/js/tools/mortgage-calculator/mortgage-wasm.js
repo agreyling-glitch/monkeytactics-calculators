@@ -3,7 +3,7 @@ import init, { calculate_multi_scenario, calculate_scenario, verify_domain } fro
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const moneyExact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const colors = ["#4ade80", "#fb923c", "#60a5fa", "#c084fc", "#facc15"];
+const colors = ["#5eead4", "#fb923c", "#60a5fa", "#c084fc", "#facc15"];
 const state = { currentInput: null, currentResult: null, baselineResult: null, saved: [], selectedSavedIndex: null, comparisonInputs: [], comparisonResults: [], summaryScenarioName: null, reportScenarioName: null, compositionScenarioName: null, amortScenarioName: null, printCompositionScenarioName: null, page: 1, pageSize: 15 };
 
 const elements = {
@@ -448,8 +448,15 @@ function svgShell(width, height, content, label) {
   return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
 }
 
+const narrowCharts = window.matchMedia("(max-width: 620px)");
+narrowCharts.addEventListener("change", () => {
+  if (state.currentResult && !document.body.classList.contains("print-report")) {
+    renderCharts(state.comparisonResults);
+  }
+});
+
 function renderBalanceChart(results) {
-  const width = 900, height = 260, left = 62, right = 18, top = 15, bottom = 34;
+  const width = narrowCharts.matches ? 318 : 900, height = 260, left = 62, right = 18, top = 15, bottom = 34;
   const plotW = width - left - right, plotH = height - top - bottom;
   const yearsFor = (result, period) => period / (result.paymentFrequency === "biweekly" ? 26 : 12);
   const maxYears = Math.max(...results.map((r) => yearsFor(r, r.amortizationSchedule.length)));
@@ -468,7 +475,28 @@ function renderBalanceChart(results) {
     const x = left + plotW * i / 4;
     content += `<text class="chart-axis" x="${x}" y="${height - 10}" text-anchor="middle">${Math.round(maxYears * i / 4)}y</text>`;
   }
+  content += `<path id="balanceCursor" d="M0 ${top}v${plotH}" stroke="#ffcd72" stroke-width="2" stroke-dasharray="5 4"/>`;
   elements.balanceChart.innerHTML = svgShell(width, height, content, "Remaining mortgage balance decreases over time");
+  const slider = $("balanceYear");
+  slider.max = String(Math.ceil(maxYears));
+  const updateBalances = () => {
+    const year = slider.valueAsNumber;
+    const label = year === 1 ? "1 year" : `${year} years`;
+    $("balanceYearLabel").textContent = label;
+    slider.setAttribute("aria-valuetext", label);
+    const x = left + Math.min(1, year / maxYears) * plotW;
+    $("balanceCursor").setAttribute("transform", `translate(${x} 0)`);
+    $("balanceAmounts").replaceChildren(...results.map((result, index) => {
+      const period = year * (result.paymentFrequency === "biweekly" ? 26 : 12);
+      const balance = period === 0 ? result.totalPrincipalPaid : result.amortizationSchedule[period - 1]?.remainingBalance ?? 0;
+      const entry = document.createElement("span");
+      entry.style.borderColor = colors[index];
+      entry.textContent = `${result.name} · ${moneyExact.format(balance)}`;
+      return entry;
+    }));
+  };
+  slider.oninput = updateBalances;
+  updateBalances();
   elements.balanceLegend.innerHTML = results.map((result, i) => `<span><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="${colors[i]}"/></svg>${result.name}</span>`).join("");
   const first = results[0];
   const yearTen = annualize(first)[9];
@@ -527,7 +555,7 @@ function syncAmortizationScenario(results) {
 }
 
 function renderHorizontalChart(target, results, valueOf, formatter, label) {
-  const width = 900, rowH = 46, left = 190, right = 130;
+  const width = narrowCharts.matches ? 340 : 560, rowH = 46, left = narrowCharts.matches ? 94 : 121, right = 96;
   const height = Math.max(150, results.length * rowH + 34);
   const top = (height - results.length * rowH) / 2;
   const plotW = width - left - right;

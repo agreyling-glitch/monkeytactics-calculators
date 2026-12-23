@@ -11,312 +11,189 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Third-Party Notices | MonkeyTactics</title>
   <meta name="description"
-        content="Source, license, attribution, and trademark notices for third-party data used by MonkeyTactics.">
+        content="Source, license, attribution, and trademark notices for third-party software, services and data used by MonkeyTactics.">
   <meta name="robots" content="noindex, follow">
   <meta name="author" content="MonkeyTactics">
-  <meta name="date" content="2026-12-21">
+  <meta name="date" content="2026-12-23">
   <link rel="canonical" href="https://monkeytactics.com/third-party-notices">
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars">
 
-  <style>
-    .hero--inner {
-      padding: 1.75rem 2rem;
-    }
-
-    .hero--inner h1 {
-      font-size: 1.9rem;
-    }
-
-    .notice-body {
-      max-width: 740px;
-    }
-
-    .last-updated {
-      display: inline-block;
-      margin-bottom: 1.25rem;
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .notice-section {
-      margin-top: 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .notice-section:first-of-type {
-      margin-top: 1rem;
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .notice-section h2 {
-      margin: 0 0 0.75rem;
-      font-size: 1.2rem;
-    }
-
-    .notice-section h3 {
-      margin: 1.5rem 0 0.6rem;
-      font-size: 1rem;
-    }
-
-    .notice-section p,
-    .notice-section li {
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .notice-section ul {
-      padding-left: 1.4rem;
-    }
-
-    .notice-section a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .license-text {
-      overflow-x: auto;
-      margin: 1rem 0 0;
-      padding: 1rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--card-bg);
-      color: var(--muted);
-      font: 0.8rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
-      white-space: pre-wrap;
-    }
-
-    .notice-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 2.5rem;
-    }
-
-    @media (max-width: 600px) {
-      .hero--inner {
-        padding: 1.25rem;
-      }
-
-      .hero--inner h1 {
-        font-size: 1.5rem;
-      }
-
-      .notice-actions {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/shared/policy.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
 </head>
 
-<body>
+<body id="top" class="policy-page sticky-footer-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
-    <section class="hero hero--inner" aria-labelledby="notices-heading">
-      <h1 id="notices-heading">Third-Party Notices</h1>
-      <p>Source, licensing, attribution, and trademark information for third-party
-         data used by MonkeyTactics.</p>
-    </section>
-
-    <div class="notice-body">
-      <span class="last-updated">Last updated: December 21, 2026</span>
-
-      <section class="notice-section" aria-labelledby="overview-heading">
-        <h2 id="overview-heading">Overview</h2>
-        <p>MonkeyTactics application source code is licensed separately under the
-           repository's MIT License. The Standard dictionary used by the word tools
-           is a transformed copy of the ENABLE word list described below.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="enable-heading">
-        <h2 id="enable-heading">ENABLE</h2>
-        <ul>
-          <li>Full name: Enhanced North American Benchmark LExicon</li>
-          <li>Authors and compilers include Alan Beale and M. Cooper</li>
-          <li>License status: Public Domain</li>
-          <li>Source:
-            <a href="https://www.norvig.com/ngrams/enable1.txt" rel="external">
-              enable1.txt
-            </a>
-          </li>
-        </ul>
-        <p>The ENABLE master word list was formally released into the public domain
-           for anyone to use, modify, and distribute.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="wiktionary-heading">
-        <h2 id="wiktionary-heading">Wiktionary Expanded dictionary</h2>
-        <ul>
-          <li>Source: <a href="https://en.wiktionary.org/" rel="external">English Wiktionary</a></li>
-          <li>Processed word list: <code>@kitschpatrol/dict-en-wiktionary</code> version <code>1.5.0</code></li>
-          <li>Processor: <a href="https://github.com/kitschpatrol/dict-en-wiktionary" rel="external">dict-en-wiktionary</a></li>
-          <li>Wiktionary data licenses: CC BY-SA 4.0 and GFDL</li>
-          <li>Processor license: MIT, Copyright © 2024–2026 Eric Mika</li>
-        </ul>
-        <p>The Expanded dictionary is a normalized, lowercase ASCII subset of the May 2026 Wiktionary-derived word list. It is available to the word solvers and Anagram Architect. Wiktionary contributors are credited collectively; the source page history provides individual attribution.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="wordnet-heading">
-        <h2 id="wordnet-heading">Princeton WordNet 3.0</h2>
-        <ul>
-          <li>Purpose: Browser-local Crossword Solver definitions and lexical metadata used by Anagram Architect's language ranking</li>
-          <li>Version: <code>3.0</code></li>
-          <li>Source: <a href="https://wordnetcode.princeton.edu/3.0/" rel="external">Princeton WordNet 3.0</a></li>
-          <li><a href="/licenses/wordnet-3.0.txt">View the complete WordNet 3.0 license</a></li>
-        </ul>
-        <p>The generated records retain source provenance. Crossword and anagram processing, searching, and ranking run locally in the visitor's browser.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="datamuse-heading">
-        <h2 id="datamuse-heading">Datamuse API</h2>
-        <ul>
-          <li>Purpose: On-demand definitions in the Crossword Solver</li>
-          <li>Provider: Datamuse</li>
-          <li>Service: <a href="https://www.datamuse.com/api/" rel="external">Datamuse API</a></li>
-          <li>Definition sources identified by Datamuse: Wiktionary and WordNet 3.0</li>
-        </ul>
-        <p>When a user chooses to look up a matching crossword word, MonkeyTactics requests
-           definition metadata for that word from the Datamuse API. Datamuse asks publicly
-           available applications using its API to acknowledge the service. Definitions are
-           supplied on demand and may be incomplete, unavailable, or drawn from third-party
-           lexical sources subject to their respective terms.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="javascript-heading">
-        <h2 id="javascript-heading">JavaScript libraries</h2>
-        <p>The QR Code Generator and QR Code Decoder use the following open-source
-           JavaScript libraries.</p>
-
-        <h3>rqrr 0.10.1</h3>
-        <ul>
-          <li>Purpose: Primary QR detection and decoding in the Rust/WebAssembly decoder</li>
-          <li>License: (MIT OR Apache-2.0) AND ISC</li>
-          <li>Source: <a href="https://github.com/WanzenBug/rqrr" rel="external">github.com/WanzenBug/rqrr</a></li>
-          <li><a href="/licenses/apache-2.0.txt">View the complete Apache License 2.0</a></li>
-          <li><a href="/licenses/rqrr-MIT-ISC.txt">View the rqrr MIT and ISC notices</a></li>
-        </ul>
-
-        <h3>zxing-wasm 2.2.2 and ZXing-C++</h3>
-        <ul>
-          <li>Purpose: Local QR and barcode decoding for the QR Code Decoder and OCR Utility</li>
-          <li>Distribution: Self-hosted JavaScript and WebAssembly reader assets</li>
-          <li>Licenses: zxing-wasm is MIT; ZXing-C++ is Apache License 2.0</li>
-          <li>Sources: <a href="https://github.com/Sec-ant/zxing-wasm" rel="external">zxing-wasm</a> and <a href="https://github.com/zxing-cpp/zxing-cpp" rel="external">ZXing-C++</a></li>
-          <li><a href="/licenses/apache-2.0.txt">View the complete Apache License 2.0</a></li>
-          <li><a href="/licenses/zxing-wasm-MIT.txt">View the zxing-wasm MIT notice</a></li>
-        </ul>
-
-        <h3>heic-to 1.5.2</h3>
-        <ul>
-          <li>Purpose: Browser-local HEIC/HEIF conversion for the QR Code Decoder and OCR Utility</li>
-          <li>License: GNU Lesser General Public License 3.0 or later</li>
-          <li>Distribution: Self-hosted JavaScript bundle</li>
-          <li>Source: <a href="https://github.com/hoppergee/heic-to" rel="external">github.com/hoppergee/heic-to</a></li>
-          <li><a href="/licenses/heic-to-LGPL-3.0.txt">View the complete LGPL notice</a></li>
-        </ul>
-
-        <h3>UTIF.js 3.1.0 and pako 2.1.0</h3>
-        <ul>
-          <li>The OCR Utility uses these self-hosted libraries to decode TIFF scans in your browser.</li>
-          <li><a href="/assets/js/vendor/utif-3.1.0/LICENSE">UTIF.js MIT notice</a></li>
-          <li><a href="/assets/js/vendor/pako-2.1.0/LICENSE">pako MIT notice</a></li>
-        </ul>
-
-        <h3>Tesseract.js 7.0.0</h3>
-        <ul>
-          <li>Purpose: Client-side optical character recognition in the OCR Utility</li>
-          <li>License: Apache License 2.0</li>
-          <li>Distribution: Self-hosted OCR engine, worker and language models for 44 languages, including an optional <a href="https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz">full-precision English model</a></li>
-          <li>Source:
-            <a href="https://github.com/naptha/tesseract.js" rel="external">
-              github.com/naptha/tesseract.js
-            </a>
-          </li>
-          <li>
-            <a href="/licenses/apache-2.0.txt">View the complete Apache License 2.0</a>
-          </li>
-        </ul>
-
-        <h3>PDF.js 5.7.284</h3>
-        <ul>
-          <li>Purpose: Local PDF text extraction and page rendering for the OCR Utility</li>
-          <li>License: Apache License 2.0</li>
-          <li>Distribution: Self-hosted JavaScript module and worker</li>
-          <li>Source: <a href="https://github.com/mozilla/pdf.js" rel="external">github.com/mozilla/pdf.js</a></li>
-          <li><a href="/licenses/apache-2.0.txt">View the complete Apache License 2.0</a></li>
-        </ul>
-
-        <h3>node-qrcode 1.1.0</h3>
-        <ul>
-          <li>Purpose: Client-side QR code generation</li>
-          <li>Copyright © 2012 Ryan Day</li>
-          <li>License: MIT</li>
-          <li>Distribution: Loaded from jsDelivr by both QR tools</li>
-          <li>Source:
-            <a href="https://github.com/soldair/node-qrcode" rel="external">
-              github.com/soldair/node-qrcode
-            </a>
-          </li>
-          <li>
-            <a href="/licenses/node-qrcode-MIT.txt">View the complete MIT notice</a>
-          </li>
-        </ul>
-        <p>node-qrcode credits “QRCode for JavaScript” by Kazuhiko Arase, which is
-           also MIT licensed.</p>
-
-        <h3>Libraries bundled by node-qrcode</h3>
-        <ul>
-          <li>
-            <strong>dijkstrajs</strong> (declared dependency range
-            <code>^1.0.1</code>) — Copyright © 2008 Wyatt Baldwin,
-            <a href="/licenses/dijkstrajs-MIT.txt">MIT notice</a>
-          </li>
-          <li>
-            <strong>isarray</strong> (declared dependency range
-            <code>^2.0.1</code>) — Copyright © 2013 Julian Gruber,
-            <a href="/licenses/isarray-MIT.txt">MIT notice</a>
-          </li>
-        </ul>
-
-        <p>“QR Code” is a registered trademark of DENSO WAVE INCORPORATED.</p>
-      </section>
-
-      <section class="notice-section" aria-labelledby="usage-heading">
-        <h2 id="usage-heading">Word-list and trademark notice</h2>
-        <p>The merged list is provided for word-finding and word-game reference. It may
-           contain uncommon, historical, regional, offensive, or
-           general-dictionary-absent terms. Inclusion does not guarantee acceptance by
-           any particular dictionary, edition, region, tournament, or ruleset.</p>
-        <p>MonkeyTactics is not affiliated with or endorsed by Hasbro, Mattel, Collins,
-           or Merriam-Webster. SCRABBLE and related marks belong to their respective owners.</p>
-      </section>
-
-      <div class="notice-actions">
-        <a href="/tools/word-unscrambler" class="btn-primary">Back to Word Unscrambler</a>
-        <a href="/" class="btn-ghost">Back to Home</a>
+    <header class="policy-hero" aria-labelledby="notices-heading">
+      <div>
+        <p class="policy-date">Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+        <h1 id="notices-heading">Third-Party <span>Notices</span></h1>
+        <p>Meet the people and projects behind our dictionaries, QR tools and document reader. Find their source files, credits and licenses here.</p>
       </div>
+      <svg class="policy-art" viewBox="0 0 240 180" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="cover" x2=".3" y2="1">
+            <stop stop-color="#97fff0"/><stop offset="1" stop-color="#16aea3"/>
+          </linearGradient>
+          <linearGradient id="pages" x2=".5" y2="1">
+            <stop stop-color="#fff"/><stop offset="1" stop-color="#a5d4dc"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="90" r="82" fill="#54ffe3" opacity=".07"/>
+        <ellipse cx="120" cy="90" rx="114" ry="58" transform="rotate(-24 120 90)" stroke="#5eead4" stroke-opacity=".5" stroke-dasharray="4 6"/>
+        <path d="M40 32v16m-8-8h16m145 84v20m-10-10h20" stroke="#ffcd72" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="194" cy="29" r="4" fill="#5eead4"/>
+        <g stroke="#102f46" stroke-width="4" stroke-linejoin="round">
+          <path d="M40 106l67-33 91 29v20l-67 36-91-32Q31 116 40 106" fill="#ffcd72"/>
+          <path d="M132 139l62-33v13l-62 33q-7-6 0-13" fill="url(#pages)" stroke-width="2"/>
+          <path d="M55 78l73-30 79 29v20l-76 36-76-31q-11-12 0-24" fill="#407399"/>
+          <path d="M130 115l73-34v13l-73 33q-5-6 0-12" fill="url(#pages)" stroke-width="2"/>
+          <path d="M39 56l71-35 82 28v23l-70 35-83-29q-9-11 0-22" fill="url(#cover)"/>
+          <path d="M39 56l82 29 71-36" stroke-width="3"/>
+          <path d="M124 88l64-33v14l-64 32q-7-6 0-13" fill="url(#pages)" stroke-width="2"/>
+          <path d="M150 80v31l8-10 9 2V71" fill="#ffcd72" stroke-width="2"/>
+        </g>
+        <path d="M97 41l39 14m-53-7 26 10" stroke="#166267" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </header>
+
+    <div class="policy-layout">
+      <nav aria-label="On this page" class="policy-nav">
+        <strong>On this page</strong>
+        <a href="#overview-heading">Licenses</a>
+        <a href="#enable-heading">Word lists</a>
+        <a href="#wordnet-heading">Definitions &amp; ranking</a>
+        <a href="#javascript-heading">QR tools</a>
+        <a href="#ocr-heading">Documents &amp; images</a>
+        <a href="#services-heading">Online services</a>
+        <a href="#usage-heading">Trademarks</a>
+      </nav>
+      <article class="policy-body" aria-labelledby="notices-heading">
+        <section aria-labelledby="overview-heading">
+          <h2 id="overview-heading">How licensing works</h2>
+          <p>MonkeyTactics publishes its own application code under the <a href="/licenses/monkeytactics-MIT.txt">MIT License</a>. The libraries, dictionaries and data we use have their own terms.</p>
+          <aside class="policy-tip"><strong>Reusing a resource?</strong> Follow the license for that specific resource and keep the required credits and notices with your copy.</aside>
+        </section>
+
+        <section aria-labelledby="enable-heading">
+          <h2 id="enable-heading">Word lists</h2>
+          <h3>Standard dictionary · ENABLE</h3>
+          <p>Our Standard dictionary is a transformed copy of the <a href="https://www.norvig.com/ngrams/enable1.txt">Enhanced North American Benchmark LExicon</a>. Alan Beale and M. Cooper are among its compilers. The master list was released into the public domain for use, modification and distribution.</p>
+          <h3 id="wiktionary-heading">Expanded dictionary · Wiktionary</h3>
+          <p>Our word solvers and Anagram Architect use a subset of the May 2026 <a href="https://en.wiktionary.org/">English Wiktionary</a> list, normalized to lowercase ASCII. Each entry’s history credits its contributors. The data licenses are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and the <a href="https://www.gnu.org/licenses/fdl.html">GNU Free Documentation License</a>.</p>
+          <p>We used <a href="https://github.com/kitschpatrol/dict-en-wiktionary">@kitschpatrol/dict-en-wiktionary</a> 1.5.0, an MIT-licensed processor © 2024–2026 Eric Mika.</p>
+        </section>
+
+        <section aria-labelledby="wordnet-heading">
+          <h2 id="wordnet-heading">Definitions and ranking</h2>
+          <h3>Princeton WordNet 3.0</h3>
+          <p>The Crossword Solver uses <a href="https://wordnetcode.princeton.edu/3.0/">WordNet</a> definitions in your browser. Anagram Architect uses its lexical data to rank results. Both retain source information.</p>
+          <p>WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. <a href="/licenses/wordnet-3.0.txt">Read the WordNet license and disclaimer</a>.</p>
+          <h3>Word and phrase frequencies</h3>
+          <p>Anagram Architect ranks suggestions using Peter Norvig’s <a href="https://norvig.com/ngrams/">word and word-pair counts</a>, derived from the Google Web Trillion Word Corpus. We also count three-word sequences in his <a href="https://norvig.com/big.txt">big.txt collection</a>.</p>
+          <h3 id="datamuse-heading">Datamuse API</h3>
+          <p>If a local definition is missing and Offline Mode is off, selecting a word can request a definition from the <a href="https://www.datamuse.com/api/">Datamuse API</a>. Datamuse draws on sources including Wiktionary and WordNet 3.0. Coverage varies by word.</p>
+        </section>
+
+        <section aria-labelledby="javascript-heading">
+          <h2 id="javascript-heading">QR generation and decoding</h2>
+          <h3>QR Code Generator</h3>
+          <p>The generator uses <a href="https://www.nayuki.io/page/qr-code-generator-library">Project Nayuki’s qrcodegen</a> 1.8.0 in WebAssembly (<a href="/licenses/qrcodegen-MIT.txt">MIT notice</a>). Its interface uses React, React DOM and Scheduler by Meta Platforms, Inc. and affiliates (<a href="/licenses/react-MIT.txt">MIT notice</a>).</p>
+          <h3>QR Code Decoder</h3>
+          <p><a href="https://github.com/WanzenBug/rqrr">rqrr</a> 0.10.1 handles primary detection and decoding in Rust and WebAssembly. Its license combines <a href="/licenses/rqrr-MIT-ISC.txt">ISC and MIT notices</a> with the option to use <a href="/licenses/apache-2.0.txt">Apache 2.0</a> in place of MIT.</p>
+          <p>The decoder and OCR Utility also use our locally hosted <a href="https://github.com/Sec-ant/zxing-wasm">zxing-wasm</a> 2.2.2 (<a href="/licenses/zxing-wasm-MIT.txt">MIT notice</a>) and <a href="https://github.com/zxing-cpp/zxing-cpp">ZXing-C++</a> (<a href="/licenses/apache-2.0.txt">Apache 2.0</a>) to read codes.</p>
+          <p>Exporting scan history as a ZIP can load JSZip 3.10.1 from jsDelivr. See the <a href="https://cdn.jsdelivr.net/npm/jszip@3.10.1/LICENSE.markdown">JSZip license options (MIT or GPLv3)</a>.</p>
+          <h3>QR sharing and previews</h3>
+          <p>The Crossword Solver and QR Code Decoder use a self-hosted copy of <a href="https://github.com/soldair/node-qrcode">node-qrcode</a> 1.1.0, © 2012 Ryan Day (<a href="/licenses/node-qrcode-MIT.txt">MIT notice</a>). It credits Kazuhiko Arase’s MIT-licensed “QRCode for JavaScript” and bundles two libraries.</p>
+          <ul>
+            <li><a href="/licenses/dijkstrajs-MIT.txt">dijkstrajs · MIT</a> — © 2008 Wyatt Baldwin</li>
+            <li><a href="/licenses/isarray-MIT.txt">isarray · MIT</a> — © 2013 Julian Gruber</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="ocr-heading">
+          <h2 id="ocr-heading">Documents and images</h2>
+          <h3>Text recognition</h3>
+          <p>The OCR Utility runs <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> 7.0.0 and its worker in your browser. We host the engine, models for 44 languages and an optional <a href="https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz">full-precision English model</a>. The engine and models use the <a href="/licenses/apache-2.0.txt">Apache 2.0 license</a>.</p>
+          <p>Additional credits appear in the <a href="/assets/ocr/tesseract.js@7.0.0/tesseract.min.js.LICENSE.txt">browser bundle notices</a> and <a href="/assets/ocr/tesseract.js@7.0.0/worker.min.js.LICENSE.txt">worker notices</a>.</p>
+          <h3>PDF and image formats</h3>
+          <ul>
+            <li><a href="https://github.com/mozilla/pdf.js">PDF.js</a> 5.7.284 extracts text and renders PDF pages locally (<a href="/licenses/apache-2.0.txt">Apache 2.0</a>).</li>
+            <li><a href="https://github.com/hoppergee/heic-to">heic-to</a> 1.5.2 converts HEIC and HEIF images in the OCR Utility and QR Code Decoder (<a href="/licenses/heic-to-LGPL-3.0.txt">LGPL 3.0 or later</a>).</li>
+            <li><a href="/assets/js/vendor/utif-3.1.0/LICENSE">UTIF.js 3.1.0</a> and <a href="/assets/js/vendor/pako-2.1.0/LICENSE">pako 2.1.0</a> decode TIFF scans in the OCR Utility. Both use the MIT License.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="services-heading">
+          <h2 id="services-heading">Online services</h2>
+          <p>The Password Generator uses <a href="https://haveibeenpwned.com/Passwords">Pwned Passwords</a> for optional breach checks. The QR Code Decoder opens <a href="https://www.virustotal.com/">VirusTotal</a> when you choose Check Link.</p>
+          <p>Cloudflare delivers the site and Formspree handles contact messages. Our <a href="/privacy#services-heading">Privacy Policy</a> explains what information these services receive.</p>
+        </section>
+
+        <section aria-labelledby="usage-heading">
+          <h2 id="usage-heading">Word lists and trademarks</h2>
+          <p>Our lists can include uncommon, historical, regional or offensive words. A match here does not guarantee acceptance in a particular dictionary, game or tournament.</p>
+          <p>MonkeyTactics is independent of Hasbro, Mattel, Collins and Merriam-Webster. None of these organizations endorses our tools. SCRABBLE and related marks belong to their respective owners.</p>
+          <p>“QR Code” is a registered trademark of DENSO WAVE INCORPORATED.</p>
+          <p>See a missing credit or an outdated license? Send us the project name and a link to the source.</p>
+          <a class="policy-contact" href="/contact">Report a correction <span aria-hidden="true">→</span></a>
+        </section>
+      </article>
     </div>
   </main>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices" aria-current="page">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

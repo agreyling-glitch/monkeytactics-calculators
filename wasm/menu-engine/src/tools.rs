@@ -15,6 +15,7 @@ pub struct ToolItem {
     pub children: Vec<ToolItem>,
 }
 
+#[cfg(test)]
 impl ToolItem {
     pub fn leaf_count(&self) -> usize {
         if self.children.is_empty() {
@@ -53,9 +54,9 @@ mod tests {
     }
 
     #[test]
-    fn manifest_has_five_populated_groups() {
+    fn manifest_has_six_populated_groups() {
         let tree = manifest();
-        assert_eq!(tree.len(), 5);
+        assert_eq!(tree.len(), 6);
         assert!(tree.iter().all(|group| !group.children.is_empty()));
     }
 

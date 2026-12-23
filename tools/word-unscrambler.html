@@ -256,22 +256,23 @@
   <link rel="stylesheet" href="../assets/css/tools/word-unscrambler.css?v=20261012-solvers-5">
   <link rel="stylesheet" href="../assets/css/tools/word-unscrambler-comparison.css?v=20261012-solvers-7">
   <link rel="stylesheet" href="../assets/css/tools/word-unscrambler-play.css?v=20261012-solvers-7">
-  <link rel="stylesheet" href="../assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
   <link rel="stylesheet" href="../assets/css/shared/premium-tool.css?v=20260903-word-heading-align-3">
   <link rel="stylesheet" href="../assets/css/shared/dictionary-selector.css?v=20261012-solvers-5">
   <link rel="stylesheet" href="../assets/css/shared/focus-mode.css?v=20260829-2">
   <link rel="stylesheet" href="../assets/css/tools/word-unscrambler-architect-palette.css?v=20261012-solvers-1">
-  <script src="../assets/js/shared/ads.js" defer></script>
   <!-- TrustBox script -->
   <!-- End TrustBox script -->
   <link rel="stylesheet" href="/assets/css/shared/word-solver-pwa.css?v=20261013-3">
   <script src="/assets/js/shared/word-solver-pwa.js?v=20261013-1" defer></script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <link rel="stylesheet" href="/assets/css/shared/tool-refresh.css?v=20261223-1" media="screen">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="word-unscrambler"></script>
 </head>
 
-<body class="premium-tool-page word-tool-page word-unscrambler-page">
+<body id="top" class="premium-tool-page word-tool-page word-unscrambler-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -283,13 +284,19 @@
       </nav>
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Private, local word-game analysis</p>
-          <h1 id="tool-heading">Word Unscrambler &amp; Scrabble Word Finder</h1>
-          <p class="premium-hero-copy">Turn rack letters into playable Scrabble words with tile scores, wildcards, hooks, and 867,000+ unique entries across Standard and Expanded dictionaries. Install the complete word finder for offline use.</p>
+
+          <h1 id="tool-heading">Word <span>Unscrambler</span></h1>
+          <p class="premium-hero-copy">Find playable Scrabble words with scores, wildcards and hooks across 867,000+ unique dictionary entries.</p>
           <div class="solver-app-install"><button type="button" id="solver-install" hidden><img src="/assets/images/pwa/word-unscrambler-192.png" width="40" height="40" alt=""><span>Install Unscrambler</span></button><p id="solver-install-status" role="status">Install from your browser’s app menu. For offline searches, enable Offline Mode in the solver.</p></div>
           <div class="premium-hero-pills" aria-label="Word finder features"><span>ENABLE &amp; EXPANDED</span><span>Local WordNet definitions</span><span>Optional offline mode</span></div>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>Find the advantage</span><strong>Rack <i>meets</i> board</strong><small>Filter the possibilities. Surface the strongest play.</small></div>
+        <svg class="tool-art" viewBox="0 0 240 168" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="84" r="80" fill="#35dcc111"/>
+          <ellipse cx="120" cy="84" rx="119" ry="57" transform="rotate(-18 120 84)" stroke="#6ce8de55" stroke-dasharray="3 6"/>
+          <g transform="translate(27 42)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(215 130)"><path class="art-twinkle" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11" stroke="none" stroke-width="0" fill="#ffcb68"/></g>
+          <g transform="translate(14 53) rotate(-6 100 30)"><g transform="translate(0 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">W</text></g></g><g transform="translate(43 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#56ead4" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">O</text></g></g><g transform="translate(86 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#ffcb68" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">R</text></g></g><g transform="translate(129 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#e1f3ff" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">D</text></g></g><g transform="translate(172 0)"><g class="art-tile"><rect x="0" y="4" width="39" height="46" fill="#35688d" rx="6"/><rect x="0" y="0" width="39" height="46" fill="#e1f3ff" rx="6"/><text x="19" y="31" text-anchor="middle" fill="#112b47" font-size="25">S</text></g></g><rect x="-6" y="54" width="222" height="9" fill="#ffcb68" rx="4"/></g>
+        </svg>
       </div>
     </section>
 
@@ -1382,25 +1389,56 @@
 
   </main>
 
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro">
-      <h2>Was this tool helpful?</h2>
-      <p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p>
-    </div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
   <div class="history-modal-backdrop" id="history-modal-backdrop" hidden>
@@ -1443,7 +1481,7 @@
   <script src="../assets/js/shared/related-guides.js?v=20260903-priority-1" defer></script>
   <script src="../assets/js/tools/word-unscrambler/pick-comparison.js?v=20261012-solvers-7" defer></script>
   <script src="../assets/js/tools/word-unscrambler/play-refill.js?v=20261012-solvers-9" defer></script>
-  <script src="../assets/js/tools/word-unscrambler/word-unscrambler.js?v=20261013-pwa-3" defer></script>
+  <script src="../assets/js/tools/word-unscrambler/word-unscrambler.js?v=20261223-rack-1" defer></script>
 <script src="../assets/js/shared/dictionary-offline-controls.js?v=20261012-solvers-11" defer></script>
 </body>
 </html>

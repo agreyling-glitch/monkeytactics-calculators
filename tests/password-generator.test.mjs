@@ -120,7 +120,12 @@ test("site directories and privacy disclosures describe password checks and QR l
   const directory = fs.readFileSync(path.join(siteRoot, "tools", "index.html"), "utf8");
   const decoder = fs.readFileSync(path.join(siteRoot, "tools", "qr-code-decoder.html"), "utf8");
 
-  assert.match(privacy, /Last updated: December 16, 2026/);
+  assert.match(privacy, /Last updated: December 23, 2026/);
+  assert.match(privacy, /We do not serve ads/);
+  assert.doesNotMatch(privacy, /AdSense|Google may serve ads/i);
+  for (const disclosure of ["VirusTotal", "Formspree", "Cloudflare Web Analytics", "jsDelivr", "Datamuse", "scan history", "browser history"]) {
+    assert.ok(privacy.includes(disclosure), disclosure);
+  }
   assert.match(privacy, /Only the first five characters[\s\S]*Pwned Passwords range API/);
   assert.match(privacy, /IndexedDB cache for up to 24 hours/);
   assert.match(privacy, /QR images[\s\S]*decoded locally and are not uploaded/);
@@ -301,7 +306,7 @@ test("password TXT and print output omit unnecessary content", () => {
   const html = fs.readFileSync(path.join(siteRoot, "tools", "password-generator.html"), "utf8");
 
   assert.match(html, /`\$\{'-'\.repeat\(numberWidth\)\}  \$\{'-'\.repeat\('Password'\.length\)\}`/);
-  assert.match(html, /body\.print-passwords \.review-collector/);
+  assert.match(html, /body\.print-passwords footer/);
   assert.match(html, /body\.print-passwords \.password-app-title/);
 });
 

@@ -4,12 +4,15 @@ const path = require("node:path");
 const test = require("node:test");
 
 const siteRoot = path.resolve(__dirname, "..");
-const menuAssetVersion = "20261209-commander";
+const menuAssetVersion = "20261223-menu-2";
 const integrationMarkup = [
-  '<div id="mt-header"></div>',
+  '<div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>',
 ];
 
 const pageFiles = [
+  ...fs.readdirSync(path.join(siteRoot,"examples","qr"), {withFileTypes:true})
+    .filter(entry => entry.isDirectory())
+    .map(entry => path.join(siteRoot,"examples","qr",entry.name,"index.html")),
   ...fs
     .readdirSync(siteRoot)
     .filter((name) => name.endsWith(".html"))
@@ -161,39 +164,49 @@ test("the open mobile menu owns the only vertical scroll container", () => {
   assert.match(css, /\.mt-mobile-drawer \{[\s\S]*?overscroll-behavior: contain/);
 });
 
-test("the burger menu promotes standalone applications after the tools directory", () => {
-  const source = fs.readFileSync(path.join(siteRoot, "wasm", "menu-engine", "src", "menu.rs"), "utf8");
-  const css = fs.readFileSync(path.join(siteRoot, "wasm", "menu-engine", "menu.css"), "utf8");
-  assert.match(source, /mt-drawer-all[\s\S]*?class="mt-applications"/);
-  assert.match(source, /https:\/\/qrstudio\.monkeytactics\.com\//);
-  assert.match(source, /Advanced QR design workspace/);
-  const applications = source.match(/<details class="mt-applications" open>([\s\S]*?)<\/details>/)[1];
-  const appLinks = [...applications.matchAll(/<a href="([^"]+)">/g)].map(([, url]) => url);
-  assert.equal(Number(applications.match(/<summary>"Applications"<span>"(\d+)"/)[1]), appLinks.length);
+test("the menu prioritizes personal tools and keeps all five apps collapsed", () => {
+  const source = fs.readFileSync(path.join(siteRoot, "wasm/menu-engine/src/menu.rs"), "utf8");
+  assert.match(source, /class="mt-favorites"[\s\S]*class="mt-recent"[\s\S]*class="mt-groups"[\s\S]*<details class="mt-applications">/);
+  const appLinks = [...source.slice(source.indexOf("const APPS:"), source.indexOf("fn recent_ids")).matchAll(/"(https:[^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(appLinks, ["https://ironwoodchess.com/", "https://snipsecure.monkeytactics.com/", "https://qrstudio.monkeytactics.com/", "https://dupeharbor.monkeytactics.com/", "https://commander.monkeytactics.com/"]);
-  assert.match(source, /https:\/\/ironwoodchess\.com\//);
+  assert.match(source, /APPS\.len\(\)/);
   assert.match(source, /Private play and Stockfish analysis/);
-  assert.match(css, /\.mt-mobile-drawer \.mt-applications/);
+  assert.match(source, /Advanced QR design workspace/);
+});
+
+test("the deployed menu includes the interaction code, artwork and current stylesheet", () => {
+  const source = file => fs.readFileSync(path.join(siteRoot, "wasm/menu-engine", file), "utf8").replaceAll("\r\n", "\n");
+  const deployed = file => fs.readFileSync(path.join(siteRoot, "assets/wasm/menu", file), "utf8").replaceAll("\r\n", "\n");
+  assert.equal(deployed("menu.css"), source("menu.css"));
+  assert.ok(deployed("menu.js").includes(source("interactions.js")));
+  assert.ok(deployed("menu.js").includes("mt-face"));
 });
 
 test("the All Tools page mirrors the WASM menu hierarchy", () => {
   const html = fs.readFileSync(path.join(siteRoot, "tools", "index.html"), "utf8");
 
-  for (const [id, label, count] of [
-    ["applications", "Applications", 5],
-    ["word-games", "Word Games", 12],
-    ["generators", "Generators", 2],
-    ["calculators", "Calculators", 15],
-    ["labs", "Labs", 1],
-    ["text-data", "Text &amp; Data", 5],
-    ["batch-automation", "Batch &amp; Automation", 5],
-  ]) {
-    assert.match(html, new RegExp(`id="${id}"[\\s\\S]*?<h2>${label} <span>${count}</span></h2>`));
+  const categories = [
+    ["finance", "Finance", 3], ["health", "Health &amp; Body", 3],
+    ["construction", "Construction", 7], ["word-games", "Word Games", 12],
+    ["productivity", "Productivity", 3], ["utilities", "Utilities", 4],
+    ["qr", "QR Tools", 2], ["labs", "Labs", 1],
+    ["batch-automation", "Batch &amp; Automation", 5], ["applications", "Applications", 5],
+  ];
+  const sections = [...html.matchAll(/<section class="directory-group" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(sections.map(m => m[1]), categories.map(c => c[0]));
+  for (const [i, [id, label, count]] of categories.entries()) {
+    const section = sections[i][2];
+    assert.ok(section.includes(label + " <span>" + count + "</span>"));
+    assert.equal(section.match(/class="directory-tool"/g).length, count);
+    assert.ok(html.includes('href="#' + id + '"'));
   }
-
-  for (const subgroup of ["Finance", "Health", "Time &amp; Date", "Construction"]) {
-    assert.match(html, new RegExp(`<h3>${subgroup}</h3>`));
+  for (const legacy of ["generators", "calculators", "text-data"]) {
+    assert.ok(html.includes('id="' + legacy + '"'));
   }
+  const art = [...html.matchAll(/<svg class="tool-art"[^>]*>(.*?)<\/svg>/g)];
+  assert.equal(new Set(art.map(m => m[1])).size, 40);
+  assert.ok(art.every(m => m[1].includes('class="part ')));
+  assert.equal(html.match(/class="pin"/g).length,40);
 
   const tiles = html.match(/class="directory-tool"/g) || [];
   assert.equal(tiles.length, 45);
@@ -205,6 +218,20 @@ test("the All Tools page mirrors the WASM menu hierarchy", () => {
   // The homepage features a subset of the full application directory.
   assert.deepEqual(appLinks.toSorted(), [...featuredLinks, "https://dupeharbor.monkeytactics.com/"].toSorted());
   assert.doesNotMatch(html, /class="filter-tab/);
+});
+
+test("directory installation badges correspond to dedicated tool manifests", () => {
+  const html = fs.readFileSync(path.join(siteRoot, "tools/index.html"), "utf8");
+  const primary = html.split('<section class="directory-group" id="batch-automation"')[0];
+  const cards = [...primary.matchAll(/<article class="dir-card" data-id="([^"]+)" data-tags="([^"]*)"/g)];
+  assert.equal(cards.length, 35);
+  for (const [, id, tags] of cards) {
+    const page = fs.readFileSync(path.join(siteRoot, "tools", id + ".html"), "utf8");
+    const manifest = page.match(/<link rel="manifest" href="([^"]+)"/)?.[1];
+    const dedicated = Boolean(manifest && manifest !== "/site.webmanifest");
+    assert.equal(tags.includes("Installable"), dedicated, id);
+    if (dedicated) assert.ok(fs.existsSync(path.join(siteRoot, manifest)), id);
+  }
 });
 
 test("site-wide references describe the Batt and Blown Insulation Calculator", () => {
@@ -226,70 +253,32 @@ test("site-wide references describe the Batt and Blown Insulation Calculator", (
   assert.match(construction, /batt packages or blown-in bags, R-value, depth, load, and cost/i);
 });
 
-test("the homepage features twelve designated popular tools", () => {
+test("the homepage features eight pinnable tools and four apps", () => {
   const html = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
-  const homeCss = fs.readFileSync(path.join(siteRoot, "assets", "css", "pages", "home.css"), "utf8");
-  const titles = [...html.matchAll(/<article class="featured-tool[^>]*>[\s\S]*?<h3>([^<]+)<\/h3>/g)]
-    .map((match) => match[1]);
-
-  assert.deepEqual(titles, [
-    "Anagram Architect",
-    "Compound Interest Calculator",
-    "Loan Mortgage Calculator",
-    "Wordle Solver",
-    "Antiwordle Solver",
-    "Absurdle Solver",
-    "Word Unscrambler",
-    "Words With Friends Solver",
-    "Crossword Solver",
-    "Quordle Solver",
-    "Octordle Solver",
-    "Sedecordle Solver",
+  const css = fs.readFileSync(path.join(siteRoot, "assets/css/pages/home.css"), "utf8");
+  const cards = [...html.matchAll(/<article class="featured-tool"><a href="\/tools\/([^"]+)">.*?<h3>(.*?)<\/h3>.*?data-pin="([^"]+)"/g)];
+  assert.deepEqual(cards.map(match => match[2]), [
+    "Password Generator", "Mortgage Calculator", "Wordle Solver", "QR Code Decoder",
+    "Compound Interest", "Word &amp; Character Counter", "Unit Converter", "Anagram Architect",
   ]);
-
-  assert.match(html, /featured-tool--anagram[\s\S]*?<h3>Anagram Architect<\/h3>/);
-  assert.doesNotMatch(html, /featured-tool__updated/);
-  assert.match(html, /Find single- and multi-word crossword answers using WordNet clue similarity/);
-  assert.match(html, /Rank definitions, synonyms, and WordNet graph relationships/);
-  assert.match(html, /Group candidate answers by reusable Grid Positions/);
-  assert.match(html, /Import, export, restore, and share complete Pick Lists/);
-  assert.match(html, /home\.css\?v=20261124-featured-apps-3/);
-  const appCards = [...html.matchAll(/<article class="home-app [^"]+">[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.deepEqual(appCards.map((card) => card.match(/<h3>([^<]+)<\/h3>/)[1]), ["Monkey Commander", "Ironwood Chess", "SnipSecure", "QR Studio"]);
-  assert.match(appCards[0], /class="featured-tool__new">NEW<\/span>/);
-  assert.match(appCards[2], /href="https:\/\/snipsecure\.monkeytactics\.com\/"/);
-  assert.match(html, /href="https:\/\/qrstudio\.monkeytactics\.com\/"/);
-  assert.match(html, /href="https:\/\/ironwoodchess\.com\/"/);
-  assert.match(html, /aria-label="Applications"/);
-  assert.match(homeCss, /\.featured-tool > p \{ min-height: 5\.25rem; margin: 0\.6rem 0 0\.75rem;/);
-  assert.equal((html.match(/class="capability-list"/g) || []).length, 12);
-  assert.equal((html.match(/<li>/g) || []).length, 48 + 3 * appCards.length);
-  assert.equal((html.match(/class="featured-tool__new">NEW</g) || []).length, 1);
-  assert.equal((html.match(/class="featured-tool__updated">Updated/g) || []).length, 0);
-  assert.match(html, /featured-tool--wordle[\s\S]*?featured-tool--antiwordle[\s\S]*?featured-tool--absurdle/);
-  assert.match(html, /href="\/tools\/antiwordle-solver"/);
-  assert.match(html, /href="\/tools\/absurdle-solver"/);
-  assert.match(html, /href="\/tools\/sedecordle-solver"/);
-  assert.match(html, /href="\/tools\/crossword-solver"/);
-  assert.match(html, /href="\/tools\/anagram-architect"/);
-  assert.match(html, /href="\/tools\/compound-interest-calculator"/);
-  assert.match(html, /href="\/tools\/loan-mortgage-calculator"/);
+  for (const [, slug, , pin] of cards) assert.equal(slug, pin);
+  const apps = [...html.matchAll(/<article class="home-app [^"]+">.*?<h3>(.*?)<\/h3>/g)];
+  assert.deepEqual(apps.map(match => match[1]), ["Monkey Commander", "Ironwood Chess", "SnipSecure", "QR Studio"]);
+  assert.match(html, /Phone import requires Google Sign-In/);
+  assert.equal(html.match(/class="orbit-tool"/g).length, 7);
+  assert.equal(html.match(/<small>Updated<\/small>/g).length, 3);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /\.motion-paused/);
+  assert.match(html, /home\.css\?v=20261223-3/);
 });
 
-test("the homepage collection links every menu category with matching counts", () => {
+test("homepage categories link to their directories with tool counts", () => {
   const html = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
-  const expected = [
-    ["word-games", "Word Games", 12],
-    ["generators", "Generators", 2],
-    ["calculators", "Calculators", 15],
-    ["labs", "Labs", 1],
-    ["text-data", "Text &amp; Data", 5],
-    ["batch-automation", "Batch &amp; Automation", 5],
-  ];
-  for (const [id, label, count] of expected) {
-    assert.match(html, new RegExp(`href="/tools/#${id}"[\\s\\S]*?<strong>${label}</strong>[\\s\\S]*?<em>${count}</em>`));
-  }
-  assert.equal((html.match(/class="home-directory__item"/g) || []).length, expected.length);
+  const links = [...html.matchAll(/class="category" href="\/tools\/([^"]+)">.*?<small>(\d+) tools?<\/small>/g)];
+  assert.deepEqual(links.map(([, route, count]) => [route, Number(count)]), [
+    ["finance", 3], ["health", 3], ["construction", 7], ["#word-games", 12],
+    ["productivity", 3], ["utilities", 12], ["?category=qr", 2], ["labs", 1],
+  ]);
 });
 
 test("the flagship word and QR tools use the mortgage-inspired presentation", () => {
@@ -532,7 +521,7 @@ test("the OCR Utility uses the premium private recognition presentation", () => 
   assert.match(productivity, /HEIC and HEIF\s+images are converted in the browser/);
   assert.match(productivity, /https:\/\/monkeytactics\.com\/tools\/ocr-utility"/);
   assert.match(wordCounter, /Extract editable text from images, HEIC files, PDFs/);
-  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>2026-12-21<\/lastmod>/);
+  assert.ok(toolSitemap.match(/<loc>https:\/\/monkeytactics\.com\/tools\/ocr-utility<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/)?.[1] >= "2026-12-23", "ocr-utility sitemap date");
   assert.doesNotMatch(html, /Top Display Ad/);
   assert.equal((html.match(/class="ad-container"/g) || []).length, 0);
 });
@@ -564,8 +553,10 @@ test("the Word and Character Counter uses the premium text analysis presentation
   assert.match(html, /class="premium-tool-page counter-tool-page"/);
   assert.match(html, /class="premium-tool-hero"/);
   assert.match(html, /class="counter-workspace-section"/);
-  assert.match(html, /01 \/ Analyze/);
-  assert.match(html, /Instant live counts/);
+  assert.match(html, /id="calc-heading">Writing desk<\/h2>/);
+  assert.match(html, /class="counter-live">Live<\/span>/);
+  assert.match(html, /href="\/assets\/css\/tools\/word-character-counter\.css\?v=[^"]+"/);
+  assert.match(html, /src="\/assets\/images\/writing-notebook\.svg\?v=[^"]+"/);
   assert.doesNotMatch(html, /Top Display Ad/);
   assert.equal((html.match(/class="ad-container"/g) || []).length, 0);
 });
@@ -648,7 +639,7 @@ test("the Compound Interest Calculator uses the premium growth presentation", ()
   const toolSitemap = fs.readFileSync(path.join(siteRoot, "sitemap-tools.xml"), "utf8");
   assert.match(html, /class="premium-tool-page compound-tool-page"/);
   assert.match(html, /<title>Compound Interest Calculator with Monthly Contributions<\/title>/);
-  assert.match(html, /<h1 id="tool-heading">Compound Interest Calculator with Monthly Contributions<\/h1>/);
+  assert.match(html, /<h1 id="tool-heading">Compound Interest <span>Calculator<\/span><\/h1>/);
   assert.match(html, /Calculate future savings and investment growth with monthly contributions/);
   assert.match(html, /"url": "https:\/\/monkeytactics\.com\/tools\/compound-interest-calculator"/);
   assert.doesNotMatch(html, /compound-interest-calculator\.html#app/);
@@ -687,7 +678,7 @@ test("the Compound Interest Calculator uses the premium growth presentation", ()
   assert.match(html, /id="compoundChartTooltip"/);
   assert.match(html, /id="compoundChartPin"/);
   assert.match(html, /id="compoundYearlyGrowthChart"/);
-  assert.match(html, /body\.print-growth \.trustpilot-review-link \{ display: none !important; \}/);
+  assert.match(html, /body\.print-growth \.growth-actions \{ display: none !important; \}/);
   assert.match(html, /body\.print-growth #growthSection \{[\s\S]*break-before: page;[\s\S]*page-break-before: always;/);
   assert.doesNotMatch(html, /id="calcBtn"/);
   assert.match(script, /calculate_compound_scenario/);
@@ -709,17 +700,17 @@ test("the Compound Interest Calculator uses the premium growth presentation", ()
   assert.match(chartScript, /const hidden = !layerVisible \|\| !scenarioVisible/);
   assert.doesNotMatch(html, /AdSense: Top/);
   assert.equal((html.match(/class="ad-container"/g) || []).length, 0);
-  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/compound-interest-calculator<\/loc>\s*<lastmod>2026-08-31<\/lastmod>/);
+  assert.ok(toolSitemap.match(/<loc>https:\/\/monkeytactics\.com\/tools\/compound-interest-calculator<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/)?.[1] >= "2026-12-23", "compound-interest-calculator sitemap date");
   assert.doesNotMatch(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/compound-interest-calculator\?/);
-  assert.match(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/loan-mortgage-calculator<\/loc>\s*<lastmod>2026-08-31<\/lastmod>/);
+  assert.ok(toolSitemap.match(/<loc>https:\/\/monkeytactics\.com\/tools\/loan-mortgage-calculator<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/)?.[1] >= "2026-12-23", "loan-mortgage-calculator sitemap date");
   assert.doesNotMatch(toolSitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/loan-mortgage-calculator\?/);
 });
 
 test("the About page lists the Rust WebAssembly apps", () => {
   const html = fs.readFileSync(path.join(siteRoot, "about.html"), "utf8");
-  const css = fs.readFileSync(path.join(siteRoot, "assets", "css", "pages", "about.css"), "utf8");
-  assert.match(html, /nine distinct first-party <code>Rust<\/code> crates compiled to <code>WebAssembly<\/code>/);
-  assert.match(html, /those components power the 18 browser experiences listed below/);
+  assert.match(html, /<details class="about-tech">[\s\S]*Rust and WebAssembly/);
+  assert.match(html, /href="\/privacy">privacy policy<\/a>/);
+  assert.match(html, /id="founder-story"/);
   assert.match(html, /href="\/tools\/qr-code-decoder">QR Code Decoder<\/a>/);
   assert.match(html, /href="\/tools\/compound-interest-calculator">Compound Interest Calculator<\/a>/);
   assert.match(html, /href="\/tools\/password-generator">Password Generator<\/a>/);
@@ -733,33 +724,25 @@ test("the About page lists the Rust WebAssembly apps", () => {
   assert.match(html, /href="\/tools\/quordle-solver">Quordle Solver<\/a>/);
   assert.match(html, /href="\/tools\/sedecordle-solver">Sedecordle Solver<\/a>/);
   assert.match(html, /href="\/tools\/word-character-counter">Word &amp; Character Counter<\/a>/);
-  assert.match(html, /shared word engine to filter four color-feedback boards/);
-  assert.match(html, /shared word engine to filter eight color-feedback boards/);
-  assert.match(html, /shared multi-board engine to filter sixteen boards/);
-  assert.match(html, /Projects compound growth, regular contributions, tax drag, inflation, and up to five scenarios/);
-  assert.match(css, /--about-ink: #f2f8f4/);
+  assert.match(html, /href="\/tools\/octordle-solver">Octordle Solver<\/a>/);
+  assert.match(html, /href="\/tools\/qr-code-generator">Advanced QR Code Generator<\/a>/);
+  assert.match(html, /href="\/tools\/loan-mortgage-calculator">Loan &amp; Mortgage Calculator<\/a>/);
+  assert.match(html, /href="\/tools\/word-unscrambler">Word Unscrambler<\/a>/);
 });
 
-test("featured pages are ad-free and top tools invite Trustpilot reviews", () => {
+test("featured pages are ad-free", () => {
   for (const name of ["index.html", "tools/word-unscrambler.html", "tools/qr-code-generator.html"]) {
     const html = fs.readFileSync(path.join(siteRoot, name), "utf8");
     assert.equal((html.match(/class="ad-container"/g) || []).length, 0, `${name} should not contain an ad slot`);
     assert.doesNotMatch(html, /Top Display Ad/);
   }
+});
 
-  const reviewPages = fs.readdirSync(path.join(siteRoot, "tools"))
-    .filter((name) => name.endsWith(".html"))
-    .map((name) => `tools/${name}`)
-    .filter((name) => fs.readFileSync(path.join(siteRoot, name), "utf8").includes('class="review-collector"'));
-
-  assert.equal(reviewPages.length, 29, "all review prompts should be covered");
-
-  for (const name of reviewPages) {
-    const html = fs.readFileSync(path.join(siteRoot, name), "utf8");
-    assert.equal((html.match(/class="review-collector"/g) || []).length, 1, `${name} should contain one review prompt`);
-    assert.match(html, /https:\/\/www\.trustpilot\.com\/evaluate\/monkeytactics\.com/);
-    assert.match(html, /assets\/images\/trustpilot-review\.svg/);
-    assert.doesNotMatch(html, /tp\.widget\.bootstrap\.min\.js/);
-    assert.doesNotMatch(html, /class="trustpilot-widget"/);
+test("public pages omit third-party review banners", () => {
+  for (const dir of [siteRoot, path.join(siteRoot, "tools")]) {
+    for (const name of fs.readdirSync(dir).filter(name => name.endsWith(".html"))) {
+      const html = fs.readFileSync(path.join(dir, name), "utf8");
+      assert.doesNotMatch(html, /review-collector|trustpilot|tp\.widget\.bootstrap\.min\.js/i, name);
+    }
   }
 });

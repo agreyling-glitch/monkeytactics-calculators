@@ -204,7 +204,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script src="/assets/js/shared/ads.js" defer></script>
 
   <style>
     :root {
@@ -1707,49 +1706,6 @@
       font-size: 0.8rem;
     }
 
-    .site-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 2rem;
-      padding: 1.5rem 1.5rem 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .site-footer p {
-      margin: 0;
-    }
-
-    .site-footer a {
-      color: inherit;
-      text-underline-offset: 3px;
-    }
-
-    .site-footer a:hover {
-      color: var(--text);
-    }
-
-    .footer-meta {
-      display: grid;
-      gap: 0.25rem;
-    }
-
-    .footer-nav {
-      display: flex;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .footer-nav a {
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-    }
-
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -1823,8 +1779,7 @@
       .actions,
       .camera-controls,
       .crop-actions,
-      .output-actions,
-      .site-footer {
+      .output-actions {
         align-items: stretch;
         flex-direction: column;
       }
@@ -1866,17 +1821,7 @@
         grid-column: auto;
       }
 
-      .site-footer {
-        justify-content: center;
-        padding: 26px 1.25rem;
-        text-align: center;
-      }
 
-      .footer-nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
 
       .faq-content {
         padding-left: 1.25rem;
@@ -1933,16 +1878,17 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-12">
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
   <link rel="stylesheet" href="/assets/css/shared/focus-mode.css?v=20260829-2">
   <link rel="stylesheet" href="/assets/css/tools/ocr-utility.css?v=4">
   <script data-ocr-offline src="/assets/js/shared/focus-mode.js?v=20260829-2" defer></script>
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script data-ocr-offline defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="ocr-utility"></script>
 </head>
 
-<body class="premium-tool-page ocr-tool-page" spellcheck="false" writingsuggestions="false">
+<body id="top" class="premium-tool-page ocr-tool-page" spellcheck="false" writingsuggestions="false">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -2650,24 +2596,56 @@
     <canvas id="cameraCaptureCanvas" aria-hidden="true" hidden></canvas>
   </main>
 
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer class="site-footer">
-    <div class="footer-meta">
-      <p>© 2026 MonkeyTactics</p>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
     </div>
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
   </footer>
 
   <script data-ocr-offline src="/assets/js/tools/ocr-images.js?v=4"></script>
@@ -2676,7 +2654,7 @@
   <script data-ocr-offline src="/assets/js/tools/ocr-review.js?v=1"></script>
   <script data-ocr-offline src="/assets/js/tools/ocr-accuracy.js?v=2"></script>
   <script data-ocr-offline src="/assets/js/tools/ocr-codes.js?v=1"></script>
-  <script data-ocr-offline src="/assets/js/tools/ocr-offline.js?v=5"></script>
+  <script data-ocr-offline src="/assets/js/tools/ocr-offline.js?v=7"></script>
   <script>
     (function () {
       "use strict";

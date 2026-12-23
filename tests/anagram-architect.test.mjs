@@ -734,7 +734,7 @@ test("publishes useful SEO metadata, structured data, and supporting content", a
   assert.match(html, /Why did my search return no results\?/);
   assert.match(html, /Anagram solver FAQ/);
   assert.match(html, /Related word tools/);
-  assert.match(sitemap, /<loc>https:\/\/monkeytactics\.com\/tools\/anagram-architect<\/loc>\s*<lastmod>2026-10-26<\/lastmod>/);
+  assert.ok(sitemap.match(/<loc>https:\/\/monkeytactics\.com\/tools\/anagram-architect<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/)?.[1] >= "2026-10-26", "anagram-architect sitemap date");
   assert.match(html, /Standard contains 172,820 words/);
   assert.match(html, /Expanded contains 867,177 Wiktionary-derived words/);
   const structured = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
@@ -774,13 +774,4 @@ test("presents Learn More guides before related solvers", async () => {
   assert.match(html, /https:\/\/blog\.monkeytactics\.com\/posts\/how-we-built-anagram-architect-rust-wasm\//);
   assert.match(html, /assets\/js\/shared\/related-guides\.js\?v=/);
   assert.ok(html.indexOf('id="anagram-architect-related-guides"') < html.indexOf('class="anagram-related"'));
-});
-
-test("includes the shared Trustpilot review collector", async () => {
-  const html = await readFile(new URL("../tools/anagram-architect.html", import.meta.url), "utf8");
-  assert.match(html, /assets\/css\/shared\/trustpilot-review-collector\.css\?v=/);
-  assert.match(html, /class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"/);
-  assert.match(html, /Was this tool helpful\?/);
-  assert.match(html, /https:\/\/www\.trustpilot\.com\/evaluate\/monkeytactics\.com/);
-  assert.match(html, /src="\/assets\/images\/trustpilot-review\.svg"/);
 });

@@ -229,5 +229,5 @@ test("generic offline upgrades refresh navigation and unversioned scripts while 
   assert.equal(fetched.length, 2);
   assert.ok(fetched.every((request) => request.cache === "reload" && request.credentials === "same-origin"));
   assert.ok(fetched.every((request) => new URL(request.url).searchParams.get("offline-update") === "20261012-solvers-11"));
-  assert.match(sharedSource, /GENERIC_OFFLINE_VERSION = "20261012-solvers-11"/);
+  assert.match(sharedSource, /GENERIC_OFFLINE_VERSION = .*searchParams\.get\("v"\).*"20261012-solvers-11"/);
 });

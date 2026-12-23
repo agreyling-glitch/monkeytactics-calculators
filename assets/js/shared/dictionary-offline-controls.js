@@ -2,7 +2,9 @@
   "use strict";
   const standardIcon = `<svg class="reference-active-flag" viewBox="0 0 28 18" aria-hidden="true"><rect width="28" height="18" rx="1" fill="#fff"/><path fill="#c83b45" d="M0 0h28v2H0zm0 4h28v2H0zm0 4h28v2H0zm0 4h28v2H0zm0 4h28v2H0z"/><path fill="#27477d" d="M0 0h12v10H0z"/><path fill="#fff" d="m2 2 .4 1.1h1.2l-1 .7.4 1.1-1-.7-1 .7.4-1.1-1-.7h1.2zm4 0 .4 1.1h1.2l-1 .7.4 1.1-1-.7-1 .7.4-1.1-1-.7h1.2zm4 0 .4 1.1h1.2l-1 .7.4 1.1-1-.7-1 .7.4-1.1-1-.7h1.2zM4 6l.4 1.1h1.2l-1 .7L5 8.9l-1-.7-1 .7.4-1.1-1-.7h1.2zm4 0 .4 1.1h1.2l-1 .7L9 8.9l-1-.7-1 .7.4-1.1-1-.7h1.2z"/></svg>`;
   const choiceIcon = (name) => name === "Standard" ? standardIcon : `<span class="reference-active-symbol" aria-hidden="true">${name === "Expanded" ? "◎" : "⊕"}</span>`;
-  const GENERIC_OFFLINE_VERSION = "20261012-solvers-11";
+  // Each page pins the revision of the shell it can use offline.
+  const scriptUrl = document.currentScript?.src;
+  const GENERIC_OFFLINE_VERSION = (scriptUrl && new URL(scriptUrl).searchParams.get("v")) || "20261012-solvers-11";
   const sizeActiveChoiceIcon = (trigger) => {
     const flag = trigger.querySelector(".reference-active-flag");
     if (flag) flag.style.cssText = "width:1.6rem;height:auto;fill:initial;stroke:none";
@@ -53,8 +55,8 @@
       location.pathname,
       "/crossword-offline-sw.js",
       ...pageAssets,
-      "/assets/wasm/menu/menu.css?v=20261124-applications-v3",
-      "/assets/wasm/menu/menu_bg.wasm?v=20261124-applications-v3",
+      "/assets/wasm/menu/menu.css?v=20261223-menu-2",
+      "/assets/wasm/menu/menu_bg.wasm?v=20261223-menu-2",
       "/assets/wasm/menu/tools-manifest.json?v=20260915-anagram-architect",
       "/assets/wasm/word-unscrambler/word_unscrambler_engine.js?v=20261012-solvers-3",
       "/assets/wasm/word-unscrambler/word_unscrambler_engine_bg.wasm?v=20261012-solvers-3",

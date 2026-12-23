@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://monkeytactics.com/about" />
 
   <meta property="og:title" content="About Adriaan Greyling &amp; MonkeyTactics" />
-  <meta property="og:description" content="The product is the product. You are not. Meet the founder building private, dependable tools from decades of financial technology experience." />
+  <meta property="og:description" content="Meet Adriaan Greyling and discover why he built MonkeyTactics, a collection of free calculators and browser tools." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://monkeytactics.com/about" />
 
@@ -27,7 +27,7 @@
     "@type": "AboutPage",
     "name": "About Adriaan Greyling and MonkeyTactics",
     "url": "https://monkeytactics.com/about",
-    "description": "The founder story, engineering philosophy, and vision behind MonkeyTactics.",
+    "description": "Why Adriaan Greyling built MonkeyTactics and how its browser tools work.",
     "mainEntity": {
       "@type": "Person",
       "name": "Adriaan Greyling",
@@ -73,280 +73,123 @@
   </script>
 
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars" />
-  <link rel="stylesheet" href="/assets/css/pages/about.css?v=20260912-7" />
+  <link rel="stylesheet" href="/assets/css/pages/about.css?v=20261223-1" />
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
 </head>
 
-<body class="about-page sticky-footer-page">
+<body id="top" class="about-page sticky-footer-page">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="about-hero" aria-labelledby="about-heading">
-      <div>
-        <p class="about-kicker">A different kind of software company</p>
-        <h1 id="about-heading">The product is the product. <em>You are not.</em></h1>
-        <p class="about-hero__lede">
-          MonkeyTactics is an independent collection of useful, private tools built by someone who has seen technology serve people — and watched that relationship slowly reverse.
-        </p>
-        <div class="about-hero__actions">
-          <a href="/tools/" class="btn-primary">Explore the tools</a>
-          <a href="#founder-story" class="btn-ghost">Read the founder story</a>
+      <div class="about-intro">
+        <h1 id="about-heading">About <span>MonkeyTactics</span></h1>
+        <p>I’m Adriaan Greyling. I built MonkeyTactics so you can work out a loan payment, plan a home project or solve a word puzzle without creating an account.</p>
+        <p>The calculators and tools are free. Most run right in your browser.</p>
+        <div class="about-actions">
+          <a class="browse-tools" href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+          <a href="/contact">Get in touch</a>
         </div>
       </div>
-
-      <aside class="founder-mark" aria-label="Founder profile">
-        <img class="founder-mark__photo"
-             src="/assets/images/adriaan-greyling-profile.jpg"
-             alt="Adriaan Greyling"
-             width="356" height="399" />
-        <div class="founder-mark__caption">
+      <figure class="founder">
+        <img src="/assets/images/adriaan-greyling-profile.jpg" alt="Adriaan Greyling" width="356" height="399">
+        <figcaption>
           <strong>Adriaan Greyling</strong>
-          <span>Founder · Mainframe engineer · Financial technologist</span>
-          <a href="https://www.linkedin.com/in/adriaan-greyling-bb228541/" target="_blank" rel="noopener noreferrer" aria-label="View Adriaan Greyling on LinkedIn">
-            LinkedIn profile <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </aside>
+          Founder · <a href="https://www.linkedin.com/in/adriaan-greyling-bb228541/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
     </section>
 
-    <div class="trust-strip" aria-label="Founder experience and product principles">
-      <div class="trust-strip__item">
-        <strong>Since 1996</strong>
-        <span>Working in financial technology</span>
-      </div>
-      <div class="trust-strip__item">
-        <strong>Millions daily</strong>
-        <span>Debit-card transactions analyzed</span>
-      </div>
-      <div class="trust-strip__item">
-        <strong>Your browser</strong>
-        <span>Where your tool inputs stay</span>
-      </div>
-      <div class="trust-strip__item">
-        <strong>39 tools</strong>
-        <span>One privacy-first collection</span>
-      </div>
+    <div class="about-story">
+      <section id="founder-story" aria-labelledby="founder-heading">
+        <h2 id="founder-heading">Why I built it</h2>
+        <p>I started working in banking in 1996. My career took me to banks in South Africa, Australia and the United States, where I used mainframes to analyze millions of debit card transactions a day.</p>
+        <p>That work showed me how much a bank can learn about someone from everyday purchases. When I left the corporate world, I wanted to build tools that ask for as little personal information as possible.</p>
+        <p>Your browser calculates your mortgage payment. The <a href="/privacy">privacy policy</a> explains what can appear in a saved link and when tools use outside services.</p>
+      </section>
+      <section class="name-story" aria-labelledby="name-story-heading">
+        <img src="/favicon.svg" alt="" width="52" height="51">
+        <h2 id="name-story-heading">Why the green monkey?</h2>
+        <p>Monkeys are resourceful with whatever they have at hand. The “tactics” part is about choosing the right tool for the job.</p>
+        <p>The green is a nod to the 3270 terminals I used in my mainframe days. Back then, the letters glowed green on a dark screen.</p>
+      </section>
     </div>
 
-    <section class="about-editorial" id="founder-story" aria-labelledby="founder-heading">
-      <div class="about-editorial__label">The founder story</div>
-      <div class="about-editorial__body">
-        <h2 id="founder-heading">Three decades changed my view of the industry.</h2>
-        <p class="lead">
-          I’m Adriaan Greyling. I entered the financial industry in 1996 and spent my career working with the systems behind everyday transactions at large banks in South Africa, Australia, and the United States.
-        </p>
-        <p>
-          Much of that work lived on mainframes, where reliability is not a marketing phrase. I analyzed millions of debit-card transactions every day. At that scale, small errors become large problems. Software has to be correct, understandable, and dependable under pressure.
-        </p>
-        <p>
-          In one role, I was responsible for building a real-time mainframe application that made credit decisions for credit-card applicants. It gathered a substantial amount of credit-bureau data, evaluated it immediately, and helped determine the interest rate a person would receive.
-        </p>
-        <p>
-          That experience put me on the other side of the information-collection apparatus. I saw firsthand how much personal data large institutions can assemble, how quickly systems can act on it, and how directly those decisions can affect someone’s financial life.
-        </p>
-        <p>
-          Over the years, I also watched the wider technology industry change. What began as a mostly straightforward exchange — a company provides a product and a customer pays for it — became something more extractive. Increasingly, the customer became the product: profiled, tracked, retained, and monetized.
-        </p>
-        <p>
-          I am retired from the corporate world now. MonkeyTactics is my way of offering a different option: useful software with no account required, no sales funnel to enter, and no need to surrender your inputs just to get an answer.
-        </p>
-      </div>
-    </section>
-
-    <section class="expertise-panel" aria-labelledby="experience-heading">
-      <div>
-        <p class="about-kicker">Experience at scale</p>
-        <h2 id="experience-heading">Built with a mainframe mindset.</h2>
-        <p>
-          Financial systems teach a durable lesson: correctness comes first. They reward careful thinking, explicit logic, performance, and respect for the person whose money or information passes through the system.
-        </p>
-        <p>
-          That mindset follows every MonkeyTactics tool — from a simple percentage calculation to a Rust and WebAssembly QR encoder. The interface should feel easy because the engineering beneath it has done the hard work.
-        </p>
-      </div>
-    </section>
-
-    <section class="principles-section" aria-labelledby="principles-heading">
-      <div class="principles-header">
-        <div>
-          <p class="about-kicker">The philosophy</p>
-          <h2 id="principles-heading">Good software should respect you.</h2>
-        </div>
-        <p>These are engineering decisions, not slogans added after the product is built.</p>
-      </div>
-
-      <div class="principles-grid">
-        <article class="principle-card" data-number="01">
-          <h3>Private by design</h3>
-          <p>Your calculations and tool inputs are processed in your browser. They do not need a round trip to a server to become useful.</p>
-        </article>
-        <article class="principle-card" data-number="02">
-          <h3>Simple on purpose</h3>
-          <p>No account before the answer. No maze of screens. No feature added merely to keep you clicking. The shortest path to a correct result wins.</p>
-        </article>
-        <article class="principle-card" data-number="03">
-          <h3>Performance is respect</h3>
-          <p>Lean pages, focused code, and browser-native tools keep waiting to a minimum. Your time and your device resources matter.</p>
-        </article>
-        <article class="principle-card" data-number="04">
-          <h3>Correctness over cleverness</h3>
-          <p>Results should be explainable, testable, and dependable. Craftsmanship means getting the fundamentals right — especially when no one is watching.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="build-story" aria-label="Why MonkeyTactics builds calculators and browser tools">
-      <div class="build-story__intro">
-        <div>
-          <p class="about-kicker">Why calculators?</p>
-          <h2>Because small tools solve real problems.</h2>
-        </div>
-        <div class="build-story__copy">
-          <p>
-            A calculator is software in its most honest form: you bring a question, the tool applies clear logic, and it returns an answer. It does not need to know who you are. It does not need to remember you. It simply needs to work.
-          </p>
-          <p>
-            MonkeyTactics began with that straightforward promise and continues to expand into practical finance, construction, health, productivity, and utility workflows.
-          </p>
-        </div>
-      </div>
-      <div class="technical-note">
-        <div class="technical-note__intro">
-          <div>
-            <p class="about-kicker">Why Rust + WebAssembly?</p>
-            <h2>Serious engineering, inside your browser.</h2>
-          </div>
-          <p>
-            MonkeyTactics has nine distinct first-party <code>Rust</code> crates compiled to <code>WebAssembly</code>. Several tools share an engine, so those components power the 18 browser experiences listed below.
-          </p>
-        </div>
-        <ul class="wasm-systems">
-          <li>
-            <a href="/tools/qr-code-generator">Advanced QR Code Generator</a>
-            <span>Encodes, styles, and exports QR codes, including batch workflows.</span>
-          </li>
-          <li>
-            <a href="/tools/password-generator">Password Generator</a>
-            <span>Uses the shared QR engine for local, exportable password QR previews.</span>
-          </li>
-          <li>
-            <a href="/tools/qr-code-decoder">QR Code Decoder</a>
-            <span>Decodes and normalizes QR images locally with layered browser and WebAssembly fallbacks.</span>
-          </li>
-          <li>
-            <a href="/tools/loan-mortgage-calculator">Loan &amp; Mortgage Calculator</a>
-            <span>Calculates amortization, extra payments, and multiple financing scenarios.</span>
-          </li>
-          <li>
-            <a href="/tools/compound-interest-calculator">Compound Interest Calculator</a>
-            <span>Projects compound growth, regular contributions, tax drag, inflation, and up to five scenarios.</span>
-          </li>
-          <li>
-            <a href="/tools/insulation-calculator">Batt &amp; Blown Insulation Calculator</a>
-            <span>Loads manufacturer coverage charts and calculates blown-insulation material requirements locally.</span>
-          </li>
-          <li>
-            <a href="/tools/word-unscrambler">Word Unscrambler</a>
-            <span>Indexes dictionaries and handles searching, filtering, scoring, and word analysis.</span>
-          </li>
-          <li class="wasm-systems__featured">
-            <span class="engine-badge">New dedicated engine</span>
-            <a href="/tools/anagram-architect">Anagram Architect</a>
-            <span>Generates and ranks exact multi-word phrases across parallel Rust/WebAssembly workers, with grammar templates, guided filters, live progress, importable discovery recipes, Phrase Studio editing, and locally rendered animated sharing.</span>
-          </li>
-          <li>
-            <a href="/tools/words-with-friends-solver">Words With Friends Solver</a>
-            <span>Uses the shared word engine with Words With Friends scoring, wildcards, patterns, and bingo rules.</span>
-          </li>
-          <li>
-            <a href="/tools/crossword-solver">Crossword Solver</a>
-            <span>Searches known-letter patterns and optional letter pools through the shared dictionary engine.</span>
-          </li>
-          <li>
-            <a href="/tools/wordle-helper">Wordle Solver</a>
-            <span>Filters five-letter candidates from duplicate-aware green, yellow, and gray feedback.</span>
-          </li>
-          <li>
-            <a href="/tools/antiwordle-solver">Antiwordle Solver</a>
-            <span>Applies mandatory-letter rules and ranks safe guesses designed to avoid revealing the answer.</span>
-          </li>
-          <li>
-            <a href="/tools/absurdle-solver">Absurdle Solver</a>
-            <span>Uses the shared word engine with browser-side adversarial partition scoring and worst-case next-guess ranking.</span>
-          </li>
-          <li>
-            <a href="/tools/quordle-solver">Quordle Solver</a>
-            <span>Uses the shared word engine to filter four color-feedback boards, with browser-side entropy and cross-board guess ranking.</span>
-          </li>
-          <li>
-            <a href="/tools/octordle-solver">Octordle Solver</a>
-            <span>Uses the shared word engine to filter eight color-feedback boards, retain solved answers, and rank shared guesses locally.</span>
-          </li>
-          <li>
-            <a href="/tools/sedecordle-solver">Sedecordle Solver</a>
-            <span>Uses the shared multi-board engine to filter sixteen boards, group candidates, save game history, and rank shared guesses locally.</span>
-          </li>
-          <li>
-            <a href="/tools/word-character-counter">Word &amp; Character Counter</a>
-            <span>Calculates local text metrics and structural analysis with a JavaScript fallback.</span>
-          </li>
-          <li>
-            <strong>Site navigation and search</strong>
-            <span>Renders the shared menu, tool hierarchy, and keyboard-friendly global search on every page.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="vision-section" aria-labelledby="vision-heading">
-      <div>
-        <p class="about-kicker">Where this is going</p>
-        <h2 id="vision-heading">A deeper toolbox, built on the same promise.</h2>
-        <p>
-          MonkeyTactics will keep growing, but growth is not the goal by itself. The goal is a more capable library of dependable tools that remains fast, understandable, and respectful of the people using it.
-        </p>
-      </div>
-      <ul class="vision-list">
-        <li>More practical tools</li>
-        <li>More engineering depth</li>
-        <li>More professional workflows</li>
-        <li>More reliability and testing</li>
-        <li>The same privacy-first foundation</li>
+    <details class="about-tech">
+      <summary>How the tools run in your browser</summary>
+      <p>I use Rust and WebAssembly for tasks like reading QR codes and searching word lists. These tools share some of the same code, as do the site menu and search.</p>
+      <ul>
+          <li><a href="/tools/qr-code-generator">Advanced QR Code Generator</a></li>
+          <li><a href="/tools/password-generator">Password Generator</a></li>
+          <li><a href="/tools/qr-code-decoder">QR Code Decoder</a></li>
+          <li><a href="/tools/loan-mortgage-calculator">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest Calculator</a></li>
+          <li><a href="/tools/insulation-calculator">Batt &amp; Blown Insulation Calculator</a></li>
+          <li><a href="/tools/word-unscrambler">Word Unscrambler</a></li>
+          <li><a href="/tools/anagram-architect">Anagram Architect</a></li>
+          <li><a href="/tools/words-with-friends-solver">Words With Friends Solver</a></li>
+          <li><a href="/tools/crossword-solver">Crossword Solver</a></li>
+          <li><a href="/tools/wordle-helper">Wordle Solver</a></li>
+          <li><a href="/tools/antiwordle-solver">Antiwordle Solver</a></li>
+          <li><a href="/tools/absurdle-solver">Absurdle Solver</a></li>
+          <li><a href="/tools/quordle-solver">Quordle Solver</a></li>
+          <li><a href="/tools/octordle-solver">Octordle Solver</a></li>
+          <li><a href="/tools/sedecordle-solver">Sedecordle Solver</a></li>
+          <li><a href="/tools/word-character-counter">Word &amp; Character Counter</a></li>
       </ul>
-    </section>
-
-    <section class="name-story" aria-labelledby="name-story-heading">
-      <div class="about-editorial__label">Behind the name</div>
-      <div>
-        <h2 id="name-story-heading">Why MonkeyTactics?</h2>
-        <p>
-          MonkeyTactics is named for the way real problems are solved: with simple tools, clear logic, and a bit of resourcefulness. Monkeys use what’s in front of them. Tactics provide the discipline behind the engineering. Together, they reflect the spirit of these tools — approachable on the surface, serious underneath.
-        </p>
-        <p>
-          The green monkey also pays homage to the mainframe days of working at 3270 green-screen terminals — a small piece of computing history carried into every MonkeyTactics tool.
-        </p>
-      </div>
-    </section>
-
-    <section class="about-final-cta" aria-labelledby="cta-heading">
-      <p class="about-kicker" style="justify-content: center;">No pitch. Just an invitation.</p>
-      <h2 id="cta-heading">Use what helps. Ignore what doesn’t.</h2>
-      <p>No sign-up is required. Choose a tool, get your answer, and get on with your day.</p>
-      <a href="/tools/" class="btn-primary">Browse all tools</a>
-    </section>
+    </details>
   </main>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about" aria-current="page">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about" aria-current="page">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

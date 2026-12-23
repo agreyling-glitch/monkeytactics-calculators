@@ -28,7 +28,30 @@ when its copyright notice, statements, and disclaimer are retained on all copies
 The generated records retain source provenance. Crossword and anagram processing,
 searching, and ranking run locally in the visitor's browser.
 
-## JavaScript libraries
+## Anagram ranking data
+
+Anagram Architect uses Peter Norvig’s [word and word-pair counts](https://norvig.com/ngrams/)
+derived from the Google Web Trillion Word Corpus and three-word sequences
+calculated from [big.txt](https://norvig.com/big.txt).
+
+## Online lookups
+
+The Crossword Solver can request missing definitions from the
+[Datamuse API](https://www.datamuse.com/api/) when Offline Mode is off.
+Optional checks use [Pwned Passwords](https://haveibeenpwned.com/Passwords)
+and [VirusTotal](https://www.virustotal.com/).
+
+## Browser libraries and WebAssembly
+
+### QR Code Generator
+
+- [Project Nayuki’s qrcodegen](https://www.nayuki.io/page/qr-code-generator-library) 1.8.0 handles encoding in Rust/WebAssembly ([MIT notice](licenses/qrcodegen-MIT.txt)).
+- React, React DOM and Scheduler power the interface ([MIT notice](licenses/react-MIT.txt)).
+
+### JSZip
+
+The QR Code Decoder loads JSZip 3.10.1 from jsDelivr on demand for scan history
+exports ([MIT or GPLv3](https://cdn.jsdelivr.net/npm/jszip@3.10.1/LICENSE.markdown)).
 
 ### rqrr
 
@@ -42,7 +65,7 @@ searching, and ranking run locally in the visitor's browser.
 ### zxing-wasm and ZXing-C++
 
 - zxing-wasm version: `2.2.2`
-- Purpose: Cross-browser local QR decoding fallback
+- Purpose: Local barcode reading in the QR Code Decoder and OCR Utility
 - Distribution: Self-hosted JavaScript and WebAssembly reader assets
 - Sources: <https://github.com/Sec-ant/zxing-wasm>, <https://github.com/zxing-cpp/zxing-cpp>
 - Licenses: zxing-wasm is MIT; ZXing-C++ is Apache License 2.0
@@ -51,17 +74,25 @@ searching, and ranking run locally in the visitor's browser.
 
 ### Tesseract.js
 
-- Major version: `5`
+- Version: `7.0.0`
 - Purpose: Client-side optical character recognition in the OCR Utility
-- Distribution: Loaded from jsDelivr by `tools/ocr-utility.html`
+- Distribution: [Self-hosted engine, worker and language models](assets/ocr/README.md)
+- Bundled credits: [browser](assets/ocr/tesseract.js@7.0.0/tesseract.min.js.LICENSE.txt) and [worker](assets/ocr/tesseract.js@7.0.0/worker.min.js.LICENSE.txt)
 - Source: <https://github.com/naptha/tesseract.js>
 - License: Apache License 2.0
 - Full license: [Apache License 2.0](licenses/apache-2.0.txt)
 
+### PDF and TIFF processing
+
+The OCR Utility uses PDF.js 5.7.284 ([Apache 2.0](licenses/apache-2.0.txt))
+for PDF rendering and text extraction. It decodes TIFF scans with
+[UTIF.js 3.1.0](assets/js/vendor/utif-3.1.0/LICENSE) and
+[pako 2.1.0](assets/js/vendor/pako-2.1.0/LICENSE), both MIT licensed.
+
 ### heic-to
 
 - Version: `1.5.2`
-- Purpose: Browser-local HEIC/HEIF conversion for the QR Code Decoder
+- Purpose: Browser-local HEIC/HEIF conversion for the QR Code Decoder and OCR Utility
 - Distribution: Self-hosted JavaScript bundle
 - Source: <https://github.com/hoppergee/heic-to>
 - License: GNU Lesser General Public License 3.0 or later
@@ -72,7 +103,7 @@ searching, and ranking run locally in the visitor's browser.
 - npm package: `qrcode`
 - Version: `1.1.0`
 - Purpose: Client-side QR code generation
-- Distribution: Loaded from jsDelivr by the QR Code Generator and QR Code Decoder
+- Distribution: Self-hosted for the Crossword Solver and QR Code Decoder
 - Source: <https://github.com/soldair/node-qrcode>
 - License: MIT
 - Copyright: Copyright (c) 2012 Ryan Day

@@ -92,14 +92,24 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars" /><link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-13" /><link rel="stylesheet" href="/assets/css/tools/paint-calculator.css?v=20261009-5" /><script src="/assets/js/tools/paint-calculator/paint-engine.js?v=20261009-3" defer></script><script src="/assets/js/tools/paint-calculator/paint-calculator.js?v=20261009-4" defer></script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/tools/construction.css?v=20261223-1" media="screen">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="paint-calculator"></script>
 </head>
-<body class="construction-calculator-page premium-tool-page construction-premium-page paint-tool-page"><main>
-  <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
-  <section class="premium-tool-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/construction">Construction</a><span class="sep">/</span><span>Paint Calculator</span></nav><div class="premium-hero-grid"><div><p class="premium-eyebrow">Coverage without the guesswork</p><h1>Paint Calculator</h1><p class="premium-hero-copy">How much paint do you need? Estimate wall and ceiling paint, primer, and painting supplies for one room or a whole project. Compare container sizes and build a materials budget with sales tax.</p><div class="premium-hero-pills" aria-label="Paint calculator features"><span>Room-by-room planning</span><span>Paint &amp; primer</span><span>Purchase &amp; cost breakdown</span></div></div><div class="premium-hero-stat" aria-hidden="true"><span>Prepare every surface</span><strong>Color <i>meets</i> coverage</strong><small>Measure the walls. Buy with confidence.</small></div></div></section>
+<body id="top" class="construction-calculator-page premium-tool-page construction-premium-page paint-tool-page"><main>
+  <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
+  <section class="premium-tool-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/construction">Construction</a><span class="sep">/</span><span>Paint Calculator</span></nav><div class="premium-hero-grid">
+      <div>
+        <p class="premium-eyebrow">Paint &amp; primer</p>
+        <h1>Paint <span>Calculator</span></h1>
+        <p class="premium-hero-copy">Estimate wall paint, ceiling paint and primer by room. Compare container sizes and budget for supplies and tax.</p>
+      </div>
+      <svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#orbit"/><use href="/assets/images/construction.svg?v=20261223-1#paint"/></svg>
+    </div>
+  </section>
   <section class="tool-widget construction-calculator-section" aria-labelledby="calc-heading">
-    <div class="premium-app-title construction-app-title"><div class="premium-section-kicker">01 / Estimate</div><h2 id="calc-heading">Estimate paint quantities and project cost</h2><p>Use feet or meters for dimensions. Coverage and purchases use US gallons. Estimates update as you edit.</p></div>
+    <div class="premium-app-title construction-app-title"><div class="premium-section-kicker">01 / Estimate</div><h2 id="calc-heading">Plan your paint order</h2><p>Use feet or meters for dimensions. Coverage and purchases use US gallons. Estimates update as you edit.</p></div>
     <noscript><p class="assumption-note">Enable JavaScript to use the interactive paint calculator. The instructions, formulas, and worked example below are available without it.</p></noscript>
     <form id="paintForm" novalidate>
       <div class="paint-toolbar"><label for="units">Measurement units <select id="units"><option value="ft">Feet</option><option value="m">Meters</option></select></label><button type="button" id="exampleBtn">Load example</button><button type="button" id="resetBtn">Reset project</button></div>
@@ -161,4 +171,53 @@
     <a href="/tools/tile-calculator" class="related-card"><strong>◫ Tile Calculator</strong><span>Plan floor and wall tile, installation supplies, and costs.</span></a>
     <a href="/tools/insulation-calculator" class="related-card"><strong>🧰 Batt &amp; Blown Insulation Calculator</strong><span>Estimate insulation packages or bags from net project area.</span></a>
   </div></section>
-</main><section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section><footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer></body></html>
+</main><footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer></body></html>

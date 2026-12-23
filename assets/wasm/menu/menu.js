@@ -252,6 +252,11 @@ function __wbg_get_imports() {
         __wbg_close_72d318d9c16e83ef: function() { return handleError(function (arg0) {
             getObject(arg0).close();
         }, arguments); },
+        __wbg_closest_d889c758da4bb13b: function() { return handleError(function (arg0, arg1, arg2) {
+            var v0 = getCachedStringFromWasm0(arg1, arg2);
+            const ret = getObject(arg0).closest(v0);
+            return isLikeNone(ret) ? 0 : addHeapObject(ret);
+        }, arguments); },
         __wbg_code_89c999e407c79eef: function(arg0, arg1) {
             const ret = getObject(arg1).code;
             const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
@@ -286,8 +291,16 @@ function __wbg_get_imports() {
             const ret = getObject(arg0).ctrlKey;
             return ret;
         },
+        __wbg_defaultPrevented_996f88f12d6fe393: function(arg0) {
+            const ret = getObject(arg0).defaultPrevented;
+            return ret;
+        },
         __wbg_deleteContents_de3af436bd8932a0: function() { return handleError(function (arg0) {
             getObject(arg0).deleteContents();
+        }, arguments); },
+        __wbg_dispatchEvent_ca78eaf3d469bc25: function() { return handleError(function (arg0, arg1) {
+            const ret = getObject(arg0).dispatchEvent(getObject(arg1));
+            return ret;
         }, arguments); },
         __wbg_document_179650d6cb13c263: function(arg0) {
             const ret = getObject(arg0).document;
@@ -306,6 +319,14 @@ function __wbg_get_imports() {
         __wbg_focus_2f77051f98540625: function() { return handleError(function (arg0) {
             getObject(arg0).focus();
         }, arguments); },
+        __wbg_getAttribute_5a601ba4718b922a: function(arg0, arg1, arg2, arg3) {
+            var v0 = getCachedStringFromWasm0(arg2, arg3);
+            const ret = getObject(arg1).getAttribute(v0);
+            var ptr2 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+            var len2 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32(arg0 + 4 * 1, len2, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr2, true);
+        },
         __wbg_getElementById_1cbd8f06dbe8eb8e: function(arg0, arg1, arg2) {
             var v0 = getCachedStringFromWasm0(arg1, arg2);
             const ret = getObject(arg0).getElementById(v0);
@@ -388,6 +409,10 @@ function __wbg_get_imports() {
             const ret = result;
             return ret;
         },
+        __wbg_isComposing_919a0fdf6ac030c9: function(arg0) {
+            const ret = getObject(arg0).isComposing;
+            return ret;
+        },
         __wbg_is_7b9d0b289033c7de: function(arg0, arg1) {
             const ret = Object.is(getObject(arg0), getObject(arg1));
             return ret;
@@ -445,6 +470,11 @@ function __wbg_get_imports() {
             const ret = new Error(v0);
             return addHeapObject(ret);
         },
+        __wbg_new_c37d5116642e416a: function() { return handleError(function (arg0, arg1) {
+            var v0 = getCachedStringFromWasm0(arg0, arg1);
+            const ret = new Event(v0);
+            return addHeapObject(ret);
+        }, arguments); },
         __wbg_new_da52cf8fe3429cb2: function() {
             const ret = new Object();
             return addHeapObject(ret);
@@ -464,7 +494,7 @@ function __wbg_get_imports() {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return __wasm_bindgen_func_elem_769(a, state0.b, arg0, arg1);
+                        return __wasm_bindgen_func_elem_871(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -523,6 +553,14 @@ function __wbg_get_imports() {
         __wbg_removeAttribute_1e7d2c409776d836: function() { return handleError(function (arg0, arg1, arg2) {
             var v0 = getCachedStringFromWasm0(arg1, arg2);
             getObject(arg0).removeAttribute(v0);
+        }, arguments); },
+        __wbg_removeEventListener_a3f23c70077bdcc1: function() { return handleError(function (arg0, arg1, arg2, arg3) {
+            var v0 = getCachedStringFromWasm0(arg1, arg2);
+            getObject(arg0).removeEventListener(v0, getObject(arg3));
+        }, arguments); },
+        __wbg_removeItem_78e03a38da96e0ae: function() { return handleError(function (arg0, arg1, arg2) {
+            var v0 = getCachedStringFromWasm0(arg1, arg2);
+            getObject(arg0).removeItem(v0);
         }, arguments); },
         __wbg_remove_281d6b5594fade8f: function() { return handleError(function (arg0, arg1, arg2) {
             var v0 = getCachedStringFromWasm0(arg1, arg2);
@@ -664,26 +702,31 @@ function __wbg_get_imports() {
             console.warn(getObject(arg0));
         },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 48, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_702);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 52, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_804);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
             // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Event")], shim_idx: 9, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_371);
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_400);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000003: function(arg0, arg1) {
             // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("FocusEvent")], shim_idx: 9, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_371_2);
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_400_2);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000004: function(arg0, arg1) {
             // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MouseEvent")], shim_idx: 9, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_371_3);
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_400_3);
             return addHeapObject(ret);
         },
         __wbindgen_cast_0000000000000005: function(arg0, arg1) {
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 20, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_791);
+            return addHeapObject(ret);
+        },
+        __wbindgen_cast_0000000000000006: function(arg0, arg1) {
             var v0 = getCachedStringFromWasm0(arg0, arg1);
             // Cast intrinsic for `Ref(CachedString) -> Externref`.
             const ret = v0;
@@ -703,22 +746,26 @@ function __wbg_get_imports() {
     };
 }
 
-function __wasm_bindgen_func_elem_371(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_371(arg0, arg1, addHeapObject(arg2));
+function __wasm_bindgen_func_elem_791(arg0, arg1) {
+    wasm.__wasm_bindgen_func_elem_791(arg0, arg1);
 }
 
-function __wasm_bindgen_func_elem_371_2(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_371_2(arg0, arg1, addHeapObject(arg2));
+function __wasm_bindgen_func_elem_400(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_400(arg0, arg1, addHeapObject(arg2));
 }
 
-function __wasm_bindgen_func_elem_371_3(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_371_3(arg0, arg1, addHeapObject(arg2));
+function __wasm_bindgen_func_elem_400_2(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_400_2(arg0, arg1, addHeapObject(arg2));
 }
 
-function __wasm_bindgen_func_elem_702(arg0, arg1, arg2) {
+function __wasm_bindgen_func_elem_400_3(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_400_3(arg0, arg1, addHeapObject(arg2));
+}
+
+function __wasm_bindgen_func_elem_804(arg0, arg1, arg2) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        wasm.__wasm_bindgen_func_elem_702(retptr, arg0, arg1, addHeapObject(arg2));
+        wasm.__wasm_bindgen_func_elem_804(retptr, arg0, arg1, addHeapObject(arg2));
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         if (r1) {
@@ -729,8 +776,8 @@ function __wasm_bindgen_func_elem_702(arg0, arg1, arg2) {
     }
 }
 
-function __wasm_bindgen_func_elem_769(arg0, arg1, arg2, arg3) {
-    wasm.__wasm_bindgen_func_elem_769(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
+function __wasm_bindgen_func_elem_871(arg0, arg1, arg2, arg3) {
+    wasm.__wasm_bindgen_func_elem_871(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
 }
 
 
@@ -1091,6 +1138,341 @@ if (typeof document !== "undefined" && !document.getElementById("mt-header-style
   stylesheet.href = menuAssetUrl("menu.css").href;
   document.head.appendChild(stylesheet);
 }
-__wbg_init({ module_or_path: menuAssetUrl("menu_bg.wasm") }).catch((error) => {
+__wbg_init({ module_or_path: menuAssetUrl("menu_bg.wasm") }).then(enhanceMenu).catch((error) => {
   console.error("Failed to initialize the MonkeyTactics navigation.", error);
 });
+
+const menuArtwork = "<svg width=\"0\" height=\"0\" aria-hidden=\"true\" style=\"position:absolute\" xmlns=\"http://www.w3.org/2000/svg\">\r\n<defs>\r\n<symbol id=\"mt-face\" viewBox=\"106 45 268 246\" stroke-linecap=\"round\" fill=\"none\">\r\n\r\n      <g fill=\"#43dd80\" stroke=\"#0b3040\" stroke-width=\"5\">\r\n        <circle cx=\"151\" cy=\"173\" r=\"36\"/><circle cx=\"329\" cy=\"173\" r=\"36\"/>\r\n      </g>\r\n      <path d=\"M157 191a19 19 0 1 1 0-36m166 36a19 19 0 1 0 0-36\" stroke=\"#137e60\" stroke-width=\"12\"/>\r\n      <path d=\"M151 167Q151 103 211 88Q207 75 192 72Q223 65 241 81Q254 59 279 65L265 84Q331 99 329 171C329 237 292 277 240 277S151 236 151 167\" fill=\"#43dd80\" stroke=\"#0b3040\" stroke-width=\"5\"/>\r\n      <path d=\"M177 130Q197 107 238 116\" stroke=\"#abff91\" stroke-width=\"6\" opacity=\".6\"/>\r\n      <path d=\"M240 146C190 96 151 163 189 201C167 233 205 265 240 265S313 233 291 201C329 163 290 96 240 146\" fill=\"#ffedb5\"/>\r\n      <g stroke=\"#115844\" stroke-width=\"6\"><path d=\"M192 158q12-11 25-4m46 0q13-7 25 4\"/></g>\r\n      <g class=\"mt-eyes\">\r\n        <g class=\"mt-glance\">\r\n          <g fill=\"#112b36\"><ellipse cx=\"209\" cy=\"180\" rx=\"12\" ry=\"16\"/><ellipse cx=\"271\" cy=\"180\" rx=\"12\" ry=\"16\"/></g>\r\n          <g fill=\"white\"><circle cx=\"205\" cy=\"174\" r=\"4.5\"/><circle cx=\"267\" cy=\"174\" r=\"4.5\"/></g>\r\n        </g>\r\n      </g>\r\n      <path d=\"M232 201l3 2m10 0 3-2\" stroke=\"#24503b\" stroke-width=\"6\"/>\r\n      <path class=\"mt-smile\" d=\"M215 221Q240 246 265 221\" stroke=\"#193949\" stroke-width=\"6\"/>\r\n      <path d=\"M192 207l7 1m82 0 7-1\" stroke=\"#fb9778\" stroke-width=\"8\" opacity=\".6\"/>\r\n    \r\n</symbol>\r\n<symbol id=\"mt-apps\" viewBox=\"0 0 64 64\"><rect x=\"5\" y=\"5\" width=\"24\" height=\"24\" rx=\"7\" fill=\"#66e9d0\"/><rect x=\"35\" y=\"5\" width=\"24\" height=\"24\" rx=\"7\" fill=\"#ffc865\"/><rect x=\"5\" y=\"35\" width=\"24\" height=\"24\" rx=\"7\" fill=\"#86bcff\"/><rect x=\"35\" y=\"35\" width=\"24\" height=\"24\" rx=\"7\" fill=\"#c4afff\"/></symbol>\r\n<symbol id=\"mt-batch\" viewBox=\"0 0 64 64\"><path d=\"M4 42l28 15 28-15\" fill=\"none\" stroke=\"#88baff\" stroke-width=\"7\"/><path d=\"M4 30l28 15 28-15\" fill=\"none\" stroke=\"#4bdac0\" stroke-width=\"7\"/><path d=\"M4 18L32 3l28 15-28 15z\" fill=\"#fccc71\"/></symbol>\r\n<symbol id=\"mt-guide\" viewBox=\"0 0 64 64\"><path d=\"M4 10q16-4 28 6 12-10 28-6v42q-16-4-28 6-12-10-28-6z\" fill=\"#76e7ce\"/><path d=\"M32 17v39\" stroke=\"#087984\" stroke-width=\"4\"/></symbol>\r\n<symbol id=\"mt-finance\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-9 32 32)\"><rect x=\"6\" y=\"15\" width=\"46\" height=\"35\" rx=\"7\" fill=\"#78adc9\"/><path d=\"M12 23L42 5l8 16\" fill=\"#59e5c5\"/><rect x=\"6\" y=\"20\" width=\"50\" height=\"34\" rx=\"7\" fill=\"#26729b\"/><path d=\"M9 26h43\" stroke=\"#a1dffa\" stroke-width=\"3\"/><rect x=\"36\" y=\"31\" width=\"23\" height=\"14\" rx=\"5\" fill=\"#67f1d4\"/><circle cx=\"43\" cy=\"38\" r=\"3\" fill=\"#164159\"/></g><use href=\"#h-coin\" x=\"36\" y=\"1\" width=\"26\" height=\"26\"/></symbol>\r\n<symbol id=\"mt-health\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 56C-20 24 15 -6 32 15C49 -6 84 24 32 56\" fill=\"#ee6070\"/><path d=\"M32 51C-16 19 16 -4 32 16C48 -4 80 19 32 51\" fill=\"#ff8986\"/><path d=\"M4 32h17l6-12 8 22 6-14 3 4h16\" stroke=\"#fff5d3\" stroke-width=\"4\"/></symbol>\r\n<symbol id=\"mt-construction\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-10 32 32)\"><rect x=\"6\" y=\"6\" width=\"44\" height=\"49\" rx=\"4\" fill=\"#3892c9\"/><path d=\"M12 12h31v35H12zM12 28h31M24 28V12M30 47V28\" stroke=\"#b2e8fc\" stroke-width=\"2\"/></g><use href=\"#h-hat\" x=\"14\" y=\"15\" width=\"51\" height=\"51\"/></symbol>\r\n<symbol id=\"mt-words\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-14 22 30)\"><rect x=\"4\" y=\"8\" width=\"36\" height=\"40\" rx=\"6\" fill=\"#32948d\"/><rect x=\"4\" y=\"5\" width=\"36\" height=\"39\" rx=\"6\" fill=\"#75efd1\"/><text x=\"12\" y=\"35\" font-size=\"27\" fill=\"#12324b\">A</text></g><g transform=\"rotate(10 43 37)\"><rect x=\"26\" y=\"21\" width=\"34\" height=\"38\" rx=\"6\" fill=\"#cb823c\"/><rect x=\"26\" y=\"18\" width=\"34\" height=\"38\" rx=\"6\" fill=\"#ffda83\"/><text x=\"33\" y=\"47\" font-size=\"26\" fill=\"#443023\">Z</text></g></symbol>\r\n<symbol id=\"mt-productivity\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"7\" width=\"43\" height=\"53\" rx=\"6\" fill=\"#72a2ce\"/><rect x=\"10\" y=\"7\" width=\"39\" height=\"49\" rx=\"5\" fill=\"#e3f3ff\"/><rect x=\"19\" y=\"2\" width=\"21\" height=\"10\" rx=\"4\" fill=\"#4ddfc4\"/><path d=\"M17 23l4 4 6-8m-10 19 4 4 6-8\" stroke=\"#128e92\" stroke-width=\"3\"/><path d=\"M32 24h10M32 39h8\" stroke=\"#84afd6\" stroke-width=\"3\"/><path d=\"M36 56l2-10L55 20l8 6-17 26Z\" fill=\"#ffbf4b\"/><path d=\"M36 56l2-10 8 6\" fill=\"#334d6f\"/></symbol>\r\n<symbol id=\"mt-utilities\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"15\" width=\"50\" height=\"40\" rx=\"7\" fill=\"#e08a30\"/><path d=\"M22 16v-6h20v6\" stroke=\"#89c5f0\" stroke-width=\"6\"/><rect x=\"5\" y=\"16\" width=\"54\" height=\"21\" rx=\"6\" fill=\"#ffcb63\"/><path d=\"M7 36h50\" stroke=\"#633d2b\" stroke-width=\"3\"/><rect x=\"26\" y=\"29\" width=\"12\" height=\"14\" rx=\"3\" fill=\"#e7f5ff\"/><path d=\"M30 35h4\" stroke=\"#38526b\" stroke-width=\"3\"/></symbol>\r\n<symbol id=\"mt-qr\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"7\" fill=\"#e5f8ff\"/><path d=\"M14 14h12v12H14zM38 14h12v12H38zM14 38h12v12H14zM35 36h7v7h8v8m-14-4v4M32 14v7m0 8v3H16\" stroke=\"#143457\" stroke-width=\"4\"/><path d=\"M2 33h60\" stroke=\"#2adec0\" stroke-width=\"4\"/></symbol>\r\n<symbol id=\"mt-labs\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 7v17L8 50q-5 8 5 8h38q10 0 5-8L40 24V7\" stroke=\"#d6edff\" stroke-width=\"5\"/><path d=\"M21 35q5-5 11 0t11 0l11 18q1 3-3 3H13q-4 0-3-3Z\" fill=\"#a588ff\"/><path d=\"M20 6h24\" stroke=\"#6be8d6\" stroke-width=\"6\"/><circle cx=\"34\" cy=\"24\" r=\"4\" fill=\"#ffd16c\"/><circle cx=\"26\" cy=\"44\" r=\"4\" fill=\"#e2dcff\"/><circle cx=\"40\" cy=\"49\" r=\"3\" fill=\"#74eed6\"/></symbol>\r\n<symbol id=\"mt-password\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 3Q44 12 57 12Q59 49 32 61Q5 49 7 12Q20 12 32 3\" fill=\"#279aa4\"/><path d=\"M32 9Q42 16 51 17Q51 44 32 54Q13 44 13 17Q22 16 32 9\" fill=\"#65f6d6\"/><path d=\"M32 9v45Q13 44 13 17Q22 16 32 9\" fill=\"#39cab1\"/><path d=\"M21 31l8 8 15-17\" stroke=\"#133654\" stroke-width=\"6\"/></symbol>\r\n<symbol id=\"mt-house\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 29L32 9l21 20v27H11\" fill=\"#d2eaff\"/><path d=\"M8 29L32 8l24 21\" stroke=\"#4ae2c5\" stroke-width=\"7\"/><rect x=\"19\" y=\"34\" width=\"13\" height=\"22\" rx=\"2\" fill=\"#25678b\"/><use href=\"#h-coin\" x=\"34\" y=\"34\" width=\"29\" height=\"29\"/></symbol>\r\n<symbol id=\"mt-chart\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"40\" width=\"10\" height=\"18\" rx=\"2\" fill=\"#568acf\"/><rect x=\"20\" y=\"30\" width=\"10\" height=\"28\" rx=\"2\" fill=\"#26b9b5\"/><rect x=\"34\" y=\"33\" width=\"10\" height=\"25\" rx=\"2\" fill=\"#63ecd6\"/><rect x=\"48\" y=\"21\" width=\"10\" height=\"37\" rx=\"2\" fill=\"#ffce69\"/><path d=\"M6 31l18-14 13 6L55 6H43m12 0v10\" stroke=\"#d2f5ff\" stroke-width=\"4\"/></symbol>\r\n<symbol id=\"mt-clock\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#319aaa\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#e1f4fc\"/><path d=\"M32 14v18l12 8\" stroke=\"#12345a\" stroke-width=\"5\"/><circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#ffc047\"/></symbol>\r\n<symbol id=\"mt-calculator\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-9 32 32)\"><rect x=\"9\" y=\"4\" width=\"46\" height=\"57\" rx=\"8\" fill=\"#3783ac\"/><rect x=\"10\" y=\"2\" width=\"44\" height=\"55\" rx=\"7\" fill=\"#9dcbf5\"/><rect x=\"16\" y=\"9\" width=\"32\" height=\"12\" rx=\"2\" fill=\"#154262\"/><path d=\"M34 15h9\" stroke=\"#70f9db\" stroke-width=\"3\"/><path d=\"M20 30h1m10 0h1m10 0h1M20 39h1m10 0h1M20 48h1m10 0h1\" stroke=\"#255375\" stroke-width=\"6\"/><rect x=\"39\" y=\"36\" width=\"8\" height=\"15\" rx=\"3\" fill=\"#ee9a35\"/></g></symbol>\r\n<symbol id=\"mt-knight\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 48Q16 37 34 26L16 35L7 28L22 9L23 3L32 8Q59 9 49 48Z\" fill=\"#ffda87\"/><path d=\"M31 8Q58 9 49 48H39Q52 21 31 8\" fill=\"#d99836\"/><circle cx=\"24\" cy=\"18\" r=\"2.4\" fill=\"#533917\"/><path d=\"M15 48h36M11 56h44\" stroke=\"#ffc34d\" stroke-width=\"6\"/></symbol>\r\n<symbol id=\"mt-convert\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 21h50L44 9\" stroke=\"#71eed3\" stroke-width=\"7\"/><path d=\"M58 43H8l12 12\" stroke=\"#ffce6c\" stroke-width=\"7\"/></symbol>\r\n<symbol id=\"mt-tiles\" viewBox=\"0 0 64 64\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5\" width=\"26\" height=\"26\" rx=\"5\" fill=\"#58daa1\"/><rect x=\"34\" y=\"5\" width=\"26\" height=\"26\" rx=\"5\" fill=\"#ffcf62\"/><rect x=\"4\" y=\"35\" width=\"26\" height=\"25\" rx=\"5\" fill=\"#86a5cd\"/><rect x=\"34\" y=\"35\" width=\"26\" height=\"25\" rx=\"5\" fill=\"#58daa1\"/><path d=\"M41 47l5 5 8-10\" stroke=\"#123655\" stroke-width=\"4\"/></symbol>\r\n</defs></svg>";
+// Rust owns the directory, search ranking and saved state. This adapter manages
+// browser-specific interactions with the native modal, pointer and keyboard.
+function enhanceMenu() {
+  const root = document.querySelector("#mt-header");
+  const dialog = root?.querySelector("#mt-mobile-drawer");
+  if (!dialog) return;
+  const trigger = root.querySelector(".mt-hamburger");
+  const close = dialog.querySelector(".mt-drawer-heading button");
+  const slot = dialog.querySelector(".mt-slot");
+  const box = document.querySelector(".mt-search");
+  const input = box.querySelector("input");
+  const originalPlaceholder = () => box.closest("#home-search") ? "What would you like to do?" : "Search tools, apps and guides";
+  const mobile = matchMedia("(max-width: 819px)");
+  const favoritesKey = "monkeytactics.menu-favorites";
+  const refresh = () => window.dispatchEvent(new Event("mt-refresh"));
+  const pins = () => {
+    try { return JSON.parse(localStorage.getItem(favoritesKey))?.tool_ids || []; }
+    catch { return []; }
+  };
+  const message = dialog.querySelector(".mt-message");
+  let timer;
+  function notify(text, smile = false) {
+    clearTimeout(timer);
+    message.textContent = text;
+    dialog.classList.toggle("mt-happy", smile);
+    timer = setTimeout(() => {
+      message.textContent = "";
+      dialog.classList.remove("mt-happy");
+    }, 2300);
+  }
+
+  root.insertAdjacentHTML("afterbegin", menuArtwork);
+  function graphic(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.classList.add("mt-graphic");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    use.setAttribute("href", "#mt-" + name);
+    svg.append(use);
+    return svg;
+  }
+  for (const holder of root.querySelectorAll(".mt-brand-logo,.mt-peek")) {
+    const svg = graphic("face");
+    const face = root.querySelector("#mt-face");
+    svg.setAttribute("viewBox", face.getAttribute("viewBox"));
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.replaceChildren(...Array.from(face.children, child => child.cloneNode(true)));
+    holder.append(svg);
+  }
+  const logos = {snip:"snipsecure.png", dupe:"dupeharbor.png", commander:"monkey-commander.svg"};
+  function icon(name) {
+    if (!Object.hasOwn(logos, name)) return graphic(name);
+    const image = new Image(32, 32);
+    image.alt = "";
+    image.className = "mt-graphic";
+    image.src = "/assets/images/" + logos[name];
+    return image;
+  }
+  const lifetimeDays = 30;
+  const releases = {
+    "crossword-solver": ["Updated", "2026-12-23"],
+    "loan-mortgage-calculator": ["Updated", "2026-12-23"],
+    "calorie-calculator": ["Updated", "2026-12-23"],
+    "password-generator": ["Updated", "2026-12-21"],
+    "commander": ["New", "2026-12-09"]
+  };
+  function badge(link, id) {
+    if (!Object.hasOwn(releases, id)) return;
+    const [label, date] = releases[id];
+    const age = (Date.now() - Date.parse(date)) / 86400000;
+    if (age < 0 || age >= lifetimeDays) return;
+    const pill = document.createElement("span");
+    pill.className = "mt-badge";
+    pill.textContent = label;
+    link.append(pill);
+  }
+
+  // Both surfaces use the same release calendar and expiry.
+  for (const item of document.querySelectorAll("#toolsDirectory [data-release]")) {
+    badge(item, item.dataset.release);
+  }
+  window.dispatchEvent(new Event("mt-badges-ready"));
+  const directory = new Map();
+  const groups = dialog.querySelector(".mt-groups");
+  function decorate() {
+    for (const item of dialog.querySelectorAll("[data-icon]:not(.mt-decorated)")) {
+      item.classList.add("mt-decorated");
+      item.prepend(icon(item.dataset.icon));
+      if (item.matches("a")) badge(item.querySelector("strong"), item.dataset.icon);
+    }
+    for (const row of groups.querySelectorAll(".mt-tool-row:not([data-ready])")) {
+      row.dataset.ready = "1";
+      const summary = row.closest("details").querySelector("summary");
+      const link = row.querySelector("a");
+      directory.set(row.dataset.tool, {icon:summary.dataset.icon, label:Array.from(summary.childNodes).find(node => node.nodeType === Node.TEXT_NODE)?.textContent || "Tool"});
+      if (link.pathname === location.pathname.replace(/\.html$/, "") && summary.dataset.icon !== "batch") {
+        row.closest("details").open = true;
+        link.setAttribute("aria-current", "page");
+      }
+      badge(link, row.dataset.tool);
+    }
+    for (const row of dialog.querySelectorAll(".mt-favorites-list .mt-tool-row:not([draggable])")) {
+      row.draggable = true;
+      const name = row.querySelector("a").textContent;
+      const handle = document.createElement("button");
+      handle.className = "mt-grip";
+      handle.type = "button";
+      handle.title = "Move " + name + " with arrow keys, drag, or tap to move up";
+      handle.setAttribute("aria-label", handle.title);
+      handle.textContent = "⠿";
+      row.prepend(handle);
+    }
+  }
+  new MutationObserver(decorate).observe(dialog, {childList:true, subtree:true});
+  decorate();
+
+  function highlight(span, term) {
+    const label = span.textContent;
+    const start = label.toLowerCase().indexOf(term);
+    if (!term || start < 0) {
+      if (span.children.length) span.textContent = label;
+      return;
+    }
+    const mark = document.createElement("mark");
+    mark.textContent = label.slice(start, start + term.length);
+    span.replaceChildren(label.slice(0,start), mark, label.slice(start + term.length));
+  }
+  function renderOptions() {
+    const query = input.value.trim().toLowerCase();
+    if (query) message.textContent = "";
+    for (const option of box.querySelectorAll('[role="option"]')) {
+      if (option.dataset.query === query) continue;
+      option.dataset.query = query;
+      const id = option.id.slice("mt-search-option-".length);
+      const group = directory.get(id);
+      const caption = option.querySelector("small");
+      if (group && caption.textContent === "Tool") caption.textContent = group.label;
+      if (!option.querySelector(".mt-graphic")) {
+        option.prepend(icon(group?.icon || (id.startsWith("app-") ? id.slice(4) : "guide")));
+      }
+      highlight(option.querySelector("span"), query);
+    }
+    const active = box.querySelector(".active");
+    if (active) {
+      const list = active.parentElement;
+      const offset = active.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (offset < 0) list.scrollTop += offset;
+      else if (offset + active.offsetHeight > list.clientHeight) list.scrollTop += offset + active.offsetHeight - list.clientHeight;
+    }
+  }
+  new MutationObserver(renderOptions).observe(box, {childList:true,subtree:true});
+  input.addEventListener("input", () => queueMicrotask(renderOptions));
+  box.querySelector("kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+
+  let savedScroll = 0;
+  let anchor;
+  let returnFocus;
+  let command = false;
+  function syncModal() {
+    if (trigger.getAttribute("aria-expanded") === "true" && !dialog.open) {
+      message.textContent = "";
+      refresh();
+      returnFocus = document.activeElement;
+      anchor = document.createComment("search");
+      box.before(anchor);
+      slot.append(box);
+      input.placeholder = originalPlaceholder();
+      dialog.showModal();
+      dialog.scrollTop = command ? 0 : savedScroll;
+      (command ? input : close).focus({preventScroll:true});
+      if (command) input.select();
+      command = false;
+    } else if (trigger.getAttribute("aria-expanded") === "false" && dialog.open) {
+      savedScroll = dialog.scrollTop;
+      input.value = "";
+      input.dispatchEvent(new Event("input", {bubbles:true}));
+      anchor.replaceWith(box);
+      input.placeholder = originalPlaceholder();
+      message.textContent = "";
+      dialog.close();
+      (returnFocus?.isConnected && returnFocus !== document.body ? returnFocus : trigger).focus({preventScroll:true});
+    }
+  }
+  new MutationObserver(syncModal).observe(trigger, {attributes:true,attributeFilter:["aria-expanded"]});
+  dialog.addEventListener("cancel", event => { event.preventDefault(); close.click(); });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) {
+      const b = dialog.getBoundingClientRect();
+      if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) close.click();
+    }
+    if (event.target.closest("a")) setTimeout(() => close.click(), 0);
+  });
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k" && root.getClientRects().length) {
+      event.preventDefault();
+      if (dialog.open) { input.focus(); input.select(); }
+      else { command = true; trigger.click(); }
+    }
+    if (!dialog.open || event.key !== "Tab") return;
+    const targets = [...dialog.querySelectorAll("button:not([disabled]),input,summary,a[href]:not([tabindex='-1'])")]
+      .filter(el => el.getClientRects().length);
+    const first = targets[0], last = targets.at(-1);
+    if (event.shiftKey && event.target === first || !event.shiftKey && event.target === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  });
+  let touch;
+  dialog.addEventListener("touchstart", event => {
+    touch = mobile.matches && event.touches.length === 1 && !event.target.closest("input,.mt-grip") ? event.touches[0] : null;
+  }, {passive:true});
+  dialog.addEventListener("touchend", event => {
+    const end = event.changedTouches[0];
+    if (touch && end.clientX - touch.clientX > 85 && Math.abs(end.clientY - touch.clientY) < 50) close.click();
+    touch = null;
+  }, {passive:true});
+
+  const favoriteRow = target => target.closest(".mt-favorites-list .mt-tool-row");
+  function move(id, to) {
+    const ids = pins();
+    const from = ids.indexOf(id);
+    if (from < 0 || to < 0 || to >= ids.length || from === to) return;
+    ids.splice(from, 1);
+    ids.splice(to, 0, id);
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify({version:1, tool_ids:ids}));
+    } catch { notify("This browser couldn't save the new order."); return; }
+    refresh();
+    queueMicrotask(() => dialog.querySelectorAll(".mt-grip")[to]?.focus());
+    notify("Moved to position " + (to + 1) + " of " + ids.length);
+  }
+  dialog.addEventListener("keydown", event => {
+    if (!event.target.matches(".mt-grip")) return;
+    const id = favoriteRow(event.target).dataset.tool;
+    const ids = pins();
+    const i = ids.indexOf(id);
+    const positions = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-1, ArrowDown:i+1, Home:0, End:ids.length-1};
+    if (Object.hasOwn(positions,event.key)) {
+      event.preventDefault();
+      move(id, positions[event.key]);
+    }
+  });
+  // Touch dragging starts on the grip so the rest of the card can scroll.
+  let touchDrag;
+  dialog.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch" || !event.target.matches(".mt-grip")) return;
+    touchDrag = {id:favoriteRow(event.target).dataset.tool, x:event.clientX, y:event.clientY};
+    event.target.setPointerCapture(event.pointerId);
+  });
+  dialog.addEventListener("pointermove", event => {
+    if (!touchDrag || Math.hypot(event.clientX-touchDrag.x, event.clientY-touchDrag.y) < 8) return;
+    const target = document.elementFromPoint(event.clientX,event.clientY);
+    const row = target && favoriteRow(target);
+    touchDrag.moving = true;
+    dialog.querySelector(".mt-drop")?.classList.remove("mt-drop");
+    row?.classList.add("mt-drop");
+  });
+  dialog.addEventListener("pointercancel", () => {
+    touchDrag = null;
+    dialog.querySelector(".mt-drop")?.classList.remove("mt-drop");
+  });
+  dialog.addEventListener("pointerup", () => {
+    if (touchDrag?.moving) {
+      const row = dialog.querySelector(".mt-drop");
+      row?.classList.remove("mt-drop");
+      if (row) move(touchDrag.id, pins().indexOf(row.dataset.tool));
+    }
+    setTimeout(() => { touchDrag = null; }, 0);
+  });
+  let dragged;
+  dialog.addEventListener("dragstart", event => {
+    const row = favoriteRow(event.target);
+    if (!row) return;
+    dragged = row.dataset.tool;
+    event.dataTransfer.setData("text/plain", dragged);
+    event.dataTransfer.effectAllowed = "move";
+  });
+  dialog.addEventListener("dragover", event => {
+    const row = favoriteRow(event.target);
+    if (!dragged || !row) return;
+    event.preventDefault();
+    row.classList.add("mt-drop");
+  });
+  dialog.addEventListener("dragleave", event => favoriteRow(event.target)?.classList.remove("mt-drop"));
+  dialog.addEventListener("dragend", () => {
+    dragged = null;
+    dialog.querySelectorAll(".mt-drop").forEach(row => row.classList.remove("mt-drop"));
+  });
+  dialog.addEventListener("drop", event => {
+    const row = favoriteRow(event.target);
+    if (!dragged || !row) return;
+    event.preventDefault();
+    move(dragged, pins().indexOf(row.dataset.tool));
+    dragged = null;
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target.closest(".mt-grip")) {
+      if (touchDrag?.moving) return;
+      const id = favoriteRow(event.target).dataset.tool;
+      const ids = pins();
+      move(id, (ids.indexOf(id) + ids.length - 1) % ids.length);
+    }
+    if (event.target.closest(".mt-clear")) {
+      setTimeout(() => {
+        close.focus({preventScroll:true});
+        notify(dialog.querySelector(".mt-recent") ? "History couldn't be cleared." : "History cleared.");
+        refresh();
+      }, 0);
+    }
+    const star = event.target.closest(".mt-favorite-toggle");
+    if (!star || !dialog.open) return;
+    const row = star.closest(".mt-tool-row");
+    const id = row.dataset.tool;
+    const adding = star.getAttribute("aria-pressed") !== "true";
+    const index = [...dialog.querySelectorAll(".mt-favorites-list .mt-favorite-toggle")].indexOf(star);
+    if (adding && pins().length >= 12) {
+      event.stopPropagation();
+      notify("12 favorites saved. Remove one to add another.");
+      return;
+    }
+    setTimeout(() => {
+      const saved = pins().includes(id) === adding;
+      if (!saved) refresh();
+      notify(!saved ? "Enable browser storage to save favorites." :
+        adding ? "Added to favorites" : "Removed from favorites", adding && saved);
+      if (index >= 0) {
+        const buttons = dialog.querySelectorAll(".mt-favorites-list .mt-favorite-toggle");
+        (buttons[index] || buttons[index-1] || close).focus({preventScroll:true});
+      }
+    }, 0);
+  }, true);
+}

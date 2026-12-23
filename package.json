@@ -25,7 +25,8 @@
     "build:tools-directory": "node scripts/generate-tools-directory-capabilities.mjs",
     "build:wasm": "npm run build:qr-wasm && npm run build:qr-decoder-wasm && npm run build:mortgage-wasm && npm run build:precious-metals-wasm && npm run build:insulation-wasm && npm run build:word-wasm && npm run build:text-wasm && npm run build:menu-wasm",
     "build:sitemaps": "node scripts/generate-sitemaps.mjs",
-    "build": "npm run build:tools-directory && npm run build:anagram-wasm && npm run build:anagram-architect && npm run build:wasm && npm run build:qr && npm run build:sitemaps",
+    "build:footer": "node scripts/sync-site-footer.mjs",
+    "build": "npm run build:footer && npm run build:tools-directory && npm run build:anagram-wasm && npm run build:anagram-architect && npm run build:wasm && npm run build:qr && npm run build:sitemaps",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.cjs tests/*.test.mjs"
   },

@@ -16,13 +16,23 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars" /><link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-13" /><link rel="stylesheet" href="/assets/css/tools/lumber-board-foot-calculator.css?v=20261011-project-v2"><script src="/assets/js/tools/lumber-board-foot-calculator/lumber-engine.js?v=20261011-project-v2" defer></script><script src="/assets/js/tools/lumber-board-foot-calculator/lumber-board-foot-calculator.js?v=20261011-project-v2" defer></script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/tools/construction.css?v=20261223-1" media="screen">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="lumber-board-foot-calculator"></script>
 </head>
-<body class="construction-calculator-page premium-tool-page construction-premium-page lumber-tool-page"><main>
-  <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
-  <section class="premium-tool-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/#calculators">Calculators</a><span class="sep">/</span><span>Lumber Board Foot Calculator</span></nav><div class="premium-hero-grid"><div><p class="premium-eyebrow">Measure boards with confidence</p><h1>Lumber Board Foot Calculator</h1><p class="premium-hero-copy">Plan a complete lumber order with multiple board sizes, waste allowances, clear pricing, and weight from actual dimensions.</p><div class="premium-hero-pills" aria-label="Lumber calculator features"><span>Multiple board sizes</span><span>Order costs</span><span>Actual-volume weight</span></div></div><div class="premium-hero-stat" aria-hidden="true"><span>Understand every board</span><strong>Dimensions <i>meet</i> yield</strong><small>Measure once. Price and move with clarity.</small></div></div></section>
-  <section class="tool-widget construction-calculator-section" aria-labelledby="calc-heading"><div class="premium-app-title construction-app-title"><div class="premium-section-kicker">01 / Estimate</div><h2 id="calc-heading">Build your lumber shopping list</h2><p>Add each board size, set purchasing dimensions and prices, then review your order.</p></div>
+<body id="top" class="construction-calculator-page premium-tool-page construction-premium-page lumber-tool-page"><main>
+  <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
+  <section class="premium-tool-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/construction">Construction</a><span class="sep">/</span><span>Lumber Board Foot Calculator</span></nav><div class="premium-hero-grid">
+      <div>
+        <p class="premium-eyebrow">Boards &amp; pricing</p>
+        <h1>Lumber Board Foot <span>Calculator</span></h1>
+        <p class="premium-hero-copy">Combine board sizes in one order and estimate board feet, waste, total cost and weight.</p>
+      </div>
+      <svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#orbit"/><use href="/assets/images/construction.svg?v=20261223-1#lumber-board-foot"/></svg>
+    </div>
+  </section>
+  <section class="tool-widget construction-calculator-section" aria-labelledby="calc-heading"><div class="premium-app-title construction-app-title"><div class="premium-section-kicker">01 / Estimate</div><h2 id="calc-heading">Plan your lumber order</h2><p>Add each board size, set purchasing dimensions and prices, then review your order.</p></div>
   <div class="lumber-toolbar"><label>Measurement units <select id="units"><option value="imperial">Inches / feet</option><option value="metric">Millimeters / meters</option></select></label><button id="example" type="button">Load example</button><button id="reset" type="button">Reset project</button></div>
   <p class="lumber-method-note">Board-foot pricing uses your entered purchasing dimensions. Enter actual finished dimensions separately for physical volume and weight. Supplier tally rules can differ; confirm the dimensions used on your quote.</p>
   <div class="lumber-workspace"><div><div id="boards"></div><button id="add" type="button">+ Add board size</button><fieldset class="lumber-product"><legend>Project allowances</legend><div class="lumber-fields"><label class="input-group">Extra boards / waste (%)<input id="waste" type="number" min="0" max="100" step="0.1"></label><label class="input-group">Sales tax (%)<input id="tax" type="number" min="0" max="100" step="0.1"></label></div><p class="lumber-hint">Extra boards are rounded up separately for each size. Tax applies to the lumber subtotal. Prices use one currency of your choice.</p></fieldset><p id="saveStatus" class="lumber-hint" role="status"></p></div>
@@ -35,4 +45,53 @@
     <a href="/tools/drywall-calculator" class="related-card"><strong>🏠 Drywall Calculator</strong><span>Plan wall and ceiling sheets, finishing supplies, and costs.</span></a>
     <a href="/tools/concrete-calculator" class="related-card"><strong>🧱 Concrete Calculator</strong><span>Estimate slab concrete and weight.</span></a>
   </div></section>
-</main><section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot"><div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div><a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a></section><footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer></body></html>
+</main><footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer></body></html>

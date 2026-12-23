@@ -11,420 +11,185 @@
   <title>Privacy Policy — MonkeyTactics</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-        content="MonkeyTactics Privacy Policy — local browser processing, limited password breach and crossword definition requests, device-local caching, and third-party services." />
+        content="See what MonkeyTactics saves in your browser, when tools contact other services, and how to manage your data. We do not serve ads." />
   <meta name="robots" content="noindex, follow" />
 
   <!-- Open Graph -->
   <meta property="og:title"       content="Privacy Policy — MonkeyTactics" />
-  <meta property="og:description" content="Learn how MonkeyTactics processes most inputs locally and handles limited password breach checks, local QR decoding, crossword definition lookups, and device-local caching." />
+  <meta property="og:description" content="Learn how MonkeyTactics handles tool inputs, saved projects, shared links and contact messages. We do not serve ads." />
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://monkeytactics.com/privacy" />
 
-  <!-- Global Stylesheet -->
-  <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars" />
-
-  <!-- Privacy-page overrides -->
-  <style>
-    /* Hero variant for inner pages */
-    .hero--inner {
-      padding: 1.75rem 2rem;
-    }
-
-    .hero--inner h1 {
-      font-size: 1.9rem;
-    }
-
-    /* Last updated badge */
-    .last-updated {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 0.2rem 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Prose policy sections */
-    .policy-body {
-      max-width: 740px;
-    }
-
-    .policy-section {
-      margin-top: 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .policy-section:first-child {
-      margin-top: 1rem;
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .policy-section h2 {
-      font-size: 1.15rem;
-      margin: 0 0 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .policy-section p {
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0 0 0.75rem;
-    }
-
-    .policy-section p:last-child {
-      margin-bottom: 0;
-    }
-
-    .policy-section ul {
-      color: var(--muted);
-      line-height: 1.75;
-      padding-left: 1.4rem;
-      margin: 0.5rem 0 0.75rem;
-    }
-
-    .policy-section ul li {
-      margin-bottom: 0.4rem;
-    }
-
-    /* Inline highlight for key terms */
-    .policy-section strong {
-      color: var(--text);
-    }
-
-    /* Summary table */
-    .summary-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-      font-size: 0.875rem;
-    }
-
-    .summary-table th,
-    .summary-table td {
-      text-align: left;
-      padding: 0.65rem 0.85rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .summary-table th {
-      color: var(--text);
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .summary-table td {
-      color: var(--muted);
-    }
-
-    .summary-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge-yes {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .badge-no {
-      color: #f87171;
-      font-weight: 600;
-    }
-
-    .badge-limited {
-      color: #fbbf24;
-      font-weight: 600;
-    }
-
-    /* Contact card */
-    .contact-card {
-      margin-top: 1rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.9rem;
-    }
-
-    .contact-card .contact-icon {
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-
-    .contact-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .contact-card a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* CTA strip */
-    .policy-cta {
-      margin-top: 2.5rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 600px) {
-      .hero--inner {
-        padding: 1.25rem;
-      }
-
-      .hero--inner h1 {
-        font-size: 1.5rem;
-      }
-
-      .policy-cta {
-        flex-direction: column;
-      }
-
-      .summary-table th,
-      .summary-table td {
-        padding: 0.5rem 0.6rem;
-      }
-    }
-  </style>
-  <meta name="author" content="MonkeyTactics" />
-  <meta name="date" content="2026-12-16" />
+  <link rel="canonical" href="https://monkeytactics.com/privacy">
+  <link rel="stylesheet" href="/assets/css/shared/style.css?v=20260903-branded-scrollbars">
+  <link rel="stylesheet" href="/assets/css/shared/policy.css?v=20261223-1">
+  <meta name="date" content="2026-12-23">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
 </head>
 
-<body>
+<body id="top" class="policy-page sticky-footer-page">
   <main>
 
     <!-- HEADER -->
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
-    <!-- PAGE HERO -->
-    <section class="hero hero--inner" aria-labelledby="privacy-heading">
-      <h1 id="privacy-heading">Privacy Policy</h1>
-      <p>We built MonkeyTactics to be private by design. Most data never leaves your device.
-         This page explains exactly what we do — and don't — collect.</p>
-    </section>
-
-    <!-- POLICY BODY -->
-    <div class="policy-body">
-
-      <span class="last-updated">Last updated: December 16, 2026</span>
-
-      <!-- QUICK SUMMARY TABLE -->
-      <section class="policy-section" aria-labelledby="summary-heading">
-        <h2 id="summary-heading">📋 Quick Summary</h2>
-        <p>Here's an at-a-glance overview before you read the full details below.</p>
-
-        <table class="summary-table" role="table" aria-label="Privacy summary">
-          <thead>
-            <tr>
-              <th>What</th>
-              <th>Collected?</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Calculator and tool inputs</td>
-              <td><span class="badge-limited">Limited</span></td>
-              <td>Normally processed locally; password breach checks and optional crossword definition lookups have the limited disclosures described below</td>
-            </tr>
-            <tr>
-              <td>Device-local breach cache</td>
-              <td><span class="badge-limited">Limited</span></td>
-              <td>Stores anonymous range replies for up to 24 hours; never stores passwords or complete password hashes</td>
-            </tr>
-            <tr>
-              <td>Personal information</td>
-              <td><span class="badge-no">No</span></td>
-              <td>No accounts, no sign-up, no names or emails collected</td>
-            </tr>
-            <tr>
-              <td>Cookies</td>
-              <td><span class="badge-no">No</span></td>
-              <td>No tracking or advertising cookies are set</td>
-            </tr>
-            <tr>
-              <td>Advertising (AdSense)</td>
-              <td><span class="badge-yes">Yes</span></td>
-              <td>Google may serve ads; see Google's own privacy policy</td>
-            </tr>
-            <tr>
-              <td>Personal data sold</td>
-              <td><span class="badge-no">No</span></td>
-              <td>We do not sell personal data; limited tool requests are used only to provide the features described below</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- 1. WHO WE ARE -->
-      <section class="policy-section" aria-labelledby="who-heading">
-        <h2 id="who-heading">1. Who We Are</h2>
-        <p>MonkeyTactics (<strong>monkeytactics.com</strong>) is a free online tool and calculator site.
-           References to <strong>"we"</strong>, <strong>"us"</strong>, or <strong>"our"</strong> throughout
-           this policy refer to MonkeyTactics and its operator.</p>
-        <p>If you have any questions about this policy, you can reach us via the
-           <a href="/contact" style="color: var(--accent);">contact page</a>.</p>
-      </section>
-
-      <!-- 2. CALCULATOR DATA -->
-      <section class="policy-section" aria-labelledby="calculator-heading">
-        <h2 id="calculator-heading">2. Calculator &amp; Tool Data</h2>
-        <p>Most calculations and tool operations on MonkeyTactics run <strong>entirely within your browser</strong>
-           using client-side JavaScript. Except for the limited network features described below:</p>
-        <ul>
-          <li>Numbers, financial figures, health metrics, uploaded files, images, and other ordinary tool inputs are not transmitted to MonkeyTactics.</li>
-          <li>Results are computed locally on your device and displayed instantly.</li>
-          <li>Entered values are not saved as user records or associated with an account.</li>
-        </ul>
-        <h3>Password breach checks</h3>
-        <p>When you choose <strong>Check for breach</strong> on the Password Generator, your browser creates
-           a SHA-1 fingerprint of the password locally. Only the first five characters of that fingerprint
-           are sent to the Pwned Passwords range API. The password and complete fingerprint are never sent.
-           The API returns a large anonymous group of possible matches, and the exact comparison happens on
-           your device.</p>
-        <p>The anonymous range reply is stored in your browser's IndexedDB cache for up to 24 hours so repeated
-           checks do not make another API request. The cache keeps no more than 100 recently used range replies.
-           It does not store the entered password, complete password hash, or selected matching record, and your
-           browser may clear the cache according to its own storage rules.</p>
-        <h3>QR Code Decoder web-link resolution</h3>
-        <p>QR images, screenshots, clipboard images, and camera frames are decoded locally and are not uploaded.
-           Decoded web links are not sent to a redirect resolver. Final destination resolution is disabled.
-           The decoder never opens a link automatically.</p>
-        <h3>Crossword Solver definition lookups</h3>
-        <p>Crossword patterns, filters, and matching run locally in your browser. If you click a
-           matching word to view its definition, the solver checks local WordNet first. If a local definition
-           is unavailable and Offline Mode is off, the browser sends the lookup word to a MonkeyTactics
-           endpoint, which requests definitions from the
-           <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener noreferrer"
-              style="color: var(--accent);">Datamuse API</a>. The pattern, filters, and complete
-           result list are not included in that request.</p>
-        <p>Datamuse states that its servers keep a temporary log of API queries and discard that log
-           at the end of the day after the request. Datamuse retains only long-term aggregate request
-           counts grouped by broad request category. Definition lookups are optional and occur only
-           after you select a result.</p>
-      </section>
-
-      <!-- 3. CLOUDFLARE CDN & SECURITY -->
-      <section class="policy-section" aria-labelledby="cloudflare-heading">
-        <h2 id="cloudflare-heading">3. Cloudflare CDN &amp; Security</h2>
-        <p>Our site is served through <strong>Cloudflare</strong>, which may collect technical information
-           such as IP addresses, device details, and security-related data to provide performance optimization
-           and protection against malicious traffic. This data is processed by Cloudflare according to its own
-           Privacy Policy.</p>
-      </section>
-
-      <!-- 4. COOKIES -->
-      <section class="policy-section" aria-labelledby="cookies-heading">
-        <h2 id="cookies-heading">4. Cookies</h2>
-        <p>MonkeyTactics itself does <strong>not</strong> set any first-party cookies for tracking,
-           personalisation, or advertising purposes.</p>
-        <p>Third-party services embedded on the site (such as Google AdSense, described below) may set
-           their own cookies in accordance with their own privacy policies. You can control or disable
-           these through your browser's cookie settings.</p>
-      </section>
-
-      <!-- 5. ADVERTISING -->
-      <section class="policy-section" aria-labelledby="advertising-heading">
-        <h2 id="advertising-heading">5. Advertising</h2>
-        <p>MonkeyTactics displays advertisements served by <strong>Google AdSense</strong> to support the
-           cost of running the site and keeping all tools free.</p>
-        <p>Google AdSense may use cookies and similar technologies to serve ads based on your prior visits
-           to this or other websites. You can opt out of personalised advertising by visiting
-           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer"
-              style="color: var(--accent);">Google's Ad Settings</a>, or by using the
-           <a href="https://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer"
-              style="color: var(--accent);">NAI opt-out tool</a>.</p>
-        <p>For more information on how Google uses data from sites that use its services, see
-           <a href="https://policies.google.com/technologies/partner-sites" target="_blank"
-              rel="noopener noreferrer" style="color: var(--accent);">Google's Privacy &amp; Terms</a>.</p>
-      </section>
-
-      <!-- 6. THIRD-PARTY LINKS -->
-      <section class="policy-section" aria-labelledby="links-heading">
-        <h2 id="links-heading">6. Third-Party Links</h2>
-        <p>Some pages on MonkeyTactics may contain links to external websites for reference or context.
-           We are not responsible for the privacy practices or content of those external sites. We recommend
-           reviewing the privacy policy of any third-party site you visit.</p>
-      </section>
-
-      <!-- 7. CHILDREN'S PRIVACY -->
-      <section class="policy-section" aria-labelledby="children-heading">
-        <h2 id="children-heading">7. Children's Privacy</h2>
-        <p>MonkeyTactics is a general-purpose tool site and is not directed at children under the age of 13.
-           We do not knowingly collect any personal information from children. If you believe a child has
-           provided personal information through this site, please contact us so we can address it.</p>
-      </section>
-
-      <!-- 8. YOUR RIGHTS -->
-      <section class="policy-section" aria-labelledby="rights-heading">
-        <h2 id="rights-heading">8. Your Rights</h2>
-        <p>Because MonkeyTactics does not collect personally identifiable information, there is generally
-           no personal data for us to retrieve, correct, or delete on your behalf. However, depending on
-           your location, you may have rights under applicable privacy laws such as the
-           <strong>GDPR</strong> (EU/UK) or <strong>CCPA</strong> (California).</p>
-        <p>If you have any privacy-related questions or requests, please reach out via the
-           <a href="/contact" style="color: var(--accent);">contact page</a> and we will respond
-           as promptly as possible.</p>
-      </section>
-
-      <!-- 9. CHANGES TO THIS POLICY -->
-      <section class="policy-section" aria-labelledby="changes-heading">
-        <h2 id="changes-heading">9. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time to reflect changes in the site, applicable
-           law, or our practices. When we do, the <strong>"Last updated"</strong> date at the top of this
-           page will be revised. Continued use of MonkeyTactics after any changes constitutes acceptance
-           of the updated policy.</p>
-        <p>We encourage you to review this page periodically to stay informed.</p>
-      </section>
-
-      <!-- 10. CONTACT -->
-      <section class="policy-section" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">10. Contact Us</h2>
-        <p>If you have questions or concerns about this Privacy Policy or how your data is handled,
-           please get in touch:</p>
-
-        <div class="contact-card">
-          <span class="contact-icon" aria-hidden="true">✉️</span>
-          <p>Use the <a href="/contact">contact page</a> to send us a message.
-             We aim to respond within 2 business days.</p>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <div class="policy-cta">
-      <a href="/" class="btn-primary">⚡ Back to Home</a>
-        <a href="/about" class="btn-ghost">About MonkeyTactics</a>
+    <header class="policy-hero" aria-labelledby="privacy-heading">
+      <div>
+        <p class="policy-date">Last updated: December 23, 2026</p>
+        <h1 id="privacy-heading">Privacy <span>Policy</span></h1>
+        <p>Our free browser tools require no account. We don’t serve ads. Some standalone apps require sign-in for specific features.</p>
       </div>
+      <svg class="policy-art" viewBox="0 0 240 180" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="shield" x2=".8" y2="1">
+            <stop stop-color="#b5fff1"/><stop offset="1" stop-color="#0a968f"/>
+          </linearGradient>
+          <linearGradient id="lock" x2=".6" y2="1">
+            <stop stop-color="#fff3ad"/><stop offset="1" stop-color="#f6ab36"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="90" r="84" stroke="#5eead4" opacity=".24"/>
+        <ellipse cx="120" cy="90" rx="116" ry="54" transform="rotate(-18 120 90)" stroke="#5eead4" stroke-dasharray="3 6" opacity=".55"/>
+        <path d="M120 13Q92 31 54 36v46q0 57 66 87 66-30 66-87V36q-38-5-66-23Z" fill="url(#shield)" stroke="#b7fff2" stroke-width="2"/>
+        <path d="M120 26Q95 41 65 45v37q0 48 55 74 55-26 55-74V45q-30-4-55-19Z" fill="#104056"/>
+        <path d="M120 26q25 15 55 19v37q0 48-55 74Z" fill="#0e5662"/>
+        <path d="M100 83V70a20 20 0 0 1 40 0v13" stroke="#d7efff" stroke-width="9"/>
+        <rect x="88" y="80" width="64" height="48" rx="10" fill="#b86f22"/>
+        <rect x="88" y="76" width="64" height="48" rx="10" fill="url(#lock)"/>
+        <circle cx="120" cy="96" r="7" fill="#18344b"/>
+        <path d="M120 99v10" stroke="#18344b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M29 39q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11m172 73q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11" fill="#ffcc68"/>
+      </svg>
+    </header>
 
-    </div><!-- /policy-body -->
+    <div class="policy-layout">
+      <nav aria-label="On this page" class="policy-nav">
+        <strong>On this page</strong>
+        <a href="#calculator-heading">Tool inputs &amp; links</a>
+        <a href="#storage-heading">Saved data</a>
+        <a href="#services-heading">Online features</a>
+        <a href="#standalone-applications">Standalone applications</a>
+        <a href="#cookies-heading">Ads, cookies &amp; analytics</a>
+        <a href="#contact-heading">Contact &amp; privacy requests</a>
+      </nav>
+
+      <article class="policy-body" aria-label="How MonkeyTactics handles your information">
+        <section aria-labelledby="calculator-heading">
+          <h2 id="calculator-heading">Tool inputs &amp; links</h2>
+          <p>This policy covers the calculators and tools on monkeytactics.com. Your browser handles everyday tasks like calculating a payment, generating a password or reading text from a file.</p>
+          <p><strong>Check the address before sharing.</strong> Some tools put inputs in the page address. For example, the mortgage calculator can include the loan amount, interest rate and term. These values can appear in browser history and bookmarks. When you open or reload a link, its path and query parameters are sent to the site and may appear in server logs.</p>
+          <p>Anyone with that link can see the values it contains. Check exported reports, QR codes and screenshots for sensitive details, too.</p>
+        </section>
+
+        <section aria-labelledby="storage-heading">
+          <h2 id="storage-heading">Saved data on your device</h2>
+          <p>We use browser storage, including local storage, IndexedDB and offline caches. Some data can remain after you close the tab.</p>
+          <ul>
+            <li><strong>Preferences and projects.</strong> Tools can remember favorites, settings, calculator projects and game history. The homepage remembers the last six tools you opened using only their identifiers. Choose <strong>Clear history</strong> under Recently used to remove that list. The Word &amp; Character Counter can autosave your draft.</li>
+            <li><strong>Scan history.</strong> The QR decoder can keep your last 10 scans, including images and decoded text. These may contain private links, Wi-Fi passwords or contact details.</li>
+            <li><strong>Offline files.</strong> Some tools save code, dictionaries and language files so they can work without a connection.</li>
+          </ul>
+          <aside class="policy-tip"><strong>Using a shared device?</strong> Clear scan history and saved drafts in the tool, or clear site data for monkeytactics.com in your browser. This may remove other projects and offline files. Delete downloaded files and browser history separately.</aside>
+        </section>
+
+        <section aria-labelledby="services-heading">
+          <h2 id="services-heading">When tools go online</h2>
+          <h3>Password breach checks</h3>
+          <p>When you choose <strong>Check for breach</strong>, your browser creates a SHA-1 fingerprint of the password. Only the first five characters of the fingerprint go to the <a href="https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange">Pwned Passwords range API</a>. Your browser compares the matches locally. Neither the password nor the full fingerprint is sent.</p>
+          <p>We reuse up to 100 range replies from your browser’s IndexedDB cache for up to 24 hours. This cache does not store your passwords.</p>
+          <h3>Crossword definitions</h3>
+          <p>The Crossword Solver checks local definitions first. If you select a word without a local definition and Offline Mode is off, our server can ask <a href="https://www.datamuse.com/api/">Datamuse</a> for that word or a variation of it. This request excludes your whole crossword pattern, filters and result list.</p>
+          <h3>Images, camera and QR codes</h3>
+          <p>QR images and camera frames are decoded locally and are not uploaded for decoding. Camera access requires your permission. If you enter an image URL in the QR decoder or OCR tool, your browser requests the image directly from its host. That host receives the requested address and your IP address.</p>
+          <p>Decoded web links are not sent to a redirect resolver. Final destination resolution is disabled. If you choose <strong>Check Link</strong>, your browser sends the decoded URL to VirusTotal. Avoid checking private links that contain access tokens or personal information.</p>
+          <p>Downloading a scan history ZIP can load a compression library from jsDelivr. Your browser creates the archive locally.</p>
+          <h3 id="links-heading">Search and external links</h3>
+          <p>The menu can download a search index from our blog. Your browser searches it locally. When you follow a link to another service, such as an online dictionary, that service’s privacy policy applies.</p>
+        </section>
+
+        <section aria-labelledby="standalone-applications">
+          <h2 id="standalone-applications">Standalone Applications</h2>
+          <p>The applications below run separately from the browser tools on monkeytactics.com. Each has its own features and privacy practices.</p>
+          <h3>SnipSecure and Google Sign-In</h3>
+          <p>You can capture, search, edit and store screenshots locally on your PC without signing in. To use <strong>Import from phone</strong>, you must sign in with Google to enroll your PC. SnipSecure uses your verified email address to manage enrollment and help prevent abuse of the transfer service hosted on Cloudflare.</p>
+          <p>The <a href="https://snipsecure.monkeytactics.com/privacy">SnipSecure Privacy Policy</a> explains how sign-in works, how long transfer data is kept and how to request deletion of enrollment records.</p>
+          <h3>Ironwood Chess</h3>
+          <p>Chess analysis runs on your device. You can decline optional usage statistics and still use the app. See the <a href="https://ironwoodchess.com/privacy">Ironwood Chess Privacy Policy</a> for details about analytics and your choices.</p>
+          <h3>QR Studio and Monkey Commander</h3>
+          <p>Visit <a href="https://qrstudio.monkeytactics.com/">QR Studio</a> for information about creating and exporting QR codes, or <a href="https://commander.monkeytactics.com/">Monkey Commander</a> for information about managing files on the C64 Ultimate. If you have privacy questions about either app, <a href="/contact">contact us</a>.</p>
+        </section>
+
+        <section aria-labelledby="cookies-heading">
+          <h2 id="cookies-heading">Ads, cookies &amp; analytics</h2>
+          <p id="advertising-heading"><strong>We do not serve ads.</strong> MonkeyTactics does not set advertising cookies or use ad networks to track you.</p>
+          <p id="cloudflare-heading"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> delivers and protects this site. It processes technical information such as your IP address, browser details and requested URLs, and may use <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">security cookies</a> to distinguish visitors from automated traffic.</p>
+          <p>We use <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare Web Analytics</a> to measure visits and page performance. Its script sends information such as the page path, referring page and loading times to Cloudflare. Cloudflare says the script does not read or write cookies or browser storage.</p>
+        </section>
+
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact &amp; privacy requests</h2>
+          <p>Our contact form sends your name, email address, topic and message through <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> so we can respond. Please leave out passwords, private documents and other sensitive details.</p>
+          <p id="rights-heading">Depending on where you live, you may have rights to access, correct or delete personal information we hold. Choose <strong>Privacy or data question</strong> on our contact form to make a request. We can’t erase data stored only in your browser.</p>
+          <p id="children-heading">This site is intended for a general audience. We do not knowingly collect personal information from children under 13. Please contact us if you believe a child has sent us personal information.</p>
+          <p id="changes-heading">We’ll update the date at the top of this page whenever we revise this policy.</p>
+          <a class="policy-contact" href="/contact">Contact MonkeyTactics <span aria-hidden="true">→</span></a>
+        </section>
+      </article>
+    </div>
 
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy" aria-current="page">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
 </body>

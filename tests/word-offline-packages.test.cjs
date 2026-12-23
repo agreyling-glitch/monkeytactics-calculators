@@ -12,7 +12,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const source = read("assets/js/shared/dictionary-offline-controls.js");
 const bridgeSource = read("assets/js/tools/word-unscrambler/wasm-bridge.js");
 const engineVersion = /const ASSET_VERSION = "([^"]+)"/.exec(bridgeSource)[1];
-const packageVersion = /const GENERIC_OFFLINE_VERSION = "([^"]+)"/.exec(source)[1];
+const revision = (tool) => tool === "wordiply-solver" ? "20261223-wordiply-1" : "20261012-solvers-11";
 const origin = "https://monkeytactics.com";
 const prefix = "monkeytactics-word-tool-offline-";
 const genericTools = ["absurdle-solver", "antiwordle-solver", "octordle-solver", "quordle-solver", "sedecordle-solver", "wordiply-solver", "wordle-helper"];
@@ -47,7 +47,7 @@ function fixture(tool = "wordle-helper", options = {}) {
   const storage = new Map();
   const fetched = [];
   const writes = [];
-  const cacheName = `${prefix}${tool}-${packageVersion}`;
+  const cacheName = `${prefix}${tool}-${revision(tool)}`;
   const storageKey = `monkeytactics.${tool}.offline-cache`;
   const caches = {
     async open(name) {
@@ -102,6 +102,7 @@ function fixture(tool = "wordle-helper", options = {}) {
     MutationObserver: options.MutationObserver,
     document: options.document || {
       addEventListener() {},
+      currentScript: { src: pageAssets(tool).find(url => url.includes("dictionary-offline-controls.js")) },
       querySelectorAll: () => pageAssets(tool).map((url) => ({ src: url }))
     }
   });
@@ -141,7 +142,7 @@ test("all ten word tools request the current bridge and shared-controls consumer
     const assets = pageAssets(tool);
     assert.ok(assets.includes(`${origin}/assets/js/tools/word-unscrambler/wasm-bridge.js?v=${engineVersion}`), `${tool}: stale WASM bridge`);
     if (tool !== "crossword-solver") {
-      assert.ok(assets.includes(`${origin}/assets/js/shared/dictionary-offline-controls.js?v=${packageVersion}`), `${tool}: stale offline controls`);
+      assert.ok(assets.includes(`${origin}/assets/js/shared/dictionary-offline-controls.js?v=${revision(tool)}`), `${tool}: stale offline controls`);
     }
   }
 });

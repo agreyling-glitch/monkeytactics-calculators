@@ -90,7 +90,7 @@ const analyzeWord = (word) => IS_WWF ? Engine.analyzeWwfWord(word) : Engine.anal
 
 const DEFINITION_MANIFEST_URL = "/assets/data/word-definitions/manifest.wordnet-definitions-v1.json?v=wordnet-3.0-definitions-v1";
 const DEFINITION_BASE_URL = "/assets/data/word-definitions/";
-const OFFLINE_VERSION = "20261013-pwa-3";
+const OFFLINE_VERSION = "20261223-rack-1";
 const OFFLINE_CACHE_PREFIX = "monkeytactics-word-tool-offline-";
 const OFFLINE_TOOL_ID = IS_WWF ? "words-with-friends-solver" : "word-unscrambler";
 const OFFLINE_STORAGE_KEY = `monkeytactics.${OFFLINE_TOOL_ID}.offline-cache`;
@@ -473,8 +473,8 @@ async function buildOfflineUrls(cache) {
     ...loadedAssets,
     ...[180, 192, 512].map((size) => `/assets/images/pwa/${OFFLINE_TOOL_ID}-${size}.png`),
     `/assets/images/pwa/${OFFLINE_TOOL_ID}-maskable-512.png`,
-    "/assets/wasm/menu/menu.css?v=20261124-applications-v3",
-    "/assets/wasm/menu/menu_bg.wasm?v=20261124-applications-v3",
+    "/assets/wasm/menu/menu.css?v=20261223-menu-2",
+    "/assets/wasm/menu/menu_bg.wasm?v=20261223-menu-2",
     "/assets/wasm/menu/tools-manifest.json?v=20260915-anagram-architect",
     "/assets/js/tools/word-unscrambler/search-worker.js?v=20261012-solvers-3",
     "/assets/wasm/word-unscrambler/word_unscrambler_engine.js?v=20261012-solvers-3",

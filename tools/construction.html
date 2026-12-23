@@ -28,31 +28,31 @@
     .tool-card .card-arrow { position:absolute; right:1rem; bottom:1rem; color:var(--muted); }
     @media (max-width:700px) { header { align-items:flex-start; flex-direction:column; gap:1rem; } header nav { gap:0.25rem; flex-wrap:wrap; } }
   </style>
-  <script src="/assets/js/shared/ads.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/tools/construction.css?v=20261223-1" media="screen">
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
 </head>
-<body class="sticky-footer-page">
+<body id="top" class="sticky-footer-page construction-directory">
   <main>
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <section class="hero hero--inner" aria-labelledby="construction-heading">
-      <h1 id="construction-heading">Free Construction Calculators</h1>
+      <h1 id="construction-heading">Free Construction <span>Calculators</span></h1>
+      <svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#orbit"/><use href="/assets/images/construction.svg?v=20261223-1#planning"/></svg>
       <p>Estimate material quantities and handling weight for common building projects. Plan room-by-room paint, primer, and supply costs alongside concrete, drywall, tile, roofing, lumber, and insulation. Calculations run privately in your browser.</p>
       <div class="hero-actions"><a href="/tools/concrete-calculator" class="btn-primary">Try Concrete Calculator</a><a href="/tools/" class="btn-ghost">Browse all tools</a></div>
     </section>
 
-    <div class="ad-container" aria-label="Advertisement"></div>
-
     <section aria-labelledby="construction-tools-heading">
       <h2 id="construction-tools-heading">Construction Tools <span style="font-size:0.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0.15rem 0.55rem;font-weight:600;">7 tools</span></h2>
       <div class="tools-grid">
-        <a href="/tools/concrete-calculator" class="tool-card"><span class="card-icon">🧱</span><strong>Concrete Calculator</strong><div>Estimate cubic yards, bags, and total material weight.</div><div class="card-tags"><span class="card-tag">Concrete</span><span class="card-tag">Bags</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/drywall-calculator" class="tool-card"><span class="card-icon">🏠</span><strong>Drywall Calculator</strong><div>Plan room walls, ceilings, sheets, finishing supplies, and costs.</div><div class="card-tags"><span class="card-tag">Drywall</span><span class="card-tag">Walls</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/paint-calculator" class="tool-card"><span class="card-icon">🎨</span><strong>Paint Calculator</strong><div>Plan rooms, wall and ceiling paint, primer, supplies, and material costs.</div><div class="card-tags"><span class="card-tag">Rooms &amp; Coverage</span><span class="card-tag">Supplies &amp; Cost</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/tile-calculator" class="tool-card"><span class="card-icon">◫</span><strong>Tile Calculator</strong><div>Plan floor and wall tile, custom cartons, adhesive, grout, and supply costs.</div><div class="card-tags"><span class="card-tag">Floors &amp; Walls</span><span class="card-tag">Boxes &amp; Cost</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/roofing-shingle-calculator" class="tool-card"><span class="card-icon">🏘️</span><strong>Roofing Shingle Calculator</strong><div>Plan roof sections, shingle bundles, starter, caps, and supply costs.</div><div class="card-tags"><span class="card-tag">Roofing</span><span class="card-tag">Shingles</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/lumber-board-foot-calculator" class="tool-card"><span class="card-icon">🪵</span><strong>Lumber Board Foot Calculator</strong><div>Plan lumber quantities, board feet, waste, costs, and actual-volume weight.</div><div class="card-tags"><span class="card-tag">Lumber</span><span class="card-tag">Board Feet</span></div><span class="card-arrow">›</span></a>
-        <a href="/tools/insulation-calculator" class="tool-card"><span class="card-icon">🧰</span><strong>Batt &amp; Blown Insulation Calculator</strong><div>Estimate batt packages or blown-in bags, R-value, depth, load, and cost.</div><div class="card-tags"><span class="card-tag">Batt &amp; Blown</span><span class="card-tag">R-value</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/concrete-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#concrete"/></svg><strong>Concrete Calculator</strong><div>Estimate cubic yards, bags, and total material weight.</div><div class="card-tags"><span class="card-tag">Concrete</span><span class="card-tag">Bags</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/drywall-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#drywall"/></svg><strong>Drywall Calculator</strong><div>Plan room walls, ceilings, sheets, finishing supplies, and costs.</div><div class="card-tags"><span class="card-tag">Drywall</span><span class="card-tag">Walls</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/paint-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#paint"/></svg><strong>Paint Calculator</strong><div>Plan rooms, wall and ceiling paint, primer, supplies, and material costs.</div><div class="card-tags"><span class="card-tag">Rooms &amp; Coverage</span><span class="card-tag">Supplies &amp; Cost</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/tile-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#tile"/></svg><strong>Tile Calculator</strong><div>Plan floor and wall tile, custom cartons, adhesive, grout, and supply costs.</div><div class="card-tags"><span class="card-tag">Floors &amp; Walls</span><span class="card-tag">Boxes &amp; Cost</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/roofing-shingle-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#roofing-shingle"/></svg><strong>Roofing Shingle Calculator</strong><div>Plan roof sections, shingle bundles, starter, caps, and supply costs.</div><div class="card-tags"><span class="card-tag">Roofing</span><span class="card-tag">Shingles</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/lumber-board-foot-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#lumber-board-foot"/></svg><strong>Lumber Board Foot Calculator</strong><div>Plan lumber quantities, board feet, waste, costs, and actual-volume weight.</div><div class="card-tags"><span class="card-tag">Lumber</span><span class="card-tag">Board Feet</span></div><span class="card-arrow">›</span></a>
+        <a href="/tools/insulation-calculator" class="tool-card"><svg class="material-art" viewBox="0 0 260 180" width="260" height="180" aria-hidden="true"><use href="/assets/images/construction.svg?v=20261223-1#insulation"/></svg><strong>Batt &amp; Blown Insulation Calculator</strong><div>Estimate batt packages or blown-in bags, R-value, depth, load, and cost.</div><div class="card-tags"><span class="card-tag">Batt &amp; Blown</span><span class="card-tag">R-value</span></div><span class="card-arrow">›</span></a>
       </div>
     </section>
 
@@ -78,6 +78,55 @@
     </section>
 
   </main>
-  <footer><div>© 2026 MonkeyTactics</div><nav aria-label="Footer navigation"><a href="https://blog.monkeytactics.com/">Blog</a><a href="/privacy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/third-party-notices">Third-Party Notices</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></nav></footer>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

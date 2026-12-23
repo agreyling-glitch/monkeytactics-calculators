@@ -35,7 +35,8 @@ test("every page using the shared dictionary selector loads its current controls
   for (const page of pages) {
     const html = fs.readFileSync(page, "utf8");
     assert.match(html, /dictionary-selector\.css\?v=20261012-solvers-5/);
-    assert.match(html, /dictionary-offline-controls\.js\?v=20261012-solvers-11/);
+    const revision = page.endsWith("wordiply-solver.html") ? "20261223-wordiply-1" : "20261012-solvers-11";
+    assert.ok(html.includes("dictionary-offline-controls.js?v=" + revision));
   }
 });
 
@@ -89,7 +90,8 @@ test("every remaining word-game utility receives the shared Offline Mode capabil
   assert.doesNotMatch(sharedControls, /Offline Mode \[Future\]/);
   for (const page of newlyOffline) {
     const html = fs.readFileSync(path.join(siteRoot, "tools", page), "utf8");
-    assert.match(html, /dictionary-offline-controls\.js\?v=20261012-solvers-11/);
+    const revision = page.endsWith("wordiply-solver.html") ? "20261223-wordiply-1" : "20261012-solvers-11";
+    assert.ok(html.includes("dictionary-offline-controls.js?v=" + revision));
   }
 });
 

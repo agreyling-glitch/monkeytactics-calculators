@@ -46,7 +46,7 @@ test('installed solvers default to focus mode, allow exit, and leave browser vis
     const handlers = {};
     const button = { setAttribute() {}, focus() {}, addEventListener: (name, handler) => { handlers[name] = handler; } };
     const target = { dataset: {}, classList: classList(classes), hasAttribute: () => optedIn,
-      prepend() {}, querySelector: () => button };
+      prepend() {}, querySelector: (selector) => selector.includes("focus-mode-toggle") ? button : null };
     vm.runInNewContext(read('assets/js/shared/focus-mode.js'), {
       document: { querySelectorAll: () => [target], createElement: () => button,
         body: { classList: classList(bodyClasses) }, addEventListener: (name, handler) => { handlers[name] = handler; } },

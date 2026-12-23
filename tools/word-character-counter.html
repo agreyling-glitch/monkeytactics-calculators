@@ -1433,16 +1433,17 @@
   </style>
   <link rel="stylesheet" href="/assets/css/shared/premium-tool.css?v=20260807-14" />
   <link rel="stylesheet" href="/assets/css/shared/focus-mode.css?v=20260829-2" />
-  <script src="/assets/js/shared/ads.js" defer></script>
-  <link rel="stylesheet" href="/assets/css/shared/trustpilot-review-collector.css?v=20260731-2">
+  <link rel="stylesheet" href="/assets/css/tools/word-character-counter.css?v=20261221-1" />
+  <link rel="stylesheet" href="/assets/css/shared/site-footer.css?v=20261223-1">
+  <script defer src="/assets/js/shared/recent-tool.js?v=20261223-1" data-recent-tool="word-character-counter"></script>
 </head>
 
-<body class="premium-tool-page counter-tool-page" spellcheck="false" writingsuggestions="false">
+<body id="top" class="premium-tool-page counter-tool-page" spellcheck="false" writingsuggestions="false">
   <main>
 
     <!-- HEADER -->
-    <div id="mt-header"></div>
-    <script type="module" src="/assets/wasm/menu/menu.js?v=20261209-commander"></script>
+    <div id="mt-header"><nav class="mt-fallback" aria-label="Site navigation"><a href="/">MonkeyTactics</a> &middot; <a href="/tools/">All tools</a> &middot; <a href="https://blog.monkeytactics.com/">Guides</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav></div>
+    <script type="module" src="/assets/wasm/menu/menu.js?v=20261223-menu-2"></script>
 
     <!-- HERO -->
     <section class="premium-tool-hero" aria-labelledby="tool-heading">
@@ -1455,19 +1456,19 @@
       </nav>
       <div class="premium-hero-grid">
         <div>
-          <p class="premium-eyebrow">Live writing metrics, locally calculated</p>
-          <h1 id="tool-heading">Word &amp; Character Counter</h1>
-          <p class="premium-hero-copy">Count words, characters, sentences, and paragraphs as you type. Measure reading time, readability, keyword density, phrase frequency, and writing structure without uploading your text.</p>
-          <div class="premium-hero-pills" aria-label="Word counter features"><span>Instant live counts</span><span>Readability &amp; keywords</span><span>Private browser analysis</span></div>
+          <p class="premium-eyebrow">Writing tools</p>
+          <h1 id="tool-heading">Word &amp; <span>Character</span> Counter</h1>
+          <p class="premium-hero-copy">Count words and characters as you type. Check reading time, readability, and keyword density without uploading your text.</p>
         </div>
-        <div class="premium-hero-stat" aria-hidden="true"><span>See the shape of your writing</span><strong>Words <i>meet</i> insight</strong><small>Write freely. Measure instantly.</small></div>
+        <img class="counter-art" src="/assets/images/writing-notebook.svg?v=20261221-1" width="300" height="200" alt="">
       </div>
     </section>
 
     <!-- COUNTER WIDGET -->
     <section class="counter-workspace-section" aria-labelledby="calc-heading">
       <div class="tool-widget" data-focus-mode data-focus-mode-label="Word &amp; Character Counter">
-        <div class="premium-app-title counter-app-title"><div class="premium-section-kicker">01 / Analyze</div><h2 id="calc-heading">Paste or type your text</h2><p>Your counts and writing analysis update instantly as you type.</p></div>
+        <div class="counter-header">
+          <div class="counter-app-title"><h2 id="calc-heading">Writing desk</h2><span class="counter-live">Live</span></div>
 
         <div class="analysis-tabs" role="tablist" aria-label="Text analysis views">
           <button class="analysis-tab" id="analysis-tab-text" type="button" role="tab" aria-selected="true" aria-controls="analysis-panel-text" tabindex="0">Text</button>
@@ -1475,6 +1476,7 @@
           <button class="analysis-tab" id="analysis-tab-phrases" type="button" role="tab" aria-selected="false" aria-controls="analysis-panel-phrases" tabindex="-1" disabled>Phrases</button>
         </div>
 
+        </div>
         <div class="analysis-tab-panels">
           <section class="analysis-tab-panel analysis-tab-panel--text" id="analysis-panel-text" role="tabpanel" aria-labelledby="analysis-tab-text">
 
@@ -1896,22 +1898,56 @@
   </div>
 
   <!-- FOOTER -->
-  <section class="review-collector" aria-label="Review MonkeyTactics on Trustpilot">
-    <div class="review-collector__intro"><h2>Was this tool helpful?</h2><p>Help others discover useful tools &mdash; leave a review on Trustpilot.</p></div>
-    <a class="trustpilot-review-link" href="https://www.trustpilot.com/evaluate/monkeytactics.com" target="_blank" rel="noopener noreferrer"><img src="/assets/images/trustpilot-review.svg" width="360" height="52" alt="Review MonkeyTactics on Trustpilot"></a>
-  </section>
 
-  <footer>
-    <div>© 2026 MonkeyTactics</div>
-    <nav aria-label="Footer navigation">
-      <a href="https://blog.monkeytactics.com/">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms-of-service">Terms</a>
-      <a href="/third-party-notices">Third-Party Notices</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/sitemap">Sitemap</a>
-    </nav>
+  <footer id="site-footer">
+    <div class="mt-foot-wrap">
+      <div class="mt-foot-main">
+        <div class="mt-foot-brand">
+          <a class="mt-foot-home" href="/">
+            <span class="mt-foot-monkey" aria-hidden="true"><img src="/favicon.svg" width="56" height="56" alt=""></span>
+            <span>Monkey<span>Tactics</span></span>
+          </a>
+          <p>Free calculators &amp; everyday tools</p>
+          <a class="mt-foot-privacy" href="/privacy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Free browser tools. No account required.
+          </a>
+        </div>
+        <nav aria-label="Footer navigation">
+          <div role="group" aria-label="Explore">
+            <strong>Explore</strong>
+            <a href="/tools/">All tools</a>
+            <a href="/tools/#calculators">Calculators</a>
+            <a href="/tools/#word-games">Word tools</a>
+            <a href="/sitemap">Sitemap</a>
+          </div>
+          <div class="mt-foot-apps" role="group" aria-label="Applications">
+            <strong>Applications</strong>
+            <a href="https://qrstudio.monkeytactics.com/">QR Studio</a>
+            <a href="https://ironwoodchess.com/">Ironwood Chess</a>
+            <a href="https://snipsecure.monkeytactics.com/">SnipSecure</a>
+            <a href="https://commander.monkeytactics.com/">Monkey Commander</a>
+          </div>
+          <div role="group" aria-label="Company">
+            <strong>Company</strong>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="https://blog.monkeytactics.com/">Blog</a>
+          </div>
+        </nav>
+        <a class="mt-foot-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </a>
+      </div>
+      <div class="mt-foot-base">
+        <span>© 2026 MonkeyTactics</span>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms-of-service">Terms</a>
+          <a href="/third-party-notices">Third-Party Notices</a>
+        </nav>
+      </div>
+    </div>
   </footer>
 
   <!-- COUNTER SCRIPT -->
